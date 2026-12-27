@@ -3428,9 +3428,9 @@
           "version": "1.3.41",
           "buildVersion": "1",
           "date": "2026-12-26T00:58:43Z",
-          "downloadURL": "https://github.com/oilycn/Gnoix/releases/download/v1.3.41/Gnoix_v1.3.41.ipa",
-          "size": 19166797,
-          "sha256": "46a54d414d75484ffaf8c2891cc057d58f4e651023e389d73b4e44cec1433b2e",
+          "downloadURL": "https://github.com/oilycn/Gnoix/releases/download/v1.3.41/Gnoix_v1.3.41_b222.ipa",
+          "size": 19348619,
+          "sha256": "45494efbd2ac7cf5014e57a09b3fe91838b14395074656b44d2074a150dc82dc",
           "localizedDescription": "• 适配 Apple 最新登录认证变动，修复登录报错 -20970 与 -29004 新设备身份拒签，增强端内 Anisette 瞬断重连\n• 重做 Apple ID 登录与双重认证界面：实时展示登录与身份匹配进度，登录中自动收起键盘\n• 新增单开模式内置真 JIT 支持，并优化宿主与插件首次切换流畅度\n• 优化双协议配对异常与 InvalidHostID 处理，减少无效重签并自动清理失效半边凭证\n• 精准对齐系统设置存储空间统计口径",
           "beta": false
         },
@@ -3553,8 +3553,8 @@
       "version": "1.3.41",
       "versionDate": "2026-12-26T00:58:43Z",
       "versionDescription": "• 适配 Apple 最新登录认证变动，修复登录报错 -20970 与 -29004 新设备身份拒签，增强端内 Anisette 瞬断重连\n• 重做 Apple ID 登录与双重认证界面：实时展示登录与身份匹配进度，登录中自动收起键盘\n• 新增单开模式内置真 JIT 支持，并优化宿主与插件首次切换流畅度\n• 优化双协议配对异常与 InvalidHostID 处理，减少无效重签并自动清理失效半边凭证\n• 精准对齐系统设置存储空间统计口径",
-      "downloadURL": "https://github.com/oilycn/Gnoix/releases/download/v1.3.41/Gnoix_v1.3.41.ipa",
-      "size": 19166797
+      "downloadURL": "https://github.com/oilycn/Gnoix/releases/download/v1.3.41/Gnoix_v1.3.41_b222.ipa",
+      "size": 19348619
     },
     {
       "name": "GestaltX",
@@ -4043,6 +4043,16 @@
       "category": "other",
       "versions": [
         {
+          "version": "1.4.5",
+          "buildVersion": "333",
+          "date": "2026-12-27T07:29:58Z",
+          "downloadURL": "https://github.com/pcgger/alink-apps-plus/releases/download/v1.4.5-build333/ALink-Apps-Plus-1.4.5-build333.ipa",
+          "size": 580241076,
+          "sha256": "088ae3abe1498ad80e011cdcf79e7c54861726c289cb968ec0b52475605d3bd6",
+          "localizedDescription": "### 中文更新日志\n\n- **修复内置相册首次打开闪退及连带崩溃**：隔离 `GalleryActivity` 至独立子进程、关闭 `AlinkHome` 主进程硬件加速并豁免进程误杀，彻底解决首次打开相册闪退及紧随其后下一个应用首次打开跟着闪退的问题。\n- **修复 microG 与内置浏览器 Google 登录无反应**：修复 `javascript:` 回调解码破坏、父类 `@JavascriptInterface` 绑定、User-Agent `; wv)` 拦截、跨域 CORS 请求头及 `window.open` 弹窗与键盘遮挡问题。\n- **消除点击应用闪黑屏**：暖切换直接展开上次实时截图，无显式底色冷启动改用系统自适应毛玻璃材质。\n- **全面修复胶囊与按钮文字居中**：改用对称内边距组件统一修复 Toast 提示（「已取消应用锁」等）、小组件「添加」按钮、状态/VPN 胶囊与设置页版本胶囊文字偏右问题。\n- **保护解码缓存防误清**：改为连续 2 次未就绪再清理 `ALDC0008` 解码缓存，避免启动瞬间误划掉导致冷解码卡顿。\n\n### English Release Notes\n\n- **Fixed first-launch Gallery crash & cascading app crashes**: Isolated `GalleryActivity` into `:gallery`, disabled HWUI on `AlinkHome` system bars, and exempted `AlinkHome` from background eviction / repeat `quiet()` sweeps.\n- **Fixed unresponsive Google Sign-In in microG & built-in browser**: Fixed `javascript:` URI decoding corruption, inherited `@JavascriptInterface` discovery, `; wv)` User-Agent filtering, cross-origin CORS headers, `window.open` popups, and keyboard inset obstruction.\n- **Eliminated dark flash on app tap**: Warm resumes now expand live snapshots, and cold launches without an explicit splash color use adaptive system chrome blur instead of solid black.\n- **Fixed off-center pills, toasts, and Add buttons**: Replaced space-padded labels with symmetric `HyperPaddingLabel` across toasts, Widget Picker Add buttons, status/VPN capsules, and Settings version pill.\n- **Protected `ALDC0008` decode cache**: Require 2 consecutive unready boots before wiping the decoded-code cache.\n\n📦 **SHA-256**: `088ae3abe1498ad80e011cdcf79e7c54861726c289cb968ec0b52475605d3bd6`  \n🌐 **Download & Changelog**: https://alinkgram.com/apps/plus/",
+          "beta": false
+        },
+        {
           "version": "1.4.4",
           "buildVersion": "332",
           "date": "2026-12-27T04:32:33Z",
@@ -4331,16 +4341,6 @@
           "sha256": "99265d766df57895b0ab4c2aa9e5dcc10f23039d74d7351044803d68e2507f74",
           "localizedDescription": "ALink Apps+ 1.1.6, build 232. See https://alinkgram.com/apps/plus/",
           "beta": false
-        },
-        {
-          "version": "1.1.5",
-          "buildVersion": "231",
-          "date": "2026-12-08T07:58:15Z",
-          "downloadURL": "https://github.com/pcgger/alink-apps-plus/releases/download/v1.1.5-build231/ALink-Apps-Plus-1.1.5-build231.ipa",
-          "size": 578631543,
-          "sha256": "eac9b398b2c219da6ba02388c2b29495a5fa8b9aee49aaa3290fc6a5df482545",
-          "localizedDescription": "ALink Apps+ 1.1.5, build 231. See https://alinkgram.com/apps/plus/",
-          "beta": false
         }
       ],
       "appPermissions": {
@@ -4348,11 +4348,11 @@
         "privacy": {}
       },
       "sourceURL": "https://github.com/pcgger/alink-apps-plus",
-      "version": "1.4.4",
-      "versionDate": "2026-12-27T04:32:33Z",
-      "versionDescription": "## 简体中文\n\n**ALink Apps+ 1.4.4 (Build 332)**（iOS 15+ 双引擎：标准 + 省地址）\n\n### 新增与优化\n- **内置原生相册（Photos）**：支持桌面入口与 `ACTION_VIEW` 打开图片/视频、3 列网格、全部/照片/视频筛选、全屏缩放查看、视频播放、删除及一键分享到 iPhone。\n- **分包与 32 位大包快装**：支持 `.xapk` / `.apks` / `.apkm` 分包及 OBB 自动解包安装，优化 32 位大包安装速度。\n- **硬件 H.264 录像与实时麦克风**：新增 Apple VideoToolbox 硬件 H.264 编码器（`c2.qti.avc.encoder`）与实时音频采集通路，彻底解决相机录视频极卡、时长不准与黑屏问题。\n- **单应用全屏与显示触控点**：桌面/文件夹/全部应用长按菜单支持按单个应用独立开关「全屏显示」；`ALink 设置` 新增「显示触控点」调试开关。\n- **跨版本解码缓存热加载（`ALDC0008`）**：升级新版本后自动复用解码缓存，大幅减少升级后冷启动卡顿。\n\n### 重要修复\n- 彻底根治多应用分身开机自启风暴、后台重复拉起分身及切换应用频弹「Android 没能完成这个操作」（空闲分身按需静默、点击瞬间唤醒）。\n- 修复打开应用启动桌面时图标闪动换位。\n- 修复「打开方式」弹窗仅允许「仅此一次」、无法选择「始终」的问题。\n- 修复后台挂起恢复白屏、分身内键盘输入无响应、隐藏导航栏底部 32pt 触控死区、WebView 第三方 Cookie/白页与开发者选项重启重置问题。\n\n---\n\n## English\n\n**ALink Apps+ 1.4.4 (Build 332)** (iOS 15+ Dual Engine: Standard + Address-Saving)\n\n### What's New\n- **Built-in Native Photos / Gallery**: Browse photos and videos in a 3-column grid, filter by type, zoom, play videos, delete, or share straight to iPhone (`ACTION_VIEW` supported).\n- **Split Packages & Fast 32-bit Install**: Added `.xapk`, `.apks`, and `.apkm` split-APK + OBB installation and faster `speed-profile` installation for large 32-bit packages.\n- **Hardware H.264 Video Recording & Live Microphone**: Added Apple VideoToolbox hardware H.264 encoding (`c2.qti.avc.encoder`) and live audio capture, fixing severe Camera2 recording lag, wrong durations, and black screens.\n- **Per-App Full Screen & Show Taps**: Toggle Full Screen independently per app from any icon's long-press menu; added a Show Taps toggle in ALink Settings.\n- **Cross-Update Decode Cache (`ALDC0008`)**: Preserves decoded code cache across updates to avoid post-update cold-start stutters.\n\n### Key Fixes\n- Fixed clone-profile boot storms, repeated background clone launches, and frequent \"Android could not do that\" popups when switching apps (idle clones now rest in Quiet Mode and wake on demand).\n- Fixed desktop icons flickering and shifting positions on launch.\n- Fixed the Android \"Open with\" dialog disabling the \"Always\" button when clone profiles exist.\n- Fixed resume white screens after backgrounding, IME keyboard input inside cloned apps, the 32pt bottom touch dead zone with Hide Nav Bar enabled, WebView third-party cookies / blank redirects, and Developer Options resetting after reboot.\n\n---\n- Download / 下载：https://alinkgram.com/apps/plus/\n- SHA-256: `b92ee32ad22720bd23775175e5053ef4340296759b63e87fbc0615ac872a9d0a`",
-      "downloadURL": "https://github.com/pcgger/alink-apps-plus/releases/download/v1.4.4-build332/ALink-Apps-Plus-1.4.4-build332.ipa",
-      "size": 580236864
+      "version": "1.4.5",
+      "versionDate": "2026-12-27T07:29:58Z",
+      "versionDescription": "### 中文更新日志\n\n- **修复内置相册首次打开闪退及连带崩溃**：隔离 `GalleryActivity` 至独立子进程、关闭 `AlinkHome` 主进程硬件加速并豁免进程误杀，彻底解决首次打开相册闪退及紧随其后下一个应用首次打开跟着闪退的问题。\n- **修复 microG 与内置浏览器 Google 登录无反应**：修复 `javascript:` 回调解码破坏、父类 `@JavascriptInterface` 绑定、User-Agent `; wv)` 拦截、跨域 CORS 请求头及 `window.open` 弹窗与键盘遮挡问题。\n- **消除点击应用闪黑屏**：暖切换直接展开上次实时截图，无显式底色冷启动改用系统自适应毛玻璃材质。\n- **全面修复胶囊与按钮文字居中**：改用对称内边距组件统一修复 Toast 提示（「已取消应用锁」等）、小组件「添加」按钮、状态/VPN 胶囊与设置页版本胶囊文字偏右问题。\n- **保护解码缓存防误清**：改为连续 2 次未就绪再清理 `ALDC0008` 解码缓存，避免启动瞬间误划掉导致冷解码卡顿。\n\n### English Release Notes\n\n- **Fixed first-launch Gallery crash & cascading app crashes**: Isolated `GalleryActivity` into `:gallery`, disabled HWUI on `AlinkHome` system bars, and exempted `AlinkHome` from background eviction / repeat `quiet()` sweeps.\n- **Fixed unresponsive Google Sign-In in microG & built-in browser**: Fixed `javascript:` URI decoding corruption, inherited `@JavascriptInterface` discovery, `; wv)` User-Agent filtering, cross-origin CORS headers, `window.open` popups, and keyboard inset obstruction.\n- **Eliminated dark flash on app tap**: Warm resumes now expand live snapshots, and cold launches without an explicit splash color use adaptive system chrome blur instead of solid black.\n- **Fixed off-center pills, toasts, and Add buttons**: Replaced space-padded labels with symmetric `HyperPaddingLabel` across toasts, Widget Picker Add buttons, status/VPN capsules, and Settings version pill.\n- **Protected `ALDC0008` decode cache**: Require 2 consecutive unready boots before wiping the decoded-code cache.\n\n📦 **SHA-256**: `088ae3abe1498ad80e011cdcf79e7c54861726c289cb968ec0b52475605d3bd6`  \n🌐 **Download & Changelog**: https://alinkgram.com/apps/plus/",
+      "downloadURL": "https://github.com/pcgger/alink-apps-plus/releases/download/v1.4.5-build333/ALink-Apps-Plus-1.4.5-build333.ipa",
+      "size": 580241076
     },
     {
       "appPermissions": {
