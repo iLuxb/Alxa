@@ -9,10 +9,10 @@
   "tintColor": "1F6FEB",
   "featuredApps": [
     "local.iluxb/alxa",
+    "local.ping-2o/lara-f2",
+    "local.pxx917144686/app",
     "local.34306/filzajailed27",
-    "local.pcgger/alink-apps-plus",
-    "local.leviidev/husk",
-    "local.huami1314/awe"
+    "local.suversal/wrappin"
   ],
   "apps": [
     {
@@ -200,6 +200,16 @@
       "tintColor": "1F6FEB",
       "category": "other",
       "versions": [
+        {
+          "version": "3.3.5",
+          "buildVersion": "1",
+          "date": "2026-12-28T04:15:36Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.3.5/APP_3.4.5.ipa",
+          "size": 69128217,
+          "sha256": "fd7aa1e4244a0917be7c2ef42507037312c2812cde88783dc8847cbefa6b2844",
+          "localizedDescription": "```js\r\n\r\n1.搜索页：下架记录-返回错误（没有清空 legacyResults下架应用结果）\r\n2.TF页：下载ipa，提升加载速度\r\n\r\n```\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/e6137cde-3e3f-4ce3-93cf-f24d150593c8\" />",
+          "beta": false
+        },
         {
           "version": "3.3.4",
           "buildVersion": "1",
@@ -489,16 +499,6 @@
           "sha256": "f42414999830b4708969532fe8830bfd17a0247853364457cc05178291b61b04",
           "localizedDescription": "#修改\r\n\r\n```js\r\n\r\n1.修改：TF 页面，登录A账号，下拉刷新的时候，出现商店页面 B 账号的Apple 6 位数弹窗\r\n\r\n```",
           "beta": false
-        },
-        {
-          "version": "3.0.5",
-          "buildVersion": "1",
-          "date": "2026-12-02T09:36:24Z",
-          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.0.5/APP_3.0.5.ipa",
-          "size": 73339128,
-          "sha256": "8501c707e12d6db13298e6c4eece6b334b5f1286569d75c0c0cc276291dcee0f",
-          "localizedDescription": "#修改\r\n\r\n```js\r\n\r\n1.修改：iOS17.4 -> iOS16.4\r\n\r\n```\r\n<img width=\"998\" height=\"784\" alt=\"image\" src=\"https://github.com/user-attachments/assets/534b9701-b8a9-438e-8bf4-43a3e5a4aa4e\" />",
-          "beta": false
         }
       ],
       "appPermissions": {
@@ -506,11 +506,11 @@
         "privacy": {}
       },
       "sourceURL": "https://github.com/pxx917144686/app",
-      "version": "3.3.4",
-      "versionDate": "2026-12-26T09:57:05Z",
-      "versionDescription": "```js\r\n\r\n1.改进：TF页的ipa下载器，从 Swift 改成 Rust\r\n\r\n```",
-      "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.3.4/APP_3.3.4.ipa",
-      "size": 70370411
+      "version": "3.3.5",
+      "versionDate": "2026-12-28T04:15:36Z",
+      "versionDescription": "```js\r\n\r\n1.搜索页：下架记录-返回错误（没有清空 legacyResults下架应用结果）\r\n2.TF页：下载ipa，提升加载速度\r\n\r\n```\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/e6137cde-3e3f-4ce3-93cf-f24d150593c8\" />",
+      "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.3.5/APP_3.4.5.ipa",
+      "size": 69128217
     },
     {
       "name": "AirBeep",
@@ -2791,6 +2791,16 @@
       "category": "other",
       "versions": [
         {
+          "version": "1.0.30",
+          "buildVersion": "1",
+          "date": "2026-12-28T03:48:04Z",
+          "downloadURL": "https://github.com/suversal/WrapPin/releases/download/v1.0.30/WrapPin-Standard-1.0.30-build123-unsigned.ipa",
+          "size": 7318542,
+          "sha256": "ea73936f6dda5d4afaffd85feef581cf06c13a21a293294938ca595deb42baf2",
+          "localizedDescription": "## WrapPin 1.0.30（Build 123）\n\n### 更新内容\n\n- 修复 [#79](https://github.com/suversal/WrapPin/issues/79) 中配对握手提前断开时误报「iPhone 拒绝了已保存的配对会话」的问题。首次握手意外断开时，WrapPin 会新建连接重试一次。\n- 连接检测收到有效的配对握手响应后才显示可达。开始定位时，iPhone 仍会验证已保存的配对。\n- 选择 Shadowrocket 时，WrapPin 固定通过 `10.7.0.1` 连接本机，避免误连同网段的其他地址。\n\n如果仍遇到 `UnexpectedEof`，请保留配对文件，确认 Shadowrocket「设置 → 其它」中的「包含路由 10.7.0.1/32」已开启，在 Wi-Fi 下重连 VPN 后重试。也可以用同一份配对文件切换到 LocalDevVPN 对比。[排查步骤](https://github.com/suversal/WrapPin/blob/v1.0.30/Documentation/ShadowrocketIntegration.zh-CN.md)\n\n两版均为 iOS/iPadOS 18.0+ 未签名 IPA。使用 SideStore 请选择 Standard。Tunnel 的主 App 和内置扩展都需要匹配的 Packet Tunnel 签名配置。覆盖升级时沿用原版本类型和签名身份。[安装说明](https://github.com/suversal/WrapPin/blob/v1.0.30/Documentation/Installation.zh-CN.md)\n\n### What's new\n\n- Fix a misleading pairing rejection message when the connection closes during the initial handshake ([#79](https://github.com/suversal/WrapPin/issues/79)). WrapPin retries an early disconnect once on a new connection.\n- Connection checks now require a valid pairing handshake response. The iPhone still verifies the saved pairing when a location session starts.\n- Shadowrocket connections use the device route at `10.7.0.1` to avoid other addresses on the same subnet.\n\nIf you still see `UnexpectedEof`, keep the pairing file, enable **Include Route 10.7.0.1/32** in Shadowrocket under **Settings → Other**, then reconnect the VPN on Wi-Fi. Try LocalDevVPN with the same pairing file to compare results. [Troubleshooting](https://github.com/suversal/WrapPin/blob/v1.0.30/Documentation/ShadowrocketIntegration.md)\n\nBoth IPAs are unsigned and require iOS/iPadOS 18.0 or later. Use Standard for SideStore. Tunnel requires matching Packet Tunnel signing profiles for the app and its embedded extension. Upgrade the same edition with the existing signing identity. [Installation guide](https://github.com/suversal/WrapPin/blob/v1.0.30/Documentation/Installation.md)\n\n### SHA-256\n\n- `WrapPin-Standard-1.0.30-build123-unsigned.ipa`\n  - SHA-256 `ea73936f6dda5d4afaffd85feef581cf06c13a21a293294938ca595deb42baf2`\n- `WrapPin-Tunnel-1.0.30-build123-unsigned.ipa`\n  - SHA-256 `157ffb7f897b07749bbab731cc0e2013e41fbc2b9df666a32d9ef1aeb58e0f1c`",
+          "beta": false
+        },
+        {
           "version": "1.0.29",
           "buildVersion": "1",
           "date": "2026-11-30T13:16:28Z",
@@ -3079,16 +3089,6 @@
           "sha256": "3083b4e6b490e98d298d2f35ead1cd4901f8cb59a4630de6f4954f128918b07b",
           "localizedDescription": "## 中文\n\n这是 WrapPin 1.0.1（Build 2）测试版更新。\n\n### 本次修复\n\n- 修复地图选点后仍显示英文 `Dropped Pin` 和 `Selected from the map` 的问题。\n- 将坐标输入和地址查询中的动态提示纳入中英文自动本地化。\n- 修复复制按钮没有复制经纬度的问题；现在会复制六位小数格式的真实坐标，例如 `31.230416, 121.473701`。\n- 将含义不清的图标按钮改为“复制坐标”，复制成功后显示“已复制坐标”。\n\n### 安装\n\n下载 `WrapPin-1.0.1-build2.ipa`，使用 SideStore 或自己的 Apple 开发者签名重新签名后安装。建议直接覆盖安装旧版本，以保留本地设置与配对记录。\n\nSHA-256：`3083b4e6b490e98d298d2f35ead1cd4901f8cb59a4630de6f4954f128918b07b`\n\n> 此 IPA 未签名，只能在你拥有并控制的设备上用于开发、测试或个人用途。\n\n## English\n\nWrapPin 1.0.1 (Build 2) is a test update.\n\n### Fixes\n\n- Localized the dynamic map-pin fallback labels that previously appeared as `Dropped Pin` and `Selected from the map` in Chinese.\n- Localized coordinate-entry and reverse-geocoding status text.\n- Fixed the copy action so it now copies the actual latitude and longitude with six decimal places.\n- Replaced the ambiguous icon-only action with a visible “Copy coordinates” label and confirmation feedback.\n\n### Installation\n\nDownload `WrapPin-1.0.1-build2.ipa` and re-sign it with SideStore or your own Apple developer identity. Install it over the previous version to preserve local settings and pairing records.\n\nSHA-256: `3083b4e6b490e98d298d2f35ead1cd4901f8cb59a4630de6f4954f128918b07b`\n\n> This IPA is unsigned and intended only for development, testing, or personal use on devices you own and control.",
           "beta": false
-        },
-        {
-          "version": "1.0.0",
-          "buildVersion": "1",
-          "date": "2026-09-14T12:40:25Z",
-          "downloadURL": "https://github.com/suversal/WrapPin/releases/download/v1.0.0/WrapPin-1.0.0-build1.ipa",
-          "size": 3851130,
-          "sha256": "de371230f51cf16f2309926bc5c504eb67dbdd3640ca30b35d02aedc741f19d6",
-          "localizedDescription": "# WrapPin 1.0.0\n\nWrapPin 1.0.0 是这个非官方 Roam Control 社区分支的首个稳定版本，提供完整简体中文界面、连接稳定性优化、诊断能力、独立品牌和深浅色图标。\n\n## 下载与安装\n\n- 安装包：`WrapPin-1.0.0-build1.ipa`\n- 版本：`1.0.0`（Build `1`）\n- 最低系统：iOS 27.0\n- 架构：arm64\n- 签名：未签名，请使用 SideStore 或自己的 Apple 开发者身份签名安装\n- SHA-256：`de371230f51cf16f2309926bc5c504eb67dbdd3640ca30b35d02aedc741f19d6`\n\n请下载 Assets 中以 `.ipa` 结尾的文件。`Source code (zip)` 和 `Source code (tar.gz)` 是 GitHub 自动生成的源码包，不能直接作为 SideStore 安装包使用。\n\n## 主要更新\n\n- 简体中文界面、配对引导、连接恢复和中文文档。\n- 固定位置与模拟步行路线，支持收藏、历史记录和真实位置恢复。\n- 优化长时间配对任务和 LocalDevVPN 端点选择。\n- 更清晰的连接状态、诊断和恢复提示。\n- 工程、Target、Scheme、Bundle ID、URL Scheme、原生桥接和文档统一使用 WrapPin 名称。\n- 新增独立的日间与夜间 App 图标。\n\n## 验证情况\n\n- Rust 原生桥接已通过 arm64 iPhone 和 Apple Silicon 模拟器构建。\n- 中文覆盖检查和 33 条原生错误分类检查通过。\n- 无签名 Release 构建、IPA 结构、版本、架构、隐私清单及许可证资源检查通过。\n- 较早候选版本已经完成真机安装和核心功能测试；公开发布后仍建议用最终 1.0.0 IPA 再做一次真机安装确认。\n\n## 许可证与归属\n\nWrapPin 不是上游官方版本。项目保留原作者版权说明与上游归属；当前源码采用 PolyForm Noncommercial License 1.0.0，第三方组件继续遵循各自许可证。\n\n---\n\n# English\n\nWrapPin 1.0.0 is the first stable release of this unofficial, community-maintained Roam Control fork. It adds complete Simplified Chinese localization, connection hardening, diagnostics, independent WrapPin branding, and dedicated light/dark icons.\n\n## Download and install\n\n- Package: `WrapPin-1.0.0-build1.ipa`\n- Version: `1.0.0` (Build `1`)\n- Minimum OS: iOS 27.0\n- Architecture: arm64\n- Signing: unsigned; sign with SideStore or your own Apple development identity\n- SHA-256: `de371230f51cf16f2309926bc5c504eb67dbdd3640ca30b35d02aedc741f19d6`\n\nDownload the file ending in `.ipa` from Assets. GitHub generates `Source code (zip)` and `Source code (tar.gz)` automatically; those source archives cannot be installed with SideStore.\n\n## Highlights\n\n- Simplified Chinese interface, pairing guidance, connection recovery, and documentation.\n- Fixed-location and simulated walking-route workflows with favourites, history, and real-location restoration.\n- More reliable long-running pairing and LocalDevVPN endpoint selection.\n- Clearer connection state, diagnostics, and recovery guidance.\n- Consistent WrapPin naming across the project, target, scheme, bundle identifier, URL scheme, native bridge, and documentation.\n- Dedicated light and dark app icons.\n\n## Verification\n\n- The Rust bridge builds for arm64 iPhone and Apple Silicon simulator.\n- Localization coverage and 33 native failure-classification checks pass.\n- The unsigned Release build, IPA structure, version, architecture, privacy manifest, and legal resources were verified.\n- Earlier candidates passed physical-device installation and core-flow testing; one final installation check with the public 1.0.0 IPA is still recommended.\n\n## Licence and attribution\n\nWrapPin is not an official upstream edition. It preserves the original copyright notice and upstream attribution. Current source is available under the PolyForm Noncommercial License 1.0.0; third-party components retain their own licences.",
-          "beta": false
         }
       ],
       "appPermissions": {
@@ -3096,11 +3096,11 @@
         "privacy": {}
       },
       "sourceURL": "https://github.com/suversal/wrappin",
-      "version": "1.0.29",
-      "versionDate": "2026-11-30T13:16:28Z",
-      "versionDescription": "## WrapPin 1.0.29（Build 108）\n\n### 更新内容\n\n- 自定义路线支持「直线连接 / 步行 / 驾车」道路规划（#74）：选择起终点时可生成最多 3 条备选道路路线，添加途经点（最多 25 个）时按顺序沿道路规划，收藏与历史会同时保留原始途经点与道路轨迹以便离线秒开与再次编辑。\n- 修复关闭自定义路线预览残留终点选点（#75）：在未开启模拟前关闭自定义路线预览，直接退回未选中状态，不再变成路线终点的单点选点卡片。\n- 优化自定义路线停止模拟体验：停止模拟并恢复真实位置后，自动回到自定义路线编辑页，保留刚才的途经点、规划方式、坐标模式与速度，无需重新选点。\n\n### What's New\n\n- Custom Route Road Planning (#74): Added a Straight line / Walking / Driving routing selector to the custom route editor, with up to 3 alternative routes for 2-point routes, sequential road routing for up to 25 waypoints, and offline-cached saved road routes.\n- Fix Custom Route Preview Close (#75): Closing a custom route preview now clears the temporary destination pin instead of leaving the destination selected on the map.\n- Reopen Custom Route Editor on Stop: Stopping a custom route simulation automatically returns to the custom route editor with your waypoints, routing style, coordinate mode, and speed preserved.\n\n### 安装包与校验（iOS/iPadOS 18.0+，未签名）\n\n- Standard（SideStore 推荐）：`WrapPin-Standard-1.0.29-build108-unsigned.ipa`\n  - SHA-256: `4e50863757114cf4a3bc01fdca99affa11b523ada76c5e62b72fdad896753748`\n- Tunnel（内置隧道，需匹配 Packet Tunnel 签名配置）：`WrapPin-Tunnel-1.0.29-build108-unsigned.ipa`\n  - SHA-256: `2b00230736444015236743df295fbc38e25e0549cca20e8975b2c8042fa5b689`",
-      "downloadURL": "https://github.com/suversal/WrapPin/releases/download/v1.0.29/WrapPin-Standard-1.0.29-build108-unsigned.ipa",
-      "size": 7310602
+      "version": "1.0.30",
+      "versionDate": "2026-12-28T03:48:04Z",
+      "versionDescription": "## WrapPin 1.0.30（Build 123）\n\n### 更新内容\n\n- 修复 [#79](https://github.com/suversal/WrapPin/issues/79) 中配对握手提前断开时误报「iPhone 拒绝了已保存的配对会话」的问题。首次握手意外断开时，WrapPin 会新建连接重试一次。\n- 连接检测收到有效的配对握手响应后才显示可达。开始定位时，iPhone 仍会验证已保存的配对。\n- 选择 Shadowrocket 时，WrapPin 固定通过 `10.7.0.1` 连接本机，避免误连同网段的其他地址。\n\n如果仍遇到 `UnexpectedEof`，请保留配对文件，确认 Shadowrocket「设置 → 其它」中的「包含路由 10.7.0.1/32」已开启，在 Wi-Fi 下重连 VPN 后重试。也可以用同一份配对文件切换到 LocalDevVPN 对比。[排查步骤](https://github.com/suversal/WrapPin/blob/v1.0.30/Documentation/ShadowrocketIntegration.zh-CN.md)\n\n两版均为 iOS/iPadOS 18.0+ 未签名 IPA。使用 SideStore 请选择 Standard。Tunnel 的主 App 和内置扩展都需要匹配的 Packet Tunnel 签名配置。覆盖升级时沿用原版本类型和签名身份。[安装说明](https://github.com/suversal/WrapPin/blob/v1.0.30/Documentation/Installation.zh-CN.md)\n\n### What's new\n\n- Fix a misleading pairing rejection message when the connection closes during the initial handshake ([#79](https://github.com/suversal/WrapPin/issues/79)). WrapPin retries an early disconnect once on a new connection.\n- Connection checks now require a valid pairing handshake response. The iPhone still verifies the saved pairing when a location session starts.\n- Shadowrocket connections use the device route at `10.7.0.1` to avoid other addresses on the same subnet.\n\nIf you still see `UnexpectedEof`, keep the pairing file, enable **Include Route 10.7.0.1/32** in Shadowrocket under **Settings → Other**, then reconnect the VPN on Wi-Fi. Try LocalDevVPN with the same pairing file to compare results. [Troubleshooting](https://github.com/suversal/WrapPin/blob/v1.0.30/Documentation/ShadowrocketIntegration.md)\n\nBoth IPAs are unsigned and require iOS/iPadOS 18.0 or later. Use Standard for SideStore. Tunnel requires matching Packet Tunnel signing profiles for the app and its embedded extension. Upgrade the same edition with the existing signing identity. [Installation guide](https://github.com/suversal/WrapPin/blob/v1.0.30/Documentation/Installation.md)\n\n### SHA-256\n\n- `WrapPin-Standard-1.0.30-build123-unsigned.ipa`\n  - SHA-256 `ea73936f6dda5d4afaffd85feef581cf06c13a21a293294938ca595deb42baf2`\n- `WrapPin-Tunnel-1.0.30-build123-unsigned.ipa`\n  - SHA-256 `157ffb7f897b07749bbab731cc0e2013e41fbc2b9df666a32d9ef1aeb58e0f1c`",
+      "downloadURL": "https://github.com/suversal/WrapPin/releases/download/v1.0.30/WrapPin-Standard-1.0.30-build123-unsigned.ipa",
+      "size": 7318542
     },
     {
       "name": "tamio",
@@ -3428,9 +3428,9 @@
           "version": "1.3.41",
           "buildVersion": "1",
           "date": "2026-12-26T00:58:43Z",
-          "downloadURL": "https://github.com/oilycn/Gnoix/releases/download/v1.3.41/Gnoix_v1.3.41_b222.ipa",
-          "size": 19348619,
-          "sha256": "45494efbd2ac7cf5014e57a09b3fe91838b14395074656b44d2074a150dc82dc",
+          "downloadURL": "https://github.com/oilycn/Gnoix/releases/download/v1.3.41/Gnoix_v1.3.41_b226.ipa",
+          "size": 19425219,
+          "sha256": "5f5afb0596163bbaef5891dcaf0f1c09bfc7d2ccf53180e973128d5c42947eb5",
           "localizedDescription": "• 适配 Apple 最新登录认证变动，修复登录报错 -20970 与 -29004 新设备身份拒签，增强端内 Anisette 瞬断重连\n• 重做 Apple ID 登录与双重认证界面：实时展示登录与身份匹配进度，登录中自动收起键盘\n• 新增单开模式内置真 JIT 支持，并优化宿主与插件首次切换流畅度\n• 优化双协议配对异常与 InvalidHostID 处理，减少无效重签并自动清理失效半边凭证\n• 精准对齐系统设置存储空间统计口径",
           "beta": false
         },
@@ -3553,8 +3553,8 @@
       "version": "1.3.41",
       "versionDate": "2026-12-26T00:58:43Z",
       "versionDescription": "• 适配 Apple 最新登录认证变动，修复登录报错 -20970 与 -29004 新设备身份拒签，增强端内 Anisette 瞬断重连\n• 重做 Apple ID 登录与双重认证界面：实时展示登录与身份匹配进度，登录中自动收起键盘\n• 新增单开模式内置真 JIT 支持，并优化宿主与插件首次切换流畅度\n• 优化双协议配对异常与 InvalidHostID 处理，减少无效重签并自动清理失效半边凭证\n• 精准对齐系统设置存储空间统计口径",
-      "downloadURL": "https://github.com/oilycn/Gnoix/releases/download/v1.3.41/Gnoix_v1.3.41_b222.ipa",
-      "size": 19348619
+      "downloadURL": "https://github.com/oilycn/Gnoix/releases/download/v1.3.41/Gnoix_v1.3.41_b226.ipa",
+      "size": 19425219
     },
     {
       "name": "GestaltX",
@@ -4829,6 +4829,66 @@
       "category": "other",
       "versions": [
         {
+          "version": "1.0.38",
+          "buildVersion": "1",
+          "date": "2026-12-28T06:21:25Z",
+          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.38/lara-f2.ipa",
+          "size": 12329139,
+          "sha256": "4ee50949baa959bdfc609554585898ca143c6fb275a4e8f8a2f304d15da6c6f7",
+          "localizedDescription": "# lara-f2 v1.0.38\n\nMTE/wide-VA PTOV physical-aperture validation and raw alias readback fix (#157).\n\n## Changes\n- PTOV stride validation no longer rejects `virtualStart` values outside the profile's\n  normal kernel-image ranges (e.g. `0xfffffdf000000000` physical-aperture alias on\n  iPhone18,3/24A437); PA alignment/page count still validated.\n- Added `krw_kread64_alias()` raw alias read for the socket marker readback, trying\n  raw/normalized/preserved alias variants; only verified aliases are installed.\n- Retained detailed carrier failure diagnostics and fail-closed MTE `-14` behavior\n  (no risky degraded ANE fallback).\n- Version 1.0.38 (39). `darksword`=0, literal `\\n`=0.\n\n## Verification (iPhone 16e 24A435)\n- Release build `** BUILD SUCCEEDED **`.\n- `-lifetest -lifetestnsbar`: CONTEXT_VERIFY PASS, carrier ACTIVE, RemoteCall synthetic=1,\n  remote getpid=1250, NSBar apply/update/stop=1/1/1, DEINIT PASS.\n- A18/24A437 retest pending.\n\n## Assets\n- `lara-f2.ipa` — Release build (unsigned/stripped, 1.0.38 (39)).\n- `lara-f2.ipa.sha256` — SHA-256\n  `4ee50949baa959bdfc609554585898ca143c6fb275a4e8f8a2f304d15da6c6f7`.",
+          "beta": false
+        },
+        {
+          "version": "1.0.37",
+          "buildVersion": "1",
+          "date": "2026-12-28T06:07:42Z",
+          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.37/lara-f2.ipa",
+          "size": 12329031,
+          "sha256": "280703083fa67d7f47931c0a65d3276dbcc9da66c9a03f5e525089a5359bee42",
+          "localizedDescription": "# lara-f2 v1.0.37\n\nMTE/wide-VA carrier hardening, RemoteCall profile offsets/safety, template hash binding,\nand removal of the risky MTE degraded ANE fallback.\n\n## Changes\n- **MTE:** removed `gKrwMteDegraded` ANE fallback (fail-closed `-14` with localized status).\n  `krw_user_va_to_pa` tries all pmap root candidates (VA / PTOV PA / PA alias) and both\n  L1 masks (0x3f / 0x7); PTOV stride/alias retries retained; detailed failure logs.\n- **Socket carrier:** socketDebug preflight, close getsockopt + empty-queue verification,\n  retained carrier context across `krw_fini`/`krw_init` (`FINI_RETAINED`/`INIT_RETAINED`).\n- **RemoteCall:** profile-driven machine flags/options and thread CpuDatap; tried-thread\n  blacklist; `task_exc_guard` restorePending retry; existing background health/rebuild.\n- **Templates:** optional profile `ane_template.size`/`sha256` SHA-256+size binding\n  verified against loaded `.hwx` when present.\n- **Still pending:** full Terminus host_statistics64 read relay + zero/max/exact ANE\n  carriers and acknowledged bulk session (profile `bulk_read_*` unused); requires sealed\n  profile/template hashes from CI.\n- Version 1.0.37 (38). `darksword`=0, literal `\\n`=0.\n\n## Verification (iPhone 16e 24A435)\n- Release build `** BUILD SUCCEEDED **`.\n- `-lifetest -lifetestnsbar`: CONTEXT_VERIFY PASS, carrier ACTIVE, RemoteCall synthetic=1,\n  remote getpid=1250, NSBar apply/update/stop=1/1/1, DEINIT PASS.\n- MTE hardware retest pending.\n\n## Assets\n- `lara-f2.ipa` — Release build (unsigned/stripped, 1.0.37 (38)).\n- `lara-f2.ipa.sha256` — SHA-256\n  `280703083fa67d7f47931c0a65d3276dbcc9da66c9a03f5e525089a5359bee42`.",
+          "beta": false
+        },
+        {
+          "version": "1.0.36",
+          "buildVersion": "1",
+          "date": "2026-12-28T05:52:40Z",
+          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.36/lara-f2.ipa",
+          "size": 12326795,
+          "sha256": "00252ff62599a4b486cf061f7684b3e2ce8c78f03ed3b34e7b82f582edc62aaf",
+          "localizedDescription": "# lara-f2 v1.0.36\n\nMTE/wide-VA socket carrier fix (#157), dirtyZero empty-section fix (PR #162), Unblacklist\nEPERM fix (PR #161), and 3-app bypass xattr validation (PR #160).\n\n## Changes\n- **#157 MTE `-14` / carrier:** wide-VA L1 index now uses 6 bits (`& 0x3f`) for 42-bit\n  profiles; PTOV stride validation skips empty entries; carrier marker readback tries\n  normalized/preserved alias variants; added detailed failure diagnostics. Removed the\n  hard `-14` block: if carrier still fails on MTE, init continues in degraded ANE mode\n  with `MTE_DEGRADED_ANE_FALLBACK` and a localized UI warning instead of refusing to\n  initialize.\n- **PR #162 (#37/#42):** dirtyZero hides sections with no compatible tweaks for the\n  running iOS version and shows the visible count.\n- **PR #161 (#122):** Unblacklist uses `lara_overwritefile(..., fallback_vfs: true)`\n  (clear immutable ownership via apfs_own/apfs_mod, VFS fallback when target missing).\n- **PR #160 (#148):** sbx escape bucket0/seed paths verify xattr write/removexattr\n  before success; if xattr fails, continue to next escape method.\n- Version 1.0.36 (37). `darksword`=0, literal `\\n`=0.\n\n## Verification (iPhone 16e 24A435)\n- `-lifetest -lifetestnsbar`: carrier ACTIVE, CONTEXT_VERIFY PASS, RemoteCall\n  synthetic=1, remote getpid=1141, NSBar apply/update/stop=1/1/1, DEINIT PASS.\n- `-sysinit`: VFS ready; sbx seed extension `fd=12 errno=0`,\n  `escaped! (seed, file+xattr verified)`, `sbx_escape rc=0`, DEINIT PASS.\n- A18/24A437 retest pending with diagnostics/log requested.\n\n## Assets\n- `lara-f2.ipa` — Release build (unsigned/stripped, 1.0.36 (37)).\n- `lara-f2.ipa.sha256` — SHA-256\n  `00252ff62599a4b486cf061f7684b3e2ce8c78f03ed3b34e7b82f582edc62aaf`.",
+          "beta": false
+        },
+        {
+          "version": "1.0.35",
+          "buildVersion": "1",
+          "date": "2026-12-28T05:44:31Z",
+          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.35/lara-f2.ipa",
+          "size": 12326415,
+          "sha256": "35a5023a54cdfcc0f5505e72c21cdf3087a6877ed88ac1ecd2debb4edca993e2",
+          "localizedDescription": "# lara-f2 v1.0.35\n\niPhone 17/A18 24A437 KASLR/RemoteCall fix (#157), passcode backup directory fix (PR #159),\nand iOS 17+ sbxoverwrite ownership fix (PR #158).\n\n## Changes\n- **#157 iPhone18,3 / 24A437:** profile `slide_leak=lzfse_bvxn` and `slide_pin` are valid\n  and the leak pinned the slide in the log. The real failure was PTOV table layout\n  (`SOCKET_CARRIER setup failed: no PTOV-mapped locked page`) leaving RemoteCall on the\n  slow ANE backend. v1.0.35 validates/selects PTOV entry stride (`0x18`, `0x20`, `0x10`)\n  with lookup fallback so padded A18/wide-VA PTOV tables map the locked page. Also\n  changed MTE carrier-failure code from `-13` to `-14` (localized distinct status) so\n  it no longer shows the misleading \"No KASLR leak trigger\" message.\n- **PR #159 (#155):** passcode backups moved to `Documents/PasscodeBackups/`; errors\n  logged; old backups in `/var/mobile/.DO-NOT-DELETE-lara/PasscodeThemes/Originals` are\n  not auto-migrated (copy manually if needed).\n- **PR #158 (#122):** `clearImmutableForOverwriteIfNeeded` handles iOS 17+ via\n  `apfs_own(path,501,501)` + `apfs_mod(path, S_IFREG|0644)` when path not writable.\n- Version 1.0.35 (36). `darksword`=0, literal `\\n`=0.\n\n## Verification (iPhone 16e 24A435)\n- Release `iphoneos` build `** BUILD SUCCEEDED **`.\n- `-lifetest -lifetestnsbar`: carrier ACTIVE, CONTEXT_VERIFY PASS, RemoteCall\n  synthetic=1, remote getpid=932, NSBar apply/update/stop=1/1/1, DEINIT PASS.\n- A18/24A437 retest pending from reporter.\n\n## Assets\n- `lara-f2.ipa` — Release build (unsigned/stripped, 1.0.35 (36)).\n- `lara-f2.ipa.sha256` — SHA-256\n  `35a5023a54cdfcc0f5505e72c21cdf3087a6877ed88ac1ecd2debb4edca993e2`.",
+          "beta": false
+        },
+        {
+          "version": "1.0.34",
+          "buildVersion": "1",
+          "date": "2026-12-28T05:36:10Z",
+          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.34/lara-f2.ipa",
+          "size": 12323699,
+          "sha256": "cf57bcf2edc1e3eb8d01f25c9800b7496fbd76e337a2150ce7d29067e001896c",
+          "localizedDescription": "# lara-f2 v1.0.34\n\nRemoteCall background recovery, MTE hardening, PR #156 font verification fix, and #149\nMTE ANE-DMA safety gate.\n\n## Changes\n- **Background/home RemoteCall recovery:** non-MTE keeps ANE backend alive so carrier\n  resume works after background; MTE keeps carrier active across background; foreground\n  probes `getpid` and rebuilds stale RemoteCall (destroy + cleanup + retry).\n- **MTE/RemoteCall P0:** exact/no-readback writes for TRO/mutex/options/task_exc_guard;\n  per-task refcounted `task_exc_guard` registry with dead-task sweep; ksafe mapped-page\n  snapshot gating proc walk/`krw_is_mapped`; full `proc_ro->task`/vm_map/pmap context\n  verification in `krw_init`; template patch-offset bounds validation; socket carrier\n  close failure retains carrier instead of closing/ANE fallback.\n- **#149 MTE gate:** sysctl hardware MTE detection; on MTE release/scrub ANE, refuse all\n  further ANE model loads, fail closed if carrier setup fails\n  (`MTE_ANE_FALLBACK_REFUSED`), show localized warning in UI.\n- **PR #156 (#133/#150):** font verification accepts zero-padded target files (prefix +\n  zero-tail check) in FontPicker and FontPatcherView.\n- Version 1.0.34 (35). `darksword`=0, literal `\\n`=0.\n\n## Verification (iPhone 16e 24A435)\n- `-lifetest -lifetestnsbar`: CONTEXT_VERIFY PASS, ANE retained (non-MTE), RemoteCall\n  synthetic=1, remote getpid=932, NSBar apply/update/stop=1/1/1, DEINIT PASS.\n- `-lifetest -lifetestbgstat`: StatBar apply=1; background carrier DEINIT PASS; foreground\n  `resumeAfterBackground carrier=0`, RemoteCall reinit synthetic=1, rcready=true.\n- MTE hardware retest pending on A19/24B156.\n\n## Assets\n- `lara-f2.ipa` — Release build (unsigned/stripped, 1.0.34 (35)).\n- `lara-f2.ipa.sha256` — SHA-256\n  `cf57bcf2edc1e3eb8d01f25c9800b7496fbd76e337a2150ce7d29067e001896c`.",
+          "beta": false
+        },
+        {
+          "version": "1.0.33",
+          "buildVersion": "1",
+          "date": "2026-12-28T04:49:26Z",
+          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.33/lara-f2.ipa",
+          "size": 12317007,
+          "sha256": "d0720ce8c5da4a4999a7b6934f984e26061ae530479d3dc7dff1268b4899fd7b",
+          "localizedDescription": "# lara-f2 v1.0.33\n\nPR integration release: A19 Pro MTE mitigations (#120/#141), system/animation/camera\ntweaks + safe Solarium + SBCustomizer fixes (#119), contributor Tweak Loader / recipe SDK /\nSnowBoard 2.0 compatibility (#130), plus the main-menu button label fix.\n\n## Changes\n- **#141 A19 MTE ANE cleanup:** after the socket carrier becomes active, unload ANE\n  models, close the IOKit connection and release cached ANE client/state.\n- **#120 VFS-only Font Overwrite + label fix:** **Initialize System** remains exactly\n  \"Initialize System\" (`vfs_init` + `sbx_escape`), localized en/zh-Hans/zh-Hant.\n  **Font Overwrite** is a separate row/button that runs `vfs_init` only with a\n  \"VFS only (skips sandbox escape)\" caption — no combined \"Initialize System Font\n  Overwrite\" label.\n- **#119 System tweaks:** System Tweaks, Animation Tweaks, Camera Tweaks, Flag Flipper +\n  preference store/backups; Liquid Glass Safe Solarium mode/extra iOS 27 keys with\n  preference flush + respring UX; SBCustomizer revert/apply + HomeBar restore fixes;\n  OTA VFS wording. Skipped superseded ANE-rotation/CI/pbxproj pieces and duplicates.\n- **#130 Tweak Loader:** JSON recipe SDK, built-in recipes, import/export/editor/preview,\n  SnowBoard .theme/IconBundles/IconOptions import/export + Classic preview, JSTweakParams\n  integration, docs/TWEAK_LOADER.md, localized Tweak Loader toolbar entry.\n- Version 1.0.33 (34). `darksword`=0, literal `\\n`=0 in built binary.\n\n## Verification (iPhone 16e `iPhone17,5` 24A435)\n- Release `iphoneos` build `** BUILD SUCCEEDED **`.\n- `-lifetest -lifetestnsbar`: `SOCKET_CARRIER ACTIVE`, `ANE backend released\n  (socket carrier active, MTE-safe)`, RemoteCall `synthetic=1`, `remote getpid=37`,\n  NSBar apply/update/stop=1/1/1, carrier DEINIT PASS.\n- `-sysinit`: VFS `rc=0 vfs_isready=true`; sbx seed extension `fd=12 errno=0`,\n  `escaped!`, `sbx_escape rc=0`; teardown/DEINIT PASS.\n- Main menu label confirmed working on device by user after separate-row fix.\n\n## Assets\n- `lara-f2.ipa` — Release build (unsigned/stripped, 1.0.33 (34)).\n- `lara-f2.ipa.sha256` — SHA-256\n  `d0720ce8c5da4a4999a7b6934f984e26061ae530479d3dc7dff1268b4899fd7b`.\n\nRe-sign with your own team/bundle id for other devices. Use only on hardware you own or are\nexplicitly authorized to test. Data-only kernel R/W; no RO/SPTM writes, no kcall, no persistence.",
+          "beta": false
+        },
+        {
           "version": "1.0.31",
           "buildVersion": "1",
           "date": "2026-12-27T19:07:23Z",
@@ -5067,66 +5127,6 @@
           "sha256": "8dd49bc287cd014379e9cfa3932ab7243bd11a6dca32385fc219c99d3d64c940",
           "localizedDescription": "# lara-f2 v1.0.8\n\nIssue #5 follow-up: per-build ANE F2 template slot map from signed profiles (fixes\niPhone18,2 / 24B156 panic) + profile-cache stale-ETag refetch fix.\n\n## Root cause\nv1.0.7 got past profile + ANE model load on iPhone18,2 / 24B156 (27.2.1) but panicked in\n`ANE_DoProgramCreate` because lara's template crafting slots (`P=0x16b/0x16c/0x16d/0x16e/\n0x129/0x171`) and kread delta28 (`0xffffe180 = 0xa0-0x1f20`) were hardcoded for the 27.0\n`24A435` AppleH16ANEInterface (10.19.6). On 24B156 (kext 10.102.4) `programLoadFromMachoFile`\nframe grew `0xf0 -> 0x100` (moving saved x21/x20 slots by +0x10) and the second\n`ANE_DoProgramCreate` store changed `[x28,#0x1f20]` -> `[x28,#0x1f58]`.\n\n## Changes\n- Parse/validate signed profile `ane_template` (CI schema `ane_f2_slot_map`): store offset,\n  slots x20/x21/x28 low/high/add, read resource/pointer/final/delta20/delta28, benign\n  payloads, write deltas, and template `patch_offsets`. Fail closed with\n  `PROFILE_INCOMPLETE ane_template=0` if absent.\n- `libkrw.m` patches read/benign/write HWX templates entirely from `ane_template`\n  (24A435: slots 0x16b/0x16c/0x16d/0x16e/0x129/0x171, store 0x1f20, delta28 0xffffe180;\n  24B156: slots 0x16f/0x170/0x171/0x172/0x12d/0x175, store 0x1f58, delta28 0xffffe148).\n- `RemoteProfileUpdater.swift`: do not send If-None-Match when the cached profile file is\n  missing; on a 304 with `cache_verify=0` drop the stale ETag and refetch unconditionally\n  (fixes `-profileclear` workaround / `NO PROFILE available` loop from old ETag files).\n- No hardcoded offsets/LRs/compat gates; offsets only from remote signed Worker profile then\n  cache (`*.signed.v3.json`); no SPTM/AMFI changes.\n\n## Verification\n- Build: `** BUILD SUCCEEDED **`, version 1.0.8 (9).\n- Signed profile check: `iPhone18,2 24B156` `ane_template` from CI artifact\n  `offsets-b017-51973643610` has store 0x1f58, slots x21_lo/hi 0x16f/0x170, x20_lo/hi\n  0x171/0x172, x20_add 0x175, x28_add 0x12d, delta28 0xffffe148; `iPhone17,5 24A435`\n  has store 0x1f20, slots 0x16b/0x16c/0x16d/0x16e, x20_add 0x171, x28_add 0x129,\n  delta28 0xffffe180.\n- Binary markers in final IPA: `ane_template`=2, `ane_f2_slot_map`=1, `bad-ane-template`=11,\n  `ETAG STALE`=1, `hwx template subtype retarget`=1, `slide_pin=`=1, `darksword`=0.\n- Device 24A435 regression: install/launch could not complete at release time because the\n  iPhone 16e was locked/unavailable to CoreDevice; previous v1.0.5/v1.0.7 24A435 receipts\n  (cold pin, carrier, selftest, lifetest) remain; re-run when unlocked. The 24A435\n  `ane_template` values are identical to the previously hardcoded ones, so behavior is\n  unchanged.\n\n## Assets\n- `lara-f2.ipa` — development-signed IPA (`com.example.calk1.lara`, team `3X5K7V8H2L`, version 1.0.8 (9)).\n- `lara-f2.ipa.sha256` — SHA-256 `8dd49bc287cd014379e9cfa3932ab7243bd11a6dca32385fc219c99d3d64c940`.\n\nRe-sign with your own team/bundle id for other devices. Use only on hardware you own or are explicitly authorized to test. Data-only kernel R/W; no RO/SPTM writes, no kcall, no persistence.",
           "beta": false
-        },
-        {
-          "version": "1.0.7",
-          "buildVersion": "1",
-          "date": "2026-12-26T15:58:29Z",
-          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.7/lara-f2.ipa",
-          "size": 6165219,
-          "sha256": "7c3993abebc9831b3451323a273cf5682b9c9190cb83763945cea23e1e924974",
-          "localizedDescription": "# lara-f2 v1.0.7\n\nANE model load fix for iOS 27.2.1 (24B156, iPhone18,2 / A19 Pro) — issue #5.\n\n## Root cause\nOn 27.2.1 aned only runs `_ANEMachoPatcher` when `kANEFPerformanceStatsMask` has the\nperTdStats bit set (`mask=2`). With lara's old `mask=1` options aned logs\n`perTdStats Model patching is not enabled`, leaves the app-container `.hwx` untrusted and\n`ANEProgramCreate` fails `0x17`. With `mask=2` the patcher runs, but v1.0.5 did not retarget\nthe HWX header `cpu_subtype` (template h17 subtype 9 vs iPhone18,2 profile subtype 10), so\nthe patched image was rejected `0x13`. v1.0.6 added subtype retargeting from the signed\nprofile (`ane_hwx_cpu_subtype`); v1.0.7 switches the load options to Terminus's\n`{kANEFModelType:kANEFModelPreCompiled, kANEFPerformanceStatsMask:@2}` (no\n`kANEFInMemoryModelIsCached`), giving patched+trusted DataVault load with the retargeted\nsubtype.\n\n## Changes\n- `libkrw.m` model load options: `kANEFPerformanceStatsMask=@2`, remove\n  `kANEFInMemoryModelIsCached` (matches Terminus `transport.m` mask=2 path that supports\n  27.0–27.2.1). QoS remains 21.\n- HWX template subtype retarget from signed profile `ane_hwx_cpu_subtype` (v1.0.6) remains:\n  iPhone18,2 24B156 profile subtype 10; 24A435 subtype 9 (no patch).\n- No hardcoded offsets/LRs/compat gates; offsets/profile data only from remote signed Worker\n  then cache (`*.signed.v3.json`); no SPTM/AMFI changes.\n- iPhone18,2 24B156 Worker profile now carries `slide_pin` (4 ANE sel0 LR candidates,\n  schema 1) as well as `ane_hwx_cpu_subtype=10`.\n\n## Verification\n- Built/version 1.0.7 (8); markers `kANEFPerformanceStatsMask`=1,\n  `hwx template subtype retarget`=1, `slide_pin=`=1, `darksword`=0,\n  `kANEFInMemoryModelIsCached`=0.\n- Offline profile checks: iPhone18,2 24B156 has `slide_pin` + subtype 10; iPhone17,5 24A435\n  subtype 9 (no retarget).\n- On-device 24A435 regression could not be re-run at release time because the test iPhone\n  was locked/unavailable to CoreDevice; v1.0.5/v1.0.6 code paths are unchanged except\n  statsMask 1→2 (Terminus-proven on 27.0.1 and 27.2.1).\n\n## Assets\n- `lara-f2.ipa` — development-signed IPA (`com.example.calk1.lara`, team `3X5K7V8H2L`, version 1.0.7 (8)).\n- `lara-f2.ipa.sha256` — SHA-256 `7c3993abebc9831b3451323a273cf5682b9c9190cb83763945cea23e1e924974`.\n\nRe-sign with your own team/bundle id for other devices. Use only on hardware you own or are explicitly authorized to test. Data-only kernel R/W; no RO/SPTM writes, no kcall, no persistence.",
-          "beta": false
-        },
-        {
-          "version": "1.0.6",
-          "buildVersion": "1",
-          "date": "2026-12-26T15:52:36Z",
-          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.6/lara-f2.ipa",
-          "size": 6165353,
-          "sha256": "e4c238a00d48df232d5dec5332a681693e28b5bd6e3f1e8b086f35e1a8bb346b",
-          "localizedDescription": "# lara-f2 v1.0.6\n\nANE HWX model cpu_subtype retargeting from the signed profile — fixes model load failure on\niPhone16,2 / iPhone 15 Pro Max (A17 Pro) iOS 27.0.1 build 24B156.\n\n## Root cause\nBundled `f2leak_tpl.hwx` / `leak23.hwx` are h17 Mach-O HWX models with header cpu_subtype 9.\nOn 24A435 (`iPhone17,5`) the ANE subtype is 9, so loads succeed. On 24B156 (`iPhone16,2`) the\nANE subtype is 7; aned `validateCpuSubtype` rejects subtype 9 before program create\n(`loadModel` reply suc=0), so all retries failed and `-7 SLIDE_FAIL` followed. Not a slide-pin\nor offsets issue.\n\n## Changes\n- Parse/validate `ane_hwx_cpu_subtype` (profile root or `extra_db_offsets`), with\n  `extra_db_offsets.hwx_cpusubtype` fallback, from the signed Worker profile.\n- In `krw_load_templates`, verify both HWX headers and patch offset 8 (cpu_subtype) of both\n  templates in memory when the profile subtype differs from the template source subtype\n  (`src=9 dst=7` on iPhone16,2/24B156; no patch on 24A435 `src=9 profile=9`).\n- Bump signed-profile cache path to `*.signed.v3.json` so devices refetch the updated\n  profiles carrying `ane_hwx_cpu_subtype`.\n- No hardcoded offsets/LRs/compat gates; offsets only from remote signed Worker profile then\n  cache; no SPTM/AMFI changes.\n\n## Verification\n- Signed profile `iPhone16,2 24B156`: `ane_hwx_cpu_subtype=7`; offline header retarget\n  `src=9 dst=7` for both templates, magic `0xbeefface` preserved.\n- Signed profile `iPhone17,5 24A435`: `ane_hwx_cpu_subtype=9`; no retarget.\n- Device regression on iPhone 16e `iPhone17,5` 24A435: (see release report receipts).\n\n## Assets\n- `lara-f2.ipa` — development-signed IPA (`com.example.calk1.lara`, team `3X5K7V8H2L`, version 1.0.6 (7)).\n- `lara-f2.ipa.sha256` — SHA-256 `e4c238a00d48df232d5dec5332a681693e28b5bd6e3f1e8b086f35e1a8bb346b`.\n\nRe-sign with your own team/bundle id for other devices. Use only on hardware you own or are explicitly authorized to test. Data-only kernel R/W; no RO/SPTM writes, no kcall, no persistence.",
-          "beta": false
-        },
-        {
-          "version": "1.0.5",
-          "buildVersion": "1",
-          "date": "2026-12-26T15:26:39Z",
-          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.5/lara-f2.ipa",
-          "size": 6165106,
-          "sha256": "3a0b1d352794f7f699af6a0bc73a3b422791d766bd0d4a28519f18392f6220d5",
-          "localizedDescription": "# lara-f2 v1.0.5\n\nCold-boot KASLR slide-pin fix (signed-profile only, no hardcoded offsets/LRs, no compatibility gates).\n\n## Root cause\nOn a cold cache (`-slideclear`, no `krw_slide_cache.txt`) the profile-driven pin already converged on the true slide (e.g. `slide pinned 0x3db08000 loops=37 hits=14 mask=0xf`), but calibration then called `kread64(filesetBase+slide)` while `gCtx.ready` was still 0. `kread64()` returned `-1` unconditionally, so every successful pin ended in `KRW_ERROR CALIBRATION_FAIL code=-10 mismatch` and `krw_init` retried until `SLIDE_FAIL`. The reported first-attempt `best=0x27404000 cnt=49 mask=0x1` was a single-candidate data collision masking the true multi-candidate slide in best/runner-up selection.\n\n## Changes\n- **Calibration fix**: set `gCtx.C` and `gCtx.ready = 1` before verifying the fileset-base header magic; clear `ready` on mismatch. `-rcdump3` cold pin now calibrates and stores the slide cache (`C=0x39400`).\n- **Terminus-style eligible vote selection**: `krw_pin_slide` only ranks slides whose mask satisfies the profile's `min_distinct`/`require_all` rule and computes the runner-up among eligible slides, so a noisy single-candidate peak cannot hide the true slide. Vote data still comes only from the signed remote Worker profile (`profile.slide_pin`, schema 1, 4 ANE sel0 LR candidates for 24A435).\n- No hardcoded slide/LR/offset tables; no compatibility gates; no SPTM/AMFI changes; offsets only from remote signed Worker profile then cache.\n\n## Verification (iPhone 16e iPhone17,5, iOS 27.0 24A435)\n- `-slideclear -lifetest`: `slide pinned 0x3db08000 loops=422 hits=24 mask=0xf second=0`, `cal out80=0x100000cfef18ecf C=0x39400`, `SLIDE_CACHE STORED`, `SOCKET_CARRIER ACTIVE`, selftest kread/kwrite PASS, `lifetest rcinit=1 remote getpid=620`.\n- Binary markers: `slide_pin=`=1, `SLIDE_PROFILE_UNAVAILABLE`=1, `darksword`=0; version 1.0.5 (6).\n\n## Assets\n- `lara-f2.ipa` — development-signed IPA (`com.example.calk1.lara`, team `3X5K7V8H2L`, version 1.0.5 (6)).\n- `lara-f2.ipa.sha256` — SHA-256 `3a0b1d352794f7f699af6a0bc73a3b422791d766bd0d4a28519f18392f6220d5`.\n\nRe-sign with your own team/bundle id for other devices. Use only on hardware you own or are explicitly authorized to test. Data-only kernel R/W; no RO/SPTM writes, no kcall, no persistence.",
-          "beta": false
-        },
-        {
-          "version": "1.0.4",
-          "buildVersion": "1",
-          "date": "2026-12-26T15:02:09Z",
-          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.4/lara-f2.ipa",
-          "size": 6164718,
-          "sha256": "1a8cc8eaff5237914fcd2b4fc3f4a5397c55035dbc31496e574822bac7903dab",
-          "localizedDescription": "# lara-f2 v1.0.4\n\nProfile-driven KASLR slide-pin integration for iPhone 16e (`iPhone17,5` / `24A435`) and iPhone 17 Pro Max (`iPhone18,2` / `24A446`, wide-VA).\n\n## Changes\n\n- **Signed `profile.slide_pin` parsing/validation**: `offsets_profile` validates schema/kind/slide range/low_mask/vote metadata and candidates, loads candidates into `gProfileExtra`, and rejects malformed slide_pin blocks (fail-closed). Profiles without slide_pin still work for cached-slide runs but cold pin fails with `SLIDE_PROFILE_UNAVAILABLE`.\n- **Profile-driven leak voting**: `libkrw` now populates `g_leak_lrs` from `profile.slide_pin.candidates[].low36` (no hardcoded return addresses), uses profile `slide.min/max/step/low_bits/low_mask`, vote thresholds (`min_hits/min_distinct/min_ratio/require_all`), and supports classic + wide-VA candidates. Removed hardcoded `KRW_SLIDE_MIN/MAX/STEP/COUNT` and the wrong ANE function-entry assignment.\n- **Cache invalidation**: profile cache path bumped to `*.signed.v2.json`; old cached profiles without slide_pin are ignored and re-fetched from the Worker. Offsets still come only from the remote Worker then local cache.\n- No compatibility gates, no bundled profiles, no hardcoded offset tables; binary `darksword`=0.\n\n## Assets\n\n- `lara-f2.ipa` — development-signed IPA (`com.example.calk1.lara`, team `3X5K7V8H2L`, version 1.0.4 (5)).\n- `lara-f2.ipa.sha256` — SHA-256 checksum (`1a8cc8eaff5237914fcd2b4fc3f4a5397c55035dbc31496e574822bac7903dab`).\n\nRe-sign with your own team/bundle id for other devices. Use only on hardware you own or are explicitly authorized to test. Data-only kernel R/W; no RO/SPTM writes, no kcall, no persistence.",
-          "beta": false
-        },
-        {
-          "version": "1.0.3",
-          "buildVersion": "1",
-          "date": "2026-12-26T14:39:59Z",
-          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.3/lara-f2.ipa",
-          "size": 6163072,
-          "sha256": "322c5997491681fb7e4da86570d9dee37dc067bf6e804302fdf44b495fa8d7b6",
-          "localizedDescription": "# lara-f2 v1.0.3\n\nProfile-only release for **iPhone 16e (`iPhone17,5`) / iOS 27.0 RC `24A435`** and **iPhone 17 Pro Max (`iPhone18,2`) / iOS 27.0.1 `24A446`** (wide-VA).\n\n## Changes\n\n- **Offsets come ONLY from the remote Worker**: lara fetches the Ed25519-signed profile for `hw.machine` + `kern.osversion` from `https://lara-f2.pages.dev/v1/profile/<machine>/<build>.json` at startup, verifies signature, machine/build, kernel UUID consistency, schema and 68/68 completeness + carrier keys, applies it and caches it in `Library/Caches/offsets_profiles/`. Later launches use the valid cache and refresh with `If-None-Match`/ETag. Offline with cache works; offline without cache fails gracefully (`PROFILE UNAVAILABLE`).\n- **Removed all bundled profiles and hardcoded offset tables**: deleted bundled `offsets_profiles/*`, `remote_profiles/*`, `offsets_generated.m`, the 24A435 hardcoded fallback, the large hardcoded offset blocks in `offsets.m`, and hardcoded kernel symbol/carrier/target tables in `libkrw.m`/`krw_bridge.m`/`utils.m`/`rctest.m`. No compiled offset fallback.\n- **Removed all device/OS compatibility gates**: deleted `isunsupported.swift` (supported iOS/iPhone lists, model/MIE/debugger gate) and the \"This device is not supported!\" dialog path. The only gate is signed-profile verification/completeness; unknown/incomplete builds fail gracefully without a compatibility block.\n- **Wide-VA support via profile fields**: `extra_db_offsets` fields (`static_kernel_base`, `text_exec_base`, `image_size`, `allproc`, `kernproc`, `rootvnode`, ANE code addresses, `vm_map_pmap`, thread/task offsets, etc.) drive the kernel R/W backend; pointer normalization uses profile VA width (39-bit classic vs 42-bit wide `0xfffffe00...`); calibration uses the Mach-O header magic at profile `static_kernel_base`/fileset base instead of hardcoded target addresses; carrier PTOV/socket offsets come from profile `carrier_offsets`.\n- **RemoteCall/lifecycle** retain synthetic worker, TRO swap, JOP-disable replies, target-alive checks, synchronous lifecycle teardown/reinit; RemoteCall stack slot discovery now scans frames for the dummy TRO instead of a hardcoded 24A435 return address.\n- **Terminus reference**: cross-checked Revealer-team/Terminus wide-VA layout (`static_kernel_base 0xfffffe000700c000`, wide `text_exec_base`, per-build profiles, socket/ANE carrier) and iPhone18,2/24A446 profile fields from ios-offsets-db; Terminus uses bundled/static profiles, while lara follows the requested remote-Worker-only + local cache model.\n\n## Assets\n\n- `lara-f2.ipa` — development-signed IPA (`com.example.calk1.lara`, team `3X5K7V8H2L`, version 1.0.3 (4)).\n- `lara-f2.ipa.sha256` — SHA-256 checksum (`322c5997491681fb7e4da86570d9dee37dc067bf6e804302fdf44b495fa8d7b6`).\n\nRe-sign with your own team/bundle id for other devices. Use only on hardware you own or are explicitly authorized to test. Data-only kernel R/W; no RO/SPTM writes, no kcall, no persistence.",
-          "beta": false
-        },
-        {
-          "version": "1.0.2",
-          "buildVersion": "1",
-          "date": "2026-12-26T13:58:52Z",
-          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.2/lara-f2.ipa",
-          "size": 6203975,
-          "sha256": "aae58e456376cb1f89efe33328e76a9299d080baf33cc3d4756e24bec2d981b8",
-          "localizedDescription": "# lara-f2 v1.0.2\n\nPatch release for **iPhone 16e (`iPhone17,5`) on iOS 27.0 RC (`24A435`)**.\n\n## Changes\n\n- **Removed the MIE hardware gate**: deleted `hasmie()` / the `iPhone18,` hardware check and the MIE wording from the unsupported-device alert. Other fail-closed checks remain (exact `iPhone17,5` / iOS 27.0.0 gate, debugger check, bundled/signed profile identity/completeness/signature validation, unknown build fail-closed).\n- **Kept v1.0.1 UI**: built-in Settings / About / Credits layout with `Ping-2o` in Credits; no custom About view.\n- **Clean naming**: no upstream exploit-name mentions in working tree, docs, UI or built binary (`strings -a lara | grep -ci darksword` = 0).\n- **Version**: `lara-f2` **1.0.2 (3)**.\n- Core unchanged: ANE F2 plane-ID exploit, Terminus stable socket carrier, RemoteCall synthetic worker, vm_map 64-bit tagged pointer + `VM_OBJECT_NULL` fix, lifecycle teardown/reinit, signed auto-offsets profiles via `lara-f2.pages.dev` + `ios-offsets-db`, 24A435 fallback.\n\n## Assets\n\n- `lara-f2.ipa` — development-signed IPA (`com.example.calk1.lara`, team `3X5K7V8H2L`, version 1.0.2 (3)).\n- `lara-f2.ipa.sha256` — SHA-256 checksum (`aae58e456376cb1f89efe33328e76a9299d080baf33cc3d4756e24bec2d981b8`).\n\nRe-sign with your own team/bundle id to install on another device. Use only on hardware you own or are explicitly authorized to test. Data-only kernel R/W; no RO/SPTM writes, no kcall, no persistence.",
-          "beta": false
         }
       ],
       "appPermissions": {
@@ -5134,11 +5134,11 @@
         "privacy": {}
       },
       "sourceURL": "https://github.com/ping-2o/lara-f2",
-      "version": "1.0.31",
-      "versionDate": "2026-12-27T19:07:23Z",
-      "versionDescription": "# lara-f2 v1.0.31\n\nP3 batch: emoji/font overwrite safety (#105), unsupported-build fail-closed (#106),\nGravity Lite iOS 27 live fallback, Cylinder-Reborn honest NOT WORKING labels,\nStatBar/force-quit lifecycle safety (#94), Powercuff safe restore (#99), wide-VA\nRemoteCall pointer equality (#92), 24A446 PTOV table >16 fix (#111), and stale\nnegative profile cache/retry fix (#109).\n\n## Changes\n- **#105 emoji/system-critical font safety:** shared `FontOverwriteSafety` blocks\n  emoji/CoreAddition/Keyboard/LastResort/Symbol targets, validates `.ttf/.otf/.ttc`\n  sfnt/CoreText faces, backs up originals, verifies readback and restores on failure,\n  flushes font caches via `lara_flush_font_caches()`. Emoji repo rows disabled with\n  warning; FontPatcher uses the same checks.\n- **#106 fail-closed unsupported build:** `laramgr.run()` revalidates the signed profile\n  every Run; `ds_run()` early-returns before `krw_init` without a ready profile; UI shows\n  a clear localized supported-build message and disables Run. No `PROFILE_INCOMPLETE`\n  attempt. Verified on 24A435 with `-profileclear -profilenetoffline`.\n- **Gravity Lite iOS 27:** rejects tiny helper candidate lists (23x743 scroll indicator),\n  retries snapshot, falls back to live icons and direct SpringBoard window SBIconView\n  capture. 24A435 `-lifetestgravity`: captured 55 live icons, apply=1, stop=1.\n- **Cylinder-Reborn:** visible localized “NOT WORKING” badge in Tweaks link and hub\n  (en / zh-Hans / zh-Hant); catalog, Lua preview, prefs and probe remain accessible with\n  an honest note that live per-frame SpringBoard animation is not applied.\n- **#94 background / app-switcher force-quit:** on `.inactive`/`.background` stops all\n  status overlays, destroys RemoteCall, restores/closes the kernel socket carrier\n  (`ds_suspend_carrier`); foreground reopens carrier and reinitializes RemoteCall only.\n  Verified `-holdrc` background + terminate stayed booted; `-lifetestbgstat` carrier\n  suspend/resume and RemoteCall reinit passed; NSBar apply/update/stop=1/1/1.\n- **#99 Powercuff:** original-thread session for thermalmonitord (avoids synthetic resume\n  timeout), and a 100 ms post-`statereply` settle before restoring JOP flags/actions so\n  the restored daemon thread no longer faults. 24A435 `-lifetestpowercuff`: heavy=1, off=1,\n  thermalmonitord alive after detach, no reboot; public thermal state effect retest\n  requested on A14/24A446.\n- **#92 wide-VA RemoteCall:** `rc_same_ptr` canonicalizes task/thread/action pointers via\n  `lara_profile_normalize_ptr` for equality only; stored tagged access pointers unchanged.\n- **#111 iPhone18,1 / 24A446 RemoteCall:** log showed `SOCKET_CARRIER setup failed: ptov\n  init` because PTOV table has 18 entries and `krw_ptov_init` capped at 16. Raised to 64\n  with diagnostics; socket carrier now sets up on 24A446 instead of ANE-only stall.\n- **#109 stale negative profile cache:** cache meta v2, purge stale `.negative`/`.meta`/\n  `.etag` on app update/version mismatch, 900 s negative TTL only for current appTag,\n  retryable startup on transient failure, auto-fetch + localized Fetch Signed Profile\n  button when profile missing; fail-closed guard kept.\n- **#35 PROC_FAIL -13:** added proc-head/walk diagnostics and kernproc/name fallback;\n  full 24A5370h log still requested (no local h15 hardware).\n- Version 1.0.31 (32). Built binary marker checks: `darksword`=0, literal `\\n`=0.\n\n## Verification (iPhone 16e `iPhone17,5` 24A435)\n- Signed Release `iphoneos` build `** BUILD SUCCEEDED **`.\n- `-lifetest -lifetestgravity`: apply=1, stop=1, 55 icons captured, teardown done.\n- `-lifetest -lifetestnsbar`: apply=1, update=1, stop=1, teardown done.\n- `-lifetest -lifetestbgstat`: apply=1, carrier suspend/resume=0, RemoteCall reinit\n  synthetic=1, remote getpid=37.\n- `-lifetest -lifetestpowercuff`: heavy=1, off=1, thermalmonitord alive, no reboot.\n- `-holdrc` + background + `devicectl process terminate`: device remained booted.\n- `-profileclear -profilenetoffline`: blocked fail…",
-      "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.31/lara-f2.ipa",
-      "size": 11966175
+      "version": "1.0.38",
+      "versionDate": "2026-12-28T06:21:25Z",
+      "versionDescription": "# lara-f2 v1.0.38\n\nMTE/wide-VA PTOV physical-aperture validation and raw alias readback fix (#157).\n\n## Changes\n- PTOV stride validation no longer rejects `virtualStart` values outside the profile's\n  normal kernel-image ranges (e.g. `0xfffffdf000000000` physical-aperture alias on\n  iPhone18,3/24A437); PA alignment/page count still validated.\n- Added `krw_kread64_alias()` raw alias read for the socket marker readback, trying\n  raw/normalized/preserved alias variants; only verified aliases are installed.\n- Retained detailed carrier failure diagnostics and fail-closed MTE `-14` behavior\n  (no risky degraded ANE fallback).\n- Version 1.0.38 (39). `darksword`=0, literal `\\n`=0.\n\n## Verification (iPhone 16e 24A435)\n- Release build `** BUILD SUCCEEDED **`.\n- `-lifetest -lifetestnsbar`: CONTEXT_VERIFY PASS, carrier ACTIVE, RemoteCall synthetic=1,\n  remote getpid=1250, NSBar apply/update/stop=1/1/1, DEINIT PASS.\n- A18/24A437 retest pending.\n\n## Assets\n- `lara-f2.ipa` — Release build (unsigned/stripped, 1.0.38 (39)).\n- `lara-f2.ipa.sha256` — SHA-256\n  `4ee50949baa959bdfc609554585898ca143c6fb275a4e8f8a2f304d15da6c6f7`.",
+      "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.38/lara-f2.ipa",
+      "size": 12329139
     },
     {
       "name": "orca-ios",
@@ -5303,6 +5303,36 @@
       "category": "other",
       "versions": [
         {
+          "version": "3.7.3",
+          "buildVersion": "1",
+          "date": "2026-12-28T03:53:50Z",
+          "downloadURL": "https://github.com/34306/FilzaJailed27/releases/download/3.7.3/FilzaJailed27.ipa",
+          "size": 21333602,
+          "sha256": "15cb087666dd9bf4b52a386b275031a27fbc4038d28c7b3f1d9497a90560c484",
+          "localizedDescription": "**Safety fix**\n- The restart in #124 is understood: on some devices the kernel write used for app bundles passes through a garbage intermediate value, and the kernel read it. Writing into app bundles (`/var/containers/Bundle/Application/...`) is now only enabled where the write is known to be safe (6e57586):\n  - **Enabled:** A15 and newer on iOS 27.0 – 27.0.x.\n  - **Off for now:** every device on iOS 27.2 – 27.2.1, and all A13/A14 devices. Filza shows a message instead of trying.\n- Nothing else changes: other folders, ownership changes and the sandbox escape work as in 3.7.2.\n\nIf you are on 27.2.x and used 3.7 / 3.7.1 to write into an app bundle, update to this version.",
+          "beta": false
+        },
+        {
+          "version": "3.7.2",
+          "buildVersion": "1",
+          "date": "2026-12-28T03:30:45Z",
+          "downloadURL": "https://github.com/34306/FilzaJailed27/releases/download/3.7.2/FilzaJailed27.ipa",
+          "size": 21333504,
+          "sha256": "f6d4f5a1300540f7b2b96e8cee24f163920b2a054ac53952511894d0c567fcb4",
+          "localizedDescription": "**Changed**\n- iPhone 11 / 11 Pro / SE 2 / iPhone 12 / iPad Air 4 and other A13/A14 devices: writing into app bundles (`/var/containers/Bundle/Application/...`) is turned off for now. It restarted an iPhone 11 (#124) and I don't know why yet. Filza shows a message instead. Everything else on these devices works as in 3.7.1 (7eb04c0).\n\nNewer devices are not affected and keep the app bundle support from 3.7 / 3.7.1.",
+          "beta": false
+        },
+        {
+          "version": "3.7.1",
+          "buildVersion": "1",
+          "date": "2026-12-28T03:19:44Z",
+          "downloadURL": "https://github.com/34306/FilzaJailed27/releases/download/3.7.1/FilzaJailed27.ipa",
+          "size": 21333003,
+          "sha256": "b8d1ee2d0669f8c5566773a18c499b9187e4dc7eaabf631c5ef625a24d1b8a00",
+          "localizedDescription": "**Fixed**\n- Paste and move into app bundles and other folders that are not yours failed with \"Permission denied\" although creating and renaming worked (#120). Filza checks the destination folder for write access before it starts, and that check was not covered (50d1f7c).\n\nEverything else is as in [3.7](https://github.com/34306/FilzaJailed27/releases/tag/3.7), including its notes: while Filza writes into an app bundle other apps cannot be launched for about a second, and if Filza is killed in that moment a reboot is needed.",
+          "beta": false
+        },
+        {
           "version": "3.7",
           "buildVersion": "1",
           "date": "2026-12-28T02:57:19Z",
@@ -5458,11 +5488,11 @@
         "privacy": {}
       },
       "sourceURL": "https://github.com/34306/filzajailed27",
-      "version": "3.7",
-      "versionDate": "2026-12-28T02:57:19Z",
-      "versionDescription": "**New**\n- Writing into app bundles (`/var/containers/Bundle/Application/...`): paste, overwrite, edit and delete now work (#120) (579a33f).\n- iPhone 11 / 11 Pro / SE 2 / iPhone 12 / iPad Air 4 on 27.0 – 27.0.1: the exploit now loads its files through a different route on A13 and A14, the one these chips already used on 27.2.1 (#96, #110, #119, #121, #123) (e37c6df).\n- Files owned by other system users (for example `/var/wireless/Library/Preferences/*.plist`) can be opened, copied and exported (#117) (579a33f).\n- iPhone 11 on 24B120: the kernelcache is now found (#122) (e264186).\n\n**Please read**\n- While Filza is writing into an app bundle, and for about one second after, other apps cannot be launched. If Filza is killed or crashes in exactly that moment, apps keep failing to open: **reboot the device** and everything is back to normal. Avoid closing Filza in the middle of a copy into an app bundle.\n- The A13/A14 change was checked on an iPad M5 only; I have no A13/A14 device. If it still fails for you, please post the new log.\n- A changed app may refuse to start if you replace files its code signature covers.",
-      "downloadURL": "https://github.com/34306/FilzaJailed27/releases/download/3.7/FilzaJailed27.ipa",
-      "size": 21325678
+      "version": "3.7.3",
+      "versionDate": "2026-12-28T03:53:50Z",
+      "versionDescription": "**Safety fix**\n- The restart in #124 is understood: on some devices the kernel write used for app bundles passes through a garbage intermediate value, and the kernel read it. Writing into app bundles (`/var/containers/Bundle/Application/...`) is now only enabled where the write is known to be safe (6e57586):\n  - **Enabled:** A15 and newer on iOS 27.0 – 27.0.x.\n  - **Off for now:** every device on iOS 27.2 – 27.2.1, and all A13/A14 devices. Filza shows a message instead of trying.\n- Nothing else changes: other folders, ownership changes and the sandbox escape work as in 3.7.2.\n\nIf you are on 27.2.x and used 3.7 / 3.7.1 to write into an app bundle, update to this version.",
+      "downloadURL": "https://github.com/34306/FilzaJailed27/releases/download/3.7.3/FilzaJailed27.ipa",
+      "size": 21333602
     },
     {
       "name": "Awe",
