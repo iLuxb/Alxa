@@ -11,8 +11,7 @@ on:
       - "source.json"
   release:
     types: [published]
-  schedule:
-    - cron: "17 * * * *"
+  # 定时由 Cloudflare Worker alxa-source-trigger 每 30 分钟 workflow_dispatch 触发
   workflow_dispatch:
 
 permissions:
