@@ -9,10 +9,10 @@
   "tintColor": "1F6FEB",
   "featuredApps": [
     "local.iluxb/alxa",
+    "local.pxx917144686/app",
+    "local.ping-2o/lara-f2",
     "local.huami1314/awe",
-    "local.34306/filzajailed27",
-    "local.oilycn/gnoix",
-    "local.ping-2o/lara-f2"
+    "local.34306/filzajailed27"
   ],
   "apps": [
     {
@@ -210,6 +210,16 @@
       "tintColor": "1F6FEB",
       "category": "other",
       "versions": [
+        {
+          "version": "3.3.6",
+          "buildVersion": "1",
+          "date": "2026-12-28T14:57:59Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.3.6/APP_3.3.6.ipa",
+          "size": 69202119,
+          "sha256": "997d120795cfc85cb9e4424647af225c057788b23370312e80bd14f183f8f299",
+          "localizedDescription": "```js\r\n\r\n1.修改：修改一些内容\r\n\r\n```\r\n<img width=\"1320\" height=\"398\" alt=\"image\" src=\"https://github.com/user-attachments/assets/db537fdf-c34b-4545-8d6d-ccc8c9fe949b\" />",
+          "beta": false
+        },
         {
           "version": "3.3.5",
           "buildVersion": "1",
@@ -499,16 +509,6 @@
           "sha256": "c04a1deb8aa6c260058f2b3d5f5908f5a1984717d4a42cd51dd3db418ea86841",
           "localizedDescription": "#修改\r\n\r\n```js\r\n\r\n1.新增：完善多国语言字符串\r\n2.改进：修改一些已知错误\r\n\r\n```",
           "beta": false
-        },
-        {
-          "version": "3.0.6",
-          "buildVersion": "1",
-          "date": "2026-12-02T12:15:50Z",
-          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.0.6/APP_3.0.6.ipa",
-          "size": 73341804,
-          "sha256": "f42414999830b4708969532fe8830bfd17a0247853364457cc05178291b61b04",
-          "localizedDescription": "#修改\r\n\r\n```js\r\n\r\n1.修改：TF 页面，登录A账号，下拉刷新的时候，出现商店页面 B 账号的Apple 6 位数弹窗\r\n\r\n```",
-          "beta": false
         }
       ],
       "appPermissions": {
@@ -516,11 +516,11 @@
         "privacy": {}
       },
       "sourceURL": "https://github.com/pxx917144686/app",
-      "version": "3.3.5",
-      "versionDate": "2026-12-28T04:15:36Z",
-      "versionDescription": "```js\r\n\r\n1.搜索页：下架记录-返回错误（没有清空 legacyResults下架应用结果）\r\n2.TF页：下载ipa，提升加载速度\r\n\r\n```\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/e6137cde-3e3f-4ce3-93cf-f24d150593c8\" />",
-      "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.3.5/APP_3.3.5.ipa",
-      "size": 69128217
+      "version": "3.3.6",
+      "versionDate": "2026-12-28T14:57:59Z",
+      "versionDescription": "```js\r\n\r\n1.修改：修改一些内容\r\n\r\n```\r\n<img width=\"1320\" height=\"398\" alt=\"image\" src=\"https://github.com/user-attachments/assets/db537fdf-c34b-4545-8d6d-ccc8c9fe949b\" />",
+      "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.3.6/APP_3.3.6.ipa",
+      "size": 69202119
     },
     {
       "name": "AirBeep",
@@ -4844,10 +4844,20 @@
       "developerName": "ping-2o",
       "subtitle": "lara customization toolbox ported to the ANE kernel R/W exploit.",
       "localizedDescription": "lara customization toolbox ported to the ANE kernel R/W exploit.",
-      "iconURL": "https://raw.githubusercontent.com/ping-2o/lara-f2/main/lara/other/media.xcassets/AppIcon.appiconset/square.png",
+      "iconURL": "https://raw.githubusercontent.com/ping-2o/lara-f2/main/TweakLoader/App/Assets.xcassets/AppIcon.appiconset/square.png",
       "tintColor": "1F6FEB",
       "category": "other",
       "versions": [
+        {
+          "version": "1.1.0",
+          "buildVersion": "1",
+          "date": "2026-12-28T14:37:22Z",
+          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.1.0/lara-f2.ipa",
+          "size": 14459089,
+          "sha256": "526adfb60f1fb03d5fa422a1006d0fb6f86f1b412b83c8c3725753087b4812d0",
+          "localizedDescription": "# lara-f2 v1.1.0\n\nFinal release: real Terminus runtime merged, PR batch applied, Tweak Loader v1.1.0a,\nand stability/issue fixes. GPL-3.0 Terminus credits/license preserved.\n\n## Highlights\n- **Real Terminus runtime** (`lara/kexploit/terminus_runtime/`, GPL-3.0): HWX layout/\n  template selection, profile target plan, transport pacing/admission/quiesce,\n  host_statistics64 copyout read relay, zero/max/exact ANE-direct write carriers,\n  acknowledged dual-cache bulk RMW session, cleanup/selftest. Selected on 42-bit/MTE/\n  redirect geometry; 39-bit socket carrier remains with Terminus bulk setup reads.\n- **Proc-walk optimization:** signed-profile PID hash anchor + duration logging;\n  24A435 `PROC_WALK done rc=0 duration_ms=64.3` (bulk session 77 reads/51 ack polls).\n- **PR #200:** Tweak Loader v1.1.0a replacement merged (conflict resolved with Terminus\n  runtime status helpers retained).\n- **PRs #192/#179/#177/#176/#175/#174/#173/#171/#169:** MappedImageCache flush (#190),\n  Option B xattr verification (#148), vfs realloc guard, typo fixes, vnode redirect fix,\n  hexdump fixes, disabled guards, apfs_mod before removexattr.\n- Sealed 18-template catalog verified at init; structural invariants fail-closed with\n  localized status; RemoteCall stability fixes retained.\n\n## Verification (iPhone 16e 24A435)\n- Release build `** BUILD SUCCEEDED **`; 18 templates; `darksword=0`, `\\n=0`.\n- `-lifetest -lifetestnsbar`: SEALED_TEMPLATE verified (18 families), Terminus runtime\n  ready, bulk reads=77 windows=77 ack_polls=51, ops reads=74 writes=1 zero=18 max=64\n  exact=1, PROC_WALK duration_ms=64.3, CONTEXT_VERIFY PASS, carrier ACTIVE, RemoteCall\n  synthetic=1, remote getpid=37, NSBar apply/update/stop=1/1/1, clean stop, DEINIT PASS.\n- Forced ANE-direct/bulk on 39-bit 24A435 is not the target path and caused a device\n  reboot in testing; default path verified.\n- MTE/A18/A19 hardware runtime not verified locally; retest requested.\n\n## Remaining blockers (honest)\nNot all of today's issues are confirmed fixed: #199/#195/#198 PROC_FAIL, #197 iPad M2,\n#194 iPhone18,3 carrier/RemoteCall, #201 h13, #184 slide pin, #183 sbx, #182 iPhone12 mini,\n#172 A13, #186 EU, #187/#185/#165/#163/#157/#142/#140/#149 MTE/ANE/RemoteCall panics,\n#203 partial-success wording, feature requests #164/#202. See `slopius/179_today_issues_v110.md`.\n\n## Assets\n- `lara-f2.ipa` — Release build (unsigned/stripped, 1.1.0 (43)).\n- `lara-f2.ipa.sha256` — SHA-256\n  `526adfb60f1fb03d5fa422a1006d0fb6f86f1b412b83c8c3725753087b4812d0`.\n\n\n## RemoteCall resume fix (build 44)\n- Foreground fast resume: `krw_resume_carrier` returns immediately when Terminus runtime is active; `handleSceneBecameActive` calls `ds_resume_carrier` directly on main and rebuilds RemoteCall via `rcinitRecovering`; Terminus/MTE runtime keeps socket carrier active across background (RemoteCall/overlays still destroyed) to avoid slow 35s bulk socket rebuild.\n- Quarantine clear (`rc_term_quarantine_clear_all`) allows foreground rebuild after stale broken session; resume retry on carrier failure; RemoteCall init duration logged.\n- 24A435 bgstat receipt: fast resume carrier=0 `resume_ms=0.0`, RemoteCall synthetic=1, `rcready=true sbProc=true`, StatBar apply=1, clean teardown/DEINIT PASS. Caveat: keeping carrier active across background for Terminus runtime retains #94 app-switcher kill risk; document/retest.",
+          "beta": false
+        },
         {
           "version": "1.0.40",
           "buildVersion": "1",
@@ -5127,16 +5137,6 @@
           "sha256": "fec456a9d216d8c2a86677e31dfa7fd2dc173117192c58fae18ee743325f1572",
           "localizedDescription": "# lara-f2 v1.0.12\n\nUsable pieces from PR #29 integrated without the Terminus-only backend.\n\n## Changes\n- **Freed-stack park/harvest KASLR slide resolver**: replaces the sel0-churn\n  scan with the PR's parked-thread + LZFSE harvest + frame-chain vote path.\n  Uses only signed-profile `slide_leak`/`slide_pin` parameters and keeps the\n  cache/seed verify path. On 24A435 cold pin dropped from 1169 loops to 51\n  loops (`park=800/800 n_sel0=200 ok=200`, `hits=20 mask=0xf`).\n- **Corrected wide-VA MTE tag helper**: on 42-bit kernels canonicalizes bits\n  63:60 to `0xf` for checks and preserves the real low-nibble MTE tag in bits\n  59:56 for access (`0xdd...`/`0x39...`/`0x36...` -> `0xfd...`/`0xf9...`/\n  `0xf6...`). `kread64`/`kwrite64` decode PAC/tagged inputs and refuse\n  non-logical pointers cleanly instead of passing malformed high nibbles to\n  ANE. Classic 39-bit behavior is unchanged.\n- **Direct signed `rootvnode` lookup**: `vfs_init` reads the signed profile's\n  `extra_db_offsets.rootvnode` global first, avoiding the slow allproc/launchd\n  walk; the existing fallback remains.\n- **Sequential Initialize System**: UI now runs `vfs_init` then `sbx_escape`\n  via completion; added `-sysinit` CLI test mode. Added pre-write validation of\n  `oldClassPtr` in `sbx_escape` and safer wide-VA pointer normalization in\n  `utils.m` proc-list walks.\n- **SIGTERM/SIGINT cleanup**: signal handler now restores the socket carrier,\n  unloads ANE models and removes leak temp files before exit; installed after\n  ANE open so early termination is also cleaned up. Added `-sigtermtest`.\n- **Benign model delta28**: uses profile `write.delta28` so benign V64 lands\n  in the safe scratch slot rather than `resource+0x1f28`.\n- No Terminus backend, no bundled templates, no hardcoded offsets/compat gates,\n  no SPTM/AMFI changes, no DarkSword mentions. Keeps `-lifetest` semantics\n  unchanged (including `-lifetestrespring`).\n\n## Verification (iPhone16e iPhone17,5 24A435)\n- Build `** BUILD SUCCEEDED **`, version 1.0.12 (13).\n- Cold pin + lifetest (`-slideclear -lifetest`):\n  - `pin: groom park=800/800 n_sel0=200 ok=200 fail=0 kr0=0x0 held=18ms`\n  - `squeeze begin avail=3333MB cap=2573MB`\n  - `slide pinned 0x2dbac000 loops=51 hits=20 mask=0xf second=0`\n  - `SLIDE_CACHE STORED slide=0x2dbac000 C=0x39400`\n  - `[selftest] ... PASS`, `[lifetest] rcinit=1`, `remote getpid=37`\n  - `SOCKET_CARRIER DEINIT PASS reads=8512 writes=58 queue_restored=1`\n  - `perform teardown wait=done reason=lifetest-done`\n- Wide-VA helper offline checks: `0xdd86fe101a0d19c0 -> 0xfdfffe101a0d19c0`,\n  `0x3980fe1d49f7f870 -> 0xf9fffe1d49f7f870`, logical `0xf5fffe...` preserved;\n  `kread64` logical gate refuses raw high-nibble/PAC inputs when not decodable.\n- Binary markers: `pin: groom park=`=1, `SIGNAL_CLEANUP`=1,\n  `rootvnode via signed global`=1, `wide-VA non-logical pointer`=1,\n  `sysinit] running vfs_init sequentially`=1, literal `\\n`=0.\n- User verified the build on their 24A435 device. No new code paths require\n  Terminus templates; existing v1.0.11 ANE backend remains default.\n\n## Assets\n- `lara-f2.ipa` — development-signed IPA (`com.example.calk1.lara`, version 1.0.12 (13)).\n- `lara-f2.ipa.sha256` — SHA-256 `fec456a9d216d8c2a86677e31dfa7fd2dc173117192c58fae18ee743325f1572`.\n\nRe-sign with your own team/bundle id for other devices. Use only on hardware you own or are\nexplicitly authorized to test. Data-only kernel R/W; no RO/SPTM writes, no kcall, no persistence.",
           "beta": false
-        },
-        {
-          "version": "1.0.11",
-          "buildVersion": "1",
-          "date": "2026-12-26T18:15:54Z",
-          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.11/lara-f2.ipa",
-          "size": 6186319,
-          "sha256": "78eb50a1110ac2fac9cca4accf732846888c0737db692246978f9004c74d9210",
-          "localizedDescription": "# lara-f2 v1.0.11\n\nProc-walk ANE model-churn fix, safe respring teardown, bounded leak squeeze,\nfail-closed unsupported-device guard.\n\n## Changes\n- **ANE model-load rotation**: the ANE daemon enforces a per-connection model-load\n  budget (~125 loads). `libkrw.m` now proactively rotates `_ANEDaemonConnection`\n  (`daemonConnection`/`userDaemonConnection`) every 72 loads, releases old model\n  references, closes/reopens the ANEDriver `IOServiceOpen` client, and creates a fresh\n  `_ANEModel` + sandbox extension per attempt with 350/900/1700 ms backoff on refusal.\n  Fixes proc-walk `PROC_FAIL` on iPhone18,3 24A437 and iPhone18,2 24A446.\n- **Respring ordering**: `respring()` waits for full RemoteCall destroy + carrier\n  `ds_fini` cleanup, disables lifecycle auto-reinit (`reinitAfter=false`), retries if\n  teardown is in flight, and only then shows the respring overlay. Timeout no longer\n  triggers overlay/reinit over live kernel state. Non-respring `-lifetest` exits cleanly\n  after teardown.\n- **16% squeeze hang**: `krw_squeeze()` is bounded to `hw.memsize/3` (max 3 GiB) and 4 s\n  fill time, with progress/logs before and during squeeze (fixes iPhone17,2 / 24B156\n  stall at 16%).\n- **Fail-closed guard**: `laramgr.run()` checks `lara_profile_ready()` and reports\n  \"Unsupported device or iOS build: no signed profile available\" instead of starting\n  the exploit on devices/builds without a signed profile (e.g. iPad12,1 / 24A5355q).\n- No hardcoded offsets/compat gates; wide-VA tag handling unchanged; no SPTM/AMFI changes.\n\n## Verification (iPhone16e iPhone17,5 24A435)\n- Build `** BUILD SUCCEEDED **`, version 1.0.11 (12).\n- Stress test (temporary hook, removed before release): 220 kreads with rotation succeeded,\n  carrier active, rcdump3 pass.\n- Cold pin `-slideclear -lifetest`: `squeeze begin avail=3348MB cap=2573MB`, `slide pinned\n  0x3fed8000 loops=1169 hits=25 mask=0xf`, carrier active, `model load rotate (72 loads)`,\n  `lifetest rcinit=1 remote getpid=37`.\n- Clean respring `-lifetest -lifetestrespring`: RemoteCall destroy (`target alive=1`,\n  `synthetic exit confirmed=1`, TRO swap success), `SOCKET_CARRIER DEINIT PASS\n  queue_restored=1`, `perform teardown wait=done`, `(respring) teardown complete;\n  triggering respring overlay`; no new panic file.\n- Panic audit: 61 panic-full files on device; newest today 20:58–23:06 include sfree,\n  sbflush, aned data abort; the 23:06 sbflush matched a prior `-lifetest` carrier killed\n  by `--terminate-existing`, not the fixed respring path; no tag-check panic in device logs.\n- IPA markers: `model load rotate`=1, `load retry`=1, `squeeze begin`=1, `squeeze time\n  bound`=1, `teardown complete; triggering respring overlay`=1, `no signed profile for\n  this device/build`=2, `lzfse_bvxn`=1, literal `\\n`=0.\n\n## Assets\n- `lara-f2.ipa` — development-signed IPA (`com.example.calk1.lara`, version 1.0.11 (12)).\n- `lara-f2.ipa.sha256` — SHA-256 `78eb50a1110ac2fac9cca4accf732846888c0737db692246978f9004c74d9210`.\n\nRe-sign with your own team/bundle id for other devices. Use only on hardware you own or are\nexplicitly authorized to test. Data-only kernel R/W; no RO/SPTM writes, no kcall, no persistence.",
-          "beta": false
         }
       ],
       "appPermissions": {
@@ -5144,11 +5144,11 @@
         "privacy": {}
       },
       "sourceURL": "https://github.com/ping-2o/lara-f2",
-      "version": "1.0.40",
-      "versionDate": "2026-12-28T06:40:46Z",
-      "versionDescription": "# lara-f2 v1.0.40\n\nFinal stability sprint: all 18 Terminus template families, MTE ANE-direct fallback\n(no `-14` refusal), RemoteCall inflight/profile offsets, vnode/VFS hardening.\n\n## Changes\n- Bundled all 18 sealed Terminus templates (added read/zero s4/s5/s10 families) and\n  verified manifest size/SHA-256; sealed-template validation now covers all profiles.\n- MTE/42-bit: if socket carrier fails, run validated ANE-direct F2 sel0/23-op\n  read/write models (sealed templates verified) instead of returning `-14`; localized\n  MTE ANE-direct warning in UI.\n- Profile structural invariants validated at init (templates/carrier/read_relay/\n  bulk_read/remote_call geometry); failure code `-15` with localized status.\n- RemoteCall inflight accounting + profile `remote_call` offsets; retained background\n  health rebuild, excguard restorePending retry, tried-thread blacklist.\n- `vn_childvnode` bounded/cycle-checked; `vfs_overwritebytes` uses `MAP_SHARED`.\n- Terminus GPL-3.0 license/NOTICE and Credits updated.\n- Caveat: full Terminus host_statistics64 read relay / zero-max-exact carriers /\n  acknowledged bulk session remain parsed+validated but not executed; see\n  `slopius/175_final_stability_remotecall.md`.\n- Version 1.0.40 (41). `darksword`=0, literal `\\n`=0.\n\n## Verification (iPhone 16e 24A435)\n- Release build `** BUILD SUCCEEDED **`; 18 template resources bundled.\n- `-lifetest -lifetestnsbar`: SEALED_TEMPLATE verified, carrier ACTIVE, CONTEXT_VERIFY\n  PASS, RemoteCall synthetic=1, remote getpid=1250, NSBar 1/1/1, DEINIT PASS.\n- `-sysinit`: VFS ready, sbx seed extension `fd=12 errno=0`, xattr verified, rc=0.\n\n## Assets\n- `lara-f2.ipa` — Release build (unsigned/stripped, 1.0.40 (41)).\n- `lara-f2.ipa.sha256` — SHA-256\n  `be74a2bd82983c0dcf0918ac021d2798269c94eb3c5ee59dddea1e4e5e48e695`.",
-      "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.40/lara-f2.ipa",
-      "size": 12437371
+      "version": "1.1.0",
+      "versionDate": "2026-12-28T14:37:22Z",
+      "versionDescription": "# lara-f2 v1.1.0\n\nFinal release: real Terminus runtime merged, PR batch applied, Tweak Loader v1.1.0a,\nand stability/issue fixes. GPL-3.0 Terminus credits/license preserved.\n\n## Highlights\n- **Real Terminus runtime** (`lara/kexploit/terminus_runtime/`, GPL-3.0): HWX layout/\n  template selection, profile target plan, transport pacing/admission/quiesce,\n  host_statistics64 copyout read relay, zero/max/exact ANE-direct write carriers,\n  acknowledged dual-cache bulk RMW session, cleanup/selftest. Selected on 42-bit/MTE/\n  redirect geometry; 39-bit socket carrier remains with Terminus bulk setup reads.\n- **Proc-walk optimization:** signed-profile PID hash anchor + duration logging;\n  24A435 `PROC_WALK done rc=0 duration_ms=64.3` (bulk session 77 reads/51 ack polls).\n- **PR #200:** Tweak Loader v1.1.0a replacement merged (conflict resolved with Terminus\n  runtime status helpers retained).\n- **PRs #192/#179/#177/#176/#175/#174/#173/#171/#169:** MappedImageCache flush (#190),\n  Option B xattr verification (#148), vfs realloc guard, typo fixes, vnode redirect fix,\n  hexdump fixes, disabled guards, apfs_mod before removexattr.\n- Sealed 18-template catalog verified at init; structural invariants fail-closed with\n  localized status; RemoteCall stability fixes retained.\n\n## Verification (iPhone 16e 24A435)\n- Release build `** BUILD SUCCEEDED **`; 18 templates; `darksword=0`, `\\n=0`.\n- `-lifetest -lifetestnsbar`: SEALED_TEMPLATE verified (18 families), Terminus runtime\n  ready, bulk reads=77 windows=77 ack_polls=51, ops reads=74 writes=1 zero=18 max=64\n  exact=1, PROC_WALK duration_ms=64.3, CONTEXT_VERIFY PASS, carrier ACTIVE, RemoteCall\n  synthetic=1, remote getpid=37, NSBar apply/update/stop=1/1/1, clean stop, DEINIT PASS.\n- Forced ANE-direct/bulk on 39-bit 24A435 is not the target path and caused a device\n  reboot in testing; default path verified.\n- MTE/A18/A19 hardware runtime not verified locally; retest requested.\n\n## Remaining blockers (honest)\nNot all of today's issues are confirmed fixed: #199/#195/#198 PROC_FAIL, #197 iPad M2,\n#194 iPhone18,3 carrier/RemoteCall, #201 h13, #184 slide pin, #183 sbx, #182 iPhone12 mini,\n#172 A13, #186 EU, #187/#185/#165/#163/#157/#142/#140/#149 MTE/ANE/RemoteCall panics,\n#203 partial-success wording, feature requests #164/#202. See `slopius/179_today_issues_v110.md`.\n\n## Assets\n- `lara-f2.ipa` — Release build (unsigned/stripped, 1.1.0 (43)).\n- `lara-f2.ipa.sha256` — SHA-256\n  `526adfb60f1fb03d5fa422a1006d0fb6f86f1b412b83c8c3725753087b4812d0`.\n\n\n## RemoteCall resume fix (build 44)\n- Foreground fast resume: `krw_resume_carrier` returns immediately when Terminus runtime is active; `handleSceneBecameActive` calls `ds_resume_carrier` directly on main and rebuilds RemoteCall via `rcinitRecovering`; Terminus/MTE runtime keeps socket carrier active across background (RemoteCall/overlays still destroyed) to avoid slow 35s bulk socket rebuild.\n- Quarantine clear (`rc_term_quarantine_clear_all`) allows foreground rebuild after stale broken session; resume retry on carrier failure; RemoteCall init duration logged.\n- 24A435 bgstat receipt: fast resume carrier=0 `resume_ms=0.0`, RemoteCall synthetic=1, `rcready=true sbProc=true`, StatBar apply=1, clean teardown/DEINIT PASS. Caveat: keeping carrier active across background for Terminus runtime retains #94 app-switcher kill risk; document/retest.",
+      "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.1.0/lara-f2.ipa",
+      "size": 14459089
     },
     {
       "name": "orca-ios",
