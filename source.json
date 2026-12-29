@@ -9,8 +9,8 @@
   "tintColor": "1F6FEB",
   "featuredApps": [
     "local.iluxb/alxa",
-    "local.huami1314/facet",
     "local.zxfccmm4/tamio",
+    "local.huami1314/facet",
     "local.soci-art/3ufpsync-ios",
     "local.pxx917144686/app"
   ],
@@ -3183,6 +3183,16 @@
       "category": "other",
       "versions": [
         {
+          "version": "1.0.2",
+          "buildVersion": "1",
+          "date": "2026-12-29T11:10:07Z",
+          "downloadURL": "https://github.com/zxfccmm4/tamio/releases/download/v1.0.2/TamioMobile-v1.0.2.ipa",
+          "size": 37103447,
+          "sha256": "90395a513f837443f3402c58ff4139312d4ac18e57864f58c501574c3793c63d",
+          "localizedDescription": "### Fixed\n- **Fixed iOS SSH AI Copilot header bar stretching vertically on short or empty conversations.** Replaced the outer vertical `UIStackView` in `TerminalAICopilotViewController` with direct Auto Layout constraints and low-priority hugging constraints on the header bar, live SSH strip, and composer so the header always stays compact at the top and the transcript/empty state fills all remaining space.\n- **Isolated SSH AI Copilot conversations per terminal on macOS and iOS.** Opening AI Copilot no longer rewrites the global active conversation's server scope to the current host; each terminal keeps its own `copilotConversationID` across reopening, server switching, and macOS pop-out/dock-back. Fixed iOS `TerminalAICopilotSheet` failing to remount its hosted transcript and composer after creating a new or templated conversation, cleared drafts on session switches, and scoped `setTargetScope`'s on-device context reset to the target conversation.\n\n---\n### Downloads\n- **iOS / iPadOS**: `TamioMobile-v1.0.2.ipa` (unsigned sideloadable IPA for AltStore, SideStore, Sideloadly, Feather, or TrollStore)\n- **macOS**: `Tamio-v1.0.2-macOS.dmg` (ad-hoc signed DMG; right-click → Open on first launch if Gatekeeper prompts)",
+          "beta": false
+        },
+        {
           "version": "1.0.1",
           "buildVersion": "1",
           "date": "2026-12-29T10:00:12Z",
@@ -3471,16 +3481,6 @@
           "sha256": "5529920839ef5654c482d79fa9d66d8711a4c5c7da28f47a74f0d7644cb8d1ce",
           "localizedDescription": "Unsigned sideloadable IPA for iOS 17+ / iPadOS 17+ (AltStore, SideStore, Sideloadly, TrollStore). Built from [zxfccmm4/tamio](https://github.com/zxfccmm4/tamio) (forked from [missuo/tamio](https://github.com/missuo/tamio)).",
           "beta": false
-        },
-        {
-          "version": "0.2.21",
-          "buildVersion": "1",
-          "date": "2026-11-24T15:55:00Z",
-          "downloadURL": "https://github.com/zxfccmm4/tamio/releases/download/v0.2.21-ios.2/TamioMobile-v0.2.21-ios.2.ipa",
-          "size": 25825282,
-          "sha256": "a0e0be8e2d35ed1ca4ef9b7dd5e114e38832b57a6f98bd0c0abaa85530b7f7fa",
-          "localizedDescription": "Unsigned sideloadable IPA for iOS 17+ / iPadOS 17+ (install via AltStore, SideStore, Sideloadly, Feather, or TrollStore).\n\n### What's New\n- **AI Assistant Stream Resilience**: Dedicated streaming `URLSession` (`waitsForConnectivity`, 300s request / 900s resource timeouts), iOS background execution grace for active AI streams, automatic exponential-backoff retry on transient network/HTTP drops, partial output preservation on interruption, and one-tap **Retry** on error bubbles.\n- **One-Click Backup Export & Import**: Export and import all Servers, SSH keys & private credentials, Known Hosts, Snippets, Port Forwards, AI Providers & Keychain API keys, Custom Ops Skills, and AI preferences via **Settings › Export & Import Backup** with optional **AES-256-GCM (PBKDF2-HMAC-SHA256)** passphrase encryption, AirDrop/Files sharing, and Merge/Replace preview.",
-          "beta": false
         }
       ],
       "appPermissions": {
@@ -3488,11 +3488,11 @@
         "privacy": {}
       },
       "sourceURL": "https://github.com/zxfccmm4/tamio",
-      "version": "1.0.1",
-      "versionDate": "2026-12-29T10:00:12Z",
-      "versionDescription": "### Added\n- **Quick-close buttons and Close All Sessions on macOS and iOS.** Adds hover `×` close buttons on macOS sidebar session rows and sub-terminal rows (fading out trailing tool icons with no overlap), a Close All Sessions button and context menu on the `Sessions` header, and a `Close All Sessions` menu action across macOS sidebar menus, iPad top tab strip context menus, and the iOS tab switcher.\n\n### Fixed\n- **Fixed untappable close (`×`) buttons on the iPad top terminal tab strip.** Moved each tab's close button out of its non-interactive label stack so taps register reliably.\n\n---\n### Downloads\n- **iOS / iPadOS**: `TamioMobile-v1.0.1.ipa` (unsigned sideloadable IPA for AltStore, SideStore, Sideloadly, Feather, or TrollStore)\n- **macOS**: `Tamio-v1.0.1-macOS.dmg` (ad-hoc signed DMG; right-click → Open on first launch if Gatekeeper prompts)",
-      "downloadURL": "https://github.com/zxfccmm4/tamio/releases/download/v1.0.1/TamioMobile-v1.0.1.ipa",
-      "size": 34308948
+      "version": "1.0.2",
+      "versionDate": "2026-12-29T11:10:07Z",
+      "versionDescription": "### Fixed\n- **Fixed iOS SSH AI Copilot header bar stretching vertically on short or empty conversations.** Replaced the outer vertical `UIStackView` in `TerminalAICopilotViewController` with direct Auto Layout constraints and low-priority hugging constraints on the header bar, live SSH strip, and composer so the header always stays compact at the top and the transcript/empty state fills all remaining space.\n- **Isolated SSH AI Copilot conversations per terminal on macOS and iOS.** Opening AI Copilot no longer rewrites the global active conversation's server scope to the current host; each terminal keeps its own `copilotConversationID` across reopening, server switching, and macOS pop-out/dock-back. Fixed iOS `TerminalAICopilotSheet` failing to remount its hosted transcript and composer after creating a new or templated conversation, cleared drafts on session switches, and scoped `setTargetScope`'s on-device context reset to the target conversation.\n\n---\n### Downloads\n- **iOS / iPadOS**: `TamioMobile-v1.0.2.ipa` (unsigned sideloadable IPA for AltStore, SideStore, Sideloadly, Feather, or TrollStore)\n- **macOS**: `Tamio-v1.0.2-macOS.dmg` (ad-hoc signed DMG; right-click → Open on first launch if Gatekeeper prompts)",
+      "downloadURL": "https://github.com/zxfccmm4/tamio/releases/download/v1.0.2/TamioMobile-v1.0.2.ipa",
+      "size": 37103447
     },
     {
       "name": "Gnoix",
