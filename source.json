@@ -12,7 +12,7 @@
     "local.zxfccmm4/tamio",
     "local.huami1314/facet",
     "local.soci-art/3ufpsync-ios",
-    "local.pxx917144686/app"
+    "local.d1ngtalk/iap2loc"
   ],
   "apps": [
     {
@@ -2165,6 +2165,16 @@
       "category": "other",
       "versions": [
         {
+          "version": "0.2.5",
+          "buildVersion": "1",
+          "date": "2026-12-29T09:06:11Z",
+          "downloadURL": "https://github.com/D1ngtalk/iap2loc/releases/download/v0.2.5/iap2loc-ios-bundled.ipa",
+          "size": 4534295,
+          "sha256": "12f2433d9d2ab890b2bd1c251154c297efa75497e810e8dacbd1a46e78908171",
+          "localizedDescription": "## v0.2.5\r\n\r\n### iOS\r\n- 新增 5 个系统快捷指令（App Intents）：启动指定经纬度定位、启动收藏点定位、启动收藏路径定位、停止定位及刷新定位缓存\r\n- 快捷指令默认后台静默启动，支持通过可选「打开 App」开关按需拉起前台，并修复快捷指令启动定位时实时活动与灵动岛不显示的问题\r\n- 修复 iOS 16–17 上部分按钮因长按手势优先级过高导致点击无响应的问题\r\n\r\n### 桌面端（Windows / macOS）\r\n- 路径模拟仅在手机订阅定位期间推进，断订期间自动暂停并在恢复订阅后原地继续（支持多设备引用计数及暂停期间修改定时 GPX 参数不跳变）\r\n- 位置跳变帧不再固定上报 900 km/h，改为按实际间隔估算速度并限制在 1.5–55 m/s，避免 iOS 将定位精度圈异常拉大\r\n- 单次跳转超过 500 m 时自动静默 2.5 s 并以冷启动方式发送新位置，降低手机端轨迹污染概率并补充异常恢复日志提示\r\n\r\n### iOS\r\n- Added 5 system Shortcuts (App Intents): Start Coordinate Location, Start Favorite Point Location, Start Favorite Route Location, Stop Location, and Refresh Location Cache\r\n- Shortcuts now start silently in the background by default with an optional \"Open App\" toggle, and fixed Live Activities / Dynamic Island not appearing when starting location via Shortcuts\r\n- Fixed unresponsive button taps on iOS 16–17 caused by high-priority long-press gestures\r\n\r\n### Desktop (Windows / macOS)\r\n- Path simulation now advances only while the phone is subscribed, pausing automatically during subscription gaps and resuming from the same point (with refcounted multi-subscriber handling and no jump when rebasing timed GPX routes while paused)\r\n- Jump frames no longer report a fixed 900 km/h; speed is now derived from the measured gap and clamped to 1.5–55 m/s to prevent iOS from widening the accuracy circle\r\n- Teleports over 500 m now trigger a 2.5 s cold-start cooldown before sending the new position as a fresh fix, reducing track pollution and logging manual recovery guidance when needed\r\n\r\n---\r\n\r\nbundled 版内置密钥，其他版本需要自行提取 `identity.pk8` + `certificate.p7b` 放入 `./identity` 文件夹，iOS 版可在应用内导入。\r\n\r\nThe bundled version has built-in MFi keys, while other versions require users to manually extract `identity.pk8` and `certificate.p7b` and place them in the `./identity` folder. On iOS, these files can be imported directly within the app.",
+          "beta": false
+        },
+        {
           "version": "0.2.4",
           "buildVersion": "1",
           "date": "2026-12-14T02:25:59Z",
@@ -2190,11 +2200,11 @@
         "privacy": {}
       },
       "sourceURL": "https://github.com/d1ngtalk/iap2loc",
-      "version": "0.2.4",
-      "versionDate": "2026-12-14T02:25:59Z",
-      "versionDescription": "## v0.2.4\r\n**iOS 版现已支持一键刷新定位缓存、画中画操作引导及灵动岛交互**\r\n\r\n### iOS\r\n- 新增定位缓存刷新功能，配合快捷指令和画中画引导完成定位刷新\r\n- 新增灵动岛及实时活动交互，支持查看定位信息、调整移动速度、暂停及恢复移动\r\n- 新增英文支持，支持跟随系统语言或手动切换\r\n- 优化定位生效判定，提高高速移动时的稳定性\r\n- 优化界面动画及滚动流畅度\r\n- 修复坐标系切换导致的定位偏移及其他已知问题\r\n\r\n### iOS\r\n- Added guided location cache refresh with Shortcuts and Picture in Picture\r\n- Added interactive Dynamic Island and Live Activities with location details, speed controls, and pause/resume support\r\n- Added English localization with automatic system language detection and manual language selection\r\n- Improved location verification stability during high-speed movement\r\n- Improved animation and scrolling performance\r\n- Fixed location offsets caused by coordinate system switching and other known issues\r\n\r\n---\r\n\r\nbundled 版内置密钥，其他版本需要自行提取 `identity.pk8` + `certificate.p7b` 放入 `./identity` 文件夹，iOS 版可在应用内导入。\r\n\r\nThe bundled version has built-in MFi keys, while other versions require users to manually extract `identity.pk8` and `certificate.p7b` and place them in the `./identity` folder. On iOS, these files can be imported directly within the app.",
-      "downloadURL": "https://github.com/D1ngtalk/iap2loc/releases/download/v0.2.4/iap2loc-ios-bundled.ipa",
-      "size": 4484945
+      "version": "0.2.5",
+      "versionDate": "2026-12-29T09:06:11Z",
+      "versionDescription": "## v0.2.5\r\n\r\n### iOS\r\n- 新增 5 个系统快捷指令（App Intents）：启动指定经纬度定位、启动收藏点定位、启动收藏路径定位、停止定位及刷新定位缓存\r\n- 快捷指令默认后台静默启动，支持通过可选「打开 App」开关按需拉起前台，并修复快捷指令启动定位时实时活动与灵动岛不显示的问题\r\n- 修复 iOS 16–17 上部分按钮因长按手势优先级过高导致点击无响应的问题\r\n\r\n### 桌面端（Windows / macOS）\r\n- 路径模拟仅在手机订阅定位期间推进，断订期间自动暂停并在恢复订阅后原地继续（支持多设备引用计数及暂停期间修改定时 GPX 参数不跳变）\r\n- 位置跳变帧不再固定上报 900 km/h，改为按实际间隔估算速度并限制在 1.5–55 m/s，避免 iOS 将定位精度圈异常拉大\r\n- 单次跳转超过 500 m 时自动静默 2.5 s 并以冷启动方式发送新位置，降低手机端轨迹污染概率并补充异常恢复日志提示\r\n\r\n### iOS\r\n- Added 5 system Shortcuts (App Intents): Start Coordinate Location, Start Favorite Point Location, Start Favorite Route Location, Stop Location, and Refresh Location Cache\r\n- Shortcuts now start silently in the background by default with an optional \"Open App\" toggle, and fixed Live Activities / Dynamic Island not appearing when starting location via Shortcuts\r\n- Fixed unresponsive button taps on iOS 16–17 caused by high-priority long-press gestures\r\n\r\n### Desktop (Windows / macOS)\r\n- Path simulation now advances only while the phone is subscribed, pausing automatically during subscription gaps and resuming from the same point (with refcounted multi-subscriber handling and no jump when rebasing timed GPX routes while paused)\r\n- Jump frames no longer report a fixed 900 km/h; speed is now derived from the measured gap and clamped to 1.5–55 m/s to prevent iOS from widening the accuracy circle\r\n- Teleports over 500 m now trigger a 2.5 s cold-start cooldown before sending the new position as a fresh fix, reducing track pollution and logging manual recovery guidance when needed\r\n\r\n---\r\n\r\nbundled 版内置密钥，其他版本需要自行提取 `identity.pk8` + `certificate.p7b` 放入 `./identity` 文件夹，iOS 版可在应用内导入。\r\n\r\nThe bundled version has built-in MFi keys, while other versions require users to manually extract `identity.pk8` and `certificate.p7b` and place them in the `./identity` folder. On iOS, these files can be imported directly within the app.",
+      "downloadURL": "https://github.com/D1ngtalk/iap2loc/releases/download/v0.2.5/iap2loc-ios-bundled.ipa",
+      "size": 4534295
     },
     {
       "name": "blobswap",
@@ -3183,6 +3193,16 @@
       "category": "other",
       "versions": [
         {
+          "version": "1.0.3",
+          "buildVersion": "1",
+          "date": "2026-12-29T11:46:24Z",
+          "downloadURL": "https://github.com/zxfccmm4/tamio/releases/download/v1.0.3/TamioMobile-v1.0.3.ipa",
+          "size": 37190019,
+          "sha256": "63d32fc729a0a13641efeb1cbe5f135331f096c2c2f34c209064af59b472a563",
+          "localizedDescription": "### Added\n- **Added Quick Launch Home Screen and Lock Screen widgets (`TamioQuickLaunchWidget`).** Includes `systemSmall` (with enlarged quick-action pills), `systemMedium` (2×2 Bento grid for Overview, Servers, AI Assistant, and Sessions), `accessoryCircular`, and `accessoryRectangular` widgets styled with native `systemGroupedBackground` canvas and `secondarySystemGroupedBackground` cards, subtle hairline borders, an adaptive vector Tamio mark, `tamio://` deep links, 5-language strings, and zero extra entitlements.\n\n### Changed\n- **Refined Dynamic Island and Lock Screen / Notification Banner Live Activity UI.** Matched Dynamic Island status dot rings to pure black, replaced crowded compact badges with clean icons and a precisely sized `21pt` circular CPU progress ring, upgraded expanded SSH and AI sections with glass telemetry mini-cards and an amber **Review** approval cue, prevented vertical clipping on phase badges and timer pills, and switched Lock Screen / Notification banners to adaptive Light & Dark translucent surfaces with AOD dimming.\n\n\n---\n### Downloads\n- **iOS / iPadOS**: `TamioMobile-v1.0.3.ipa` (unsigned sideloadable IPA for AltStore, SideStore, Sideloadly, Feather, or TrollStore)\n- **macOS**: `Tamio-v1.0.3-macOS.dmg` (ad-hoc signed DMG; right-click → Open on first launch if Gatekeeper prompts)",
+          "beta": false
+        },
+        {
           "version": "1.0.2",
           "buildVersion": "1",
           "date": "2026-12-29T11:10:07Z",
@@ -3471,16 +3491,6 @@
           "sha256": "38b39bfab317e6e5a4aba8f100ad0970bbd5d8ee8e64e844d208a391c939d90f",
           "localizedDescription": "Unsigned sideloadable iOS/iPadOS IPA (`TamioMobile-v0.2.21-ios.6.ipa`) and ad-hoc signed macOS DMG (`Tamio-v0.2.21-ios.6-macOS.dmg`). Built from [zxfccmm4/tamio](https://github.com/zxfccmm4/tamio) (forked from [missuo/tamio](https://github.com/missuo/tamio)).",
           "beta": false
-        },
-        {
-          "version": "0.2.21",
-          "buildVersion": "1",
-          "date": "2026-11-24T17:00:00Z",
-          "downloadURL": "https://github.com/zxfccmm4/tamio/releases/download/v0.2.21-ios.5/TamioMobile-v0.2.21-ios.5.ipa",
-          "size": 23790770,
-          "sha256": "5529920839ef5654c482d79fa9d66d8711a4c5c7da28f47a74f0d7644cb8d1ce",
-          "localizedDescription": "Unsigned sideloadable IPA for iOS 17+ / iPadOS 17+ (AltStore, SideStore, Sideloadly, TrollStore). Built from [zxfccmm4/tamio](https://github.com/zxfccmm4/tamio) (forked from [missuo/tamio](https://github.com/missuo/tamio)).",
-          "beta": false
         }
       ],
       "appPermissions": {
@@ -3488,11 +3498,11 @@
         "privacy": {}
       },
       "sourceURL": "https://github.com/zxfccmm4/tamio",
-      "version": "1.0.2",
-      "versionDate": "2026-12-29T11:10:07Z",
-      "versionDescription": "### Fixed\n- **Fixed iOS SSH AI Copilot header bar stretching vertically on short or empty conversations.** Replaced the outer vertical `UIStackView` in `TerminalAICopilotViewController` with direct Auto Layout constraints and low-priority hugging constraints on the header bar, live SSH strip, and composer so the header always stays compact at the top and the transcript/empty state fills all remaining space.\n- **Isolated SSH AI Copilot conversations per terminal on macOS and iOS.** Opening AI Copilot no longer rewrites the global active conversation's server scope to the current host; each terminal keeps its own `copilotConversationID` across reopening, server switching, and macOS pop-out/dock-back. Fixed iOS `TerminalAICopilotSheet` failing to remount its hosted transcript and composer after creating a new or templated conversation, cleared drafts on session switches, and scoped `setTargetScope`'s on-device context reset to the target conversation.\n\n---\n### Downloads\n- **iOS / iPadOS**: `TamioMobile-v1.0.2.ipa` (unsigned sideloadable IPA for AltStore, SideStore, Sideloadly, Feather, or TrollStore)\n- **macOS**: `Tamio-v1.0.2-macOS.dmg` (ad-hoc signed DMG; right-click → Open on first launch if Gatekeeper prompts)",
-      "downloadURL": "https://github.com/zxfccmm4/tamio/releases/download/v1.0.2/TamioMobile-v1.0.2.ipa",
-      "size": 37103447
+      "version": "1.0.3",
+      "versionDate": "2026-12-29T11:46:24Z",
+      "versionDescription": "### Added\n- **Added Quick Launch Home Screen and Lock Screen widgets (`TamioQuickLaunchWidget`).** Includes `systemSmall` (with enlarged quick-action pills), `systemMedium` (2×2 Bento grid for Overview, Servers, AI Assistant, and Sessions), `accessoryCircular`, and `accessoryRectangular` widgets styled with native `systemGroupedBackground` canvas and `secondarySystemGroupedBackground` cards, subtle hairline borders, an adaptive vector Tamio mark, `tamio://` deep links, 5-language strings, and zero extra entitlements.\n\n### Changed\n- **Refined Dynamic Island and Lock Screen / Notification Banner Live Activity UI.** Matched Dynamic Island status dot rings to pure black, replaced crowded compact badges with clean icons and a precisely sized `21pt` circular CPU progress ring, upgraded expanded SSH and AI sections with glass telemetry mini-cards and an amber **Review** approval cue, prevented vertical clipping on phase badges and timer pills, and switched Lock Screen / Notification banners to adaptive Light & Dark translucent surfaces with AOD dimming.\n\n\n---\n### Downloads\n- **iOS / iPadOS**: `TamioMobile-v1.0.3.ipa` (unsigned sideloadable IPA for AltStore, SideStore, Sideloadly, Feather, or TrollStore)\n- **macOS**: `Tamio-v1.0.3-macOS.dmg` (ad-hoc signed DMG; right-click → Open on first launch if Gatekeeper prompts)",
+      "downloadURL": "https://github.com/zxfccmm4/tamio/releases/download/v1.0.3/TamioMobile-v1.0.3.ipa",
+      "size": 37190019
     },
     {
       "name": "Gnoix",
