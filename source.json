@@ -9,10 +9,10 @@
   "tintColor": "1F6FEB",
   "featuredApps": [
     "local.iluxb/alxa",
+    "local.mikasa-san/samae",
     "local.soci-art/3ufpsync-ios",
     "local.huami1314/facet",
-    "local.oilycn/gnoix",
-    "local.zxfccmm4/tamio"
+    "local.oilycn/gnoix"
   ],
   "apps": [
     {
@@ -4797,6 +4797,16 @@
       "category": "other",
       "versions": [
         {
+          "version": "3.2",
+          "buildVersion": "1",
+          "date": "2026-12-29T14:57:21Z",
+          "downloadURL": "https://github.com/Mikasa-san/Samae/releases/download/3.2/Samae_3.2.ipa",
+          "size": 19490174,
+          "sha256": "22fd83f9f6a2d8d095b01652f500c689184337d1bcecb6a2c6fb5115892a1931",
+          "localizedDescription": "# Samae 3.2\n\nA Terminus reliability release: Cyanide's Test 2 engine, SpringBoard tweaks that hand SpringBoard back as soon as they finish, and kernel-access cleanup before the app leaves the foreground.\n\n## Terminus engine\n\n- Synced with Cyanide **test/beta-6-test2** (commit `599427b`, including **test/beta-6-test1** at `8fc7264`): full exploit entry point, persistence, device prober, live PID-hash process lookup, RemoteCall and A13 session code, all 108 exact target rows and 13 sealed HWX templates.\n- **iPhone 16 / 16 Plus / 16e** KASLR memory holds are capped at 2560 MB, memory is released faster under pressure, and iPhone 16 on iOS 27.2.1 uses the corrected two-map zero carrier.\n- **iPhone 15 Pro on iOS 27.2.1** offsets and **iPad Air 5 / M1** Terminus and RemoteCall support, including the iPadOS 27.0 `24A437` profile.\n- iOS 27.0–27.2 **beta iPhones** get kernel access and file tools only; SpringBoard tweaks remain unavailable and say why.\n- **Run Terminus** on A18, A18 Pro and M4 always starts a fresh backend, even when cached sandbox tokens already exist. Automatic starts still never open a fresh chain on those chips.\n- **Arrange Pages** removes trailing empty Home Screen pages.\n\n## SpringBoard freeze fix\n\n- **5 App Dock**, Hide Labels and the other one-shot SpringBoard actions now release the Duo SpringBoard session as soon as the action finishes. The open session had left SpringBoard's main thread held, freezing the device a second or two after the tweak applied.\n- Terminus's Duo worker allows one session per process, so **reopen Samae before running another SpringBoard tweak**. Applied tweaks persist after the session closes.\n\n## Socket-carrier cleanup\n\n- Samae stops the active Duo or A13 SpringBoard session and releases the Terminus ANE/KRW socket carrier **synchronously on termination**, and about **10 seconds after entering the background**. This mirrors Cyanide's `2a79990` fix for the `sbflush` (`uipc_socket2.c`) kernel panic when the app exits with the socket carrier open.\n- Cached file-access tokens keep working after the kernel session is released, and **Run Terminus** starts a fresh backend when needed.\n\n## Device safety and diagnostics\n\n- **iPhone Duo (`iPhone19,4`)**: MobileGestalt's **Enable iPadOS UI** is disabled because enabling it can boot-loop this model. The switch cannot be re-enabled, and Apply removes an existing iPadOS UI override.\n- Session logs name the real model, for example **iPhone 16 (iPhone17,3)**, instead of just “iPhone”.\n\n## Build\n\n- Version **3.2 (14)**, arm64e.",
+          "beta": false
+        },
+        {
           "version": "3.1",
           "buildVersion": "1",
           "date": "2026-12-29T06:55:45Z",
@@ -4952,11 +4962,11 @@
         "privacy": {}
       },
       "sourceURL": "https://github.com/mikasa-san/samae",
-      "version": "3.1",
-      "versionDate": "2026-12-29T06:55:45Z",
-      "versionDescription": "# Samae 3.1\r\n\r\nBlock OS updates with an Apple TV profile, a new Control Center tool, Home Screen layout sorting with real icons, a System Caches cleaner, and WebClips fixes — plus a reliability pass so every change applies live, full localization across all 14 languages, and a reworked Terminus engine.\r\n\r\n## Software Updates\r\n- **Block updates with an Apple TV profile** — the OTA tool can point MobileAsset at a tvOS seed catalog (with the matching seed and audience keys) so iOS finds no applicable update.\r\n- Every key in the profile — MobileAsset audience, the four asset server URLs, seed group, seed program and the Feedback Assistant flag — is now individually editable in the Software Updates section.\r\n\r\n## Control Center\r\n- New **Control Center** tool: arrange controls, try presets, and adjust module options, with a live layout preview and the legacy module list.\r\n\r\n## Home Screen\r\n- New **Layout & Sorting**: sort and preview your Home Screen pages. The preview now shows **real app icons**, and **WebClips appear by name with their icon** instead of a hex folder ID.\r\n\r\n## Maintenance\r\n- New **System Caches** cleaner frees space from system cache folders, with re-downloadable or re-indexable folders flagged before you clean.\r\n\r\n## WebClips\r\n- WebClips are resolved by their title and icon. **Icon Themes** renews the WebClips grant and retries a denied create, and storage-class paths are requested from the Terminus helper service.\r\n\r\n## Reliability\r\n- **Everything applies live.** Every Apply and Restore now flushes cfprefsd and posts the domain's reload notifications, so changes take effect without a reboot.\r\n- **UIKit** apply now refreshes cfprefsd too and offers a **Refresh SpringBoard** button.\r\n- Tools that read system paths (like System Caches) now open full file access at launch and on entry, so they work on first open without needing **Test Access**.\r\n\r\n## Languages\r\n- **Full localization** — every screen and message across the app is now translated in all **14 languages**.\r\n\r\n## Under the hood\r\n- The **Terminus** access engine was reorganized and expanded with new device support.\r\n- Removed the in-app update checker.\r\n- Launch Images, the Cloud gallery, and the Morph/Video editors and Vault received fixes and polish.",
-      "downloadURL": "https://github.com/Mikasa-san/Samae/releases/download/3.1/Samae_3.1.ipa",
-      "size": 19092895
+      "version": "3.2",
+      "versionDate": "2026-12-29T14:57:21Z",
+      "versionDescription": "# Samae 3.2\n\nA Terminus reliability release: Cyanide's Test 2 engine, SpringBoard tweaks that hand SpringBoard back as soon as they finish, and kernel-access cleanup before the app leaves the foreground.\n\n## Terminus engine\n\n- Synced with Cyanide **test/beta-6-test2** (commit `599427b`, including **test/beta-6-test1** at `8fc7264`): full exploit entry point, persistence, device prober, live PID-hash process lookup, RemoteCall and A13 session code, all 108 exact target rows and 13 sealed HWX templates.\n- **iPhone 16 / 16 Plus / 16e** KASLR memory holds are capped at 2560 MB, memory is released faster under pressure, and iPhone 16 on iOS 27.2.1 uses the corrected two-map zero carrier.\n- **iPhone 15 Pro on iOS 27.2.1** offsets and **iPad Air 5 / M1** Terminus and RemoteCall support, including the iPadOS 27.0 `24A437` profile.\n- iOS 27.0–27.2 **beta iPhones** get kernel access and file tools only; SpringBoard tweaks remain unavailable and say why.\n- **Run Terminus** on A18, A18 Pro and M4 always starts a fresh backend, even when cached sandbox tokens already exist. Automatic starts still never open a fresh chain on those chips.\n- **Arrange Pages** removes trailing empty Home Screen pages.\n\n## SpringBoard freeze fix\n\n- **5 App Dock**, Hide Labels and the other one-shot SpringBoard actions now release the Duo SpringBoard session as soon as the action finishes. The open session had left SpringBoard's main thread held, freezing the device a second or two after the tweak applied.\n- Terminus's Duo worker allows one session per process, so **reopen Samae before running another SpringBoard tweak**. Applied tweaks persist after the session closes.\n\n## Socket-carrier cleanup\n\n- Samae stops the active Duo or A13 SpringBoard session and releases the Terminus ANE/KRW socket carrier **synchronously on termination**, and about **10 seconds after entering the background**. This mirrors Cyanide's `2a79990` fix for the `sbflush` (`uipc_socket2.c`) kernel panic when the app exits with the socket carrier open.\n- Cached file-access tokens keep working after the kernel session is released, and **Run Terminus** starts a fresh backend when needed.\n\n## Device safety and diagnostics\n\n- **iPhone Duo (`iPhone19,4`)**: MobileGestalt's **Enable iPadOS UI** is disabled because enabling it can boot-loop this model. The switch cannot be re-enabled, and Apply removes an existing iPadOS UI override.\n- Session logs name the real model, for example **iPhone 16 (iPhone17,3)**, instead of just “iPhone”.\n\n## Build\n\n- Version **3.2 (14)**, arm64e.",
+      "downloadURL": "https://github.com/Mikasa-san/Samae/releases/download/3.2/Samae_3.2.ipa",
+      "size": 19490174
     },
     {
       "name": "lara-f2",
