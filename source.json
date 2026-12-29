@@ -9,10 +9,10 @@
   "tintColor": "1F6FEB",
   "featuredApps": [
     "local.iluxb/alxa",
+    "local.oilycn/gnoix",
     "local.zxfccmm4/tamio",
     "local.huami1314/facet",
-    "local.soci-art/3ufpsync-ios",
-    "local.d1ngtalk/iap2loc"
+    "local.soci-art/3ufpsync-ios"
   ],
   "apps": [
     {
@@ -3193,6 +3193,16 @@
       "category": "other",
       "versions": [
         {
+          "version": "1.0.4",
+          "buildVersion": "1",
+          "date": "2026-12-29T12:33:48Z",
+          "downloadURL": "https://github.com/zxfccmm4/tamio/releases/download/v1.0.4/TamioMobile-v1.0.4.ipa",
+          "size": 37214125,
+          "sha256": "af8ceb48b833f1b8a64bae7c8437c8d5bbe0881c8d075dbfd3ee64e8e146e186",
+          "localizedDescription": "### Changed\n- **Improved AI composer legibility and upgraded Copilot suggestion cards and Home card terminal buttons to iOS 26 Liquid Glass.** Brightened placeholder and toolbar icon/label contrast in `IOSComposerTextView` and `QuickSettingBarView` so controls stay clear over translucent Liquid Glass sheets, wrapped SSH AI Copilot empty-state suggestions inside `RXGlassContainerView` with interactive `RXGlassSurfaceView` cards, and switched all four Home server card `>_` terminal buttons (`makeTerminalButton`) to tinted `.rxProminentGlass()` squircles.\n- **Upgraded iOS buttons, AI Assistant skills capsules, composer controls, and headers to iOS 26 Liquid Glass.** Added shared `.rxProminentGlass()` / `.rxGlass()` UIKit helpers and `.appleGlassButton()` / `.appleGlassCapsule(tint:)` SwiftUI helpers (falling back cleanly to `.filled()` / `.tinted()` / `.bordered()` on iOS 17–25) and migrated all action, filter, card, empty-state, backup, lock-screen, and What's New buttons. Refined the SSH AI Copilot header with a live status dot for connected hosts and soft tinted glass toggles complementing Done, upgraded the standalone AI Assistant toolbar, top pinned skills strip, browse/history capsules, and tab bar accessory buttons with `ellipsis`, `GlassEffectContainer`, and Liquid Glass, and upgraded `QuickSettingBarView` / `AssistantSendStopButton` (`+`, `Tools`, skills, context, voice, dismiss keyboard, send/stop) inside `AssistantUI` to interactive Liquid Glass on iOS 26+.\n\n### Fixed\n- **Fixed iOS SSH AI Copilot header bar still stretching vertically in v1.0.2/v1.0.3 and unified its background with the sheet.** Raised the compact hugging constraints on `headerBar` and `liveStrip` from priority `200` to `900`, set `emptyScroll` and `transcriptHost` (`sizingOptions = []`) to vertical priority `50`, removed the competing `composerHug` constraint so the header always stays `44pt` tall, and made `headerBar` transparent with a hairline divider so the navigation bar, context header, and body share one seamless surface in Light and Dark mode.\n\n\n---\n### Downloads\n- **iOS / iPadOS**: `TamioMobile-v1.0.4.ipa` (unsigned sideloadable IPA for AltStore, SideStore, Sideloadly, Feather, or TrollStore)\n- **macOS**: `Tamio-v1.0.4-macOS.dmg` (ad-hoc signed DMG; right-click → Open on first launch if Gatekeeper prompts)",
+          "beta": false
+        },
+        {
           "version": "1.0.3",
           "buildVersion": "1",
           "date": "2026-12-29T11:46:24Z",
@@ -3481,16 +3491,6 @@
           "sha256": "e0181d0277c231c4b46dd10c6daa612d26aa44c5864a964bc208a258feb1109f",
           "localizedDescription": "Unsigned sideloadable iOS/iPadOS IPA (`TamioMobile-v0.2.21-ios.8.ipa`) and ad-hoc signed macOS DMG (`Tamio-v0.2.21-ios.8-macOS.dmg`). Built from [zxfccmm4/tamio](https://github.com/zxfccmm4/tamio) (forked from [missuo/tamio](https://github.com/missuo/tamio)).",
           "beta": false
-        },
-        {
-          "version": "0.2.21",
-          "buildVersion": "1",
-          "date": "2026-11-25T03:27:04Z",
-          "downloadURL": "https://github.com/zxfccmm4/tamio/releases/download/v0.2.21-ios.6/TamioMobile-v0.2.21-ios.6.ipa",
-          "size": 23949192,
-          "sha256": "38b39bfab317e6e5a4aba8f100ad0970bbd5d8ee8e64e844d208a391c939d90f",
-          "localizedDescription": "Unsigned sideloadable iOS/iPadOS IPA (`TamioMobile-v0.2.21-ios.6.ipa`) and ad-hoc signed macOS DMG (`Tamio-v0.2.21-ios.6-macOS.dmg`). Built from [zxfccmm4/tamio](https://github.com/zxfccmm4/tamio) (forked from [missuo/tamio](https://github.com/missuo/tamio)).",
-          "beta": false
         }
       ],
       "appPermissions": {
@@ -3498,11 +3498,11 @@
         "privacy": {}
       },
       "sourceURL": "https://github.com/zxfccmm4/tamio",
-      "version": "1.0.3",
-      "versionDate": "2026-12-29T11:46:24Z",
-      "versionDescription": "### Added\n- **Added Quick Launch Home Screen and Lock Screen widgets (`TamioQuickLaunchWidget`).** Includes `systemSmall` (with enlarged quick-action pills), `systemMedium` (2×2 Bento grid for Overview, Servers, AI Assistant, and Sessions), `accessoryCircular`, and `accessoryRectangular` widgets styled with native `systemGroupedBackground` canvas and `secondarySystemGroupedBackground` cards, subtle hairline borders, an adaptive vector Tamio mark, `tamio://` deep links, 5-language strings, and zero extra entitlements.\n\n### Changed\n- **Refined Dynamic Island and Lock Screen / Notification Banner Live Activity UI.** Matched Dynamic Island status dot rings to pure black, replaced crowded compact badges with clean icons and a precisely sized `21pt` circular CPU progress ring, upgraded expanded SSH and AI sections with glass telemetry mini-cards and an amber **Review** approval cue, prevented vertical clipping on phase badges and timer pills, and switched Lock Screen / Notification banners to adaptive Light & Dark translucent surfaces with AOD dimming.\n\n\n---\n### Downloads\n- **iOS / iPadOS**: `TamioMobile-v1.0.3.ipa` (unsigned sideloadable IPA for AltStore, SideStore, Sideloadly, Feather, or TrollStore)\n- **macOS**: `Tamio-v1.0.3-macOS.dmg` (ad-hoc signed DMG; right-click → Open on first launch if Gatekeeper prompts)",
-      "downloadURL": "https://github.com/zxfccmm4/tamio/releases/download/v1.0.3/TamioMobile-v1.0.3.ipa",
-      "size": 37190019
+      "version": "1.0.4",
+      "versionDate": "2026-12-29T12:33:48Z",
+      "versionDescription": "### Changed\n- **Improved AI composer legibility and upgraded Copilot suggestion cards and Home card terminal buttons to iOS 26 Liquid Glass.** Brightened placeholder and toolbar icon/label contrast in `IOSComposerTextView` and `QuickSettingBarView` so controls stay clear over translucent Liquid Glass sheets, wrapped SSH AI Copilot empty-state suggestions inside `RXGlassContainerView` with interactive `RXGlassSurfaceView` cards, and switched all four Home server card `>_` terminal buttons (`makeTerminalButton`) to tinted `.rxProminentGlass()` squircles.\n- **Upgraded iOS buttons, AI Assistant skills capsules, composer controls, and headers to iOS 26 Liquid Glass.** Added shared `.rxProminentGlass()` / `.rxGlass()` UIKit helpers and `.appleGlassButton()` / `.appleGlassCapsule(tint:)` SwiftUI helpers (falling back cleanly to `.filled()` / `.tinted()` / `.bordered()` on iOS 17–25) and migrated all action, filter, card, empty-state, backup, lock-screen, and What's New buttons. Refined the SSH AI Copilot header with a live status dot for connected hosts and soft tinted glass toggles complementing Done, upgraded the standalone AI Assistant toolbar, top pinned skills strip, browse/history capsules, and tab bar accessory buttons with `ellipsis`, `GlassEffectContainer`, and Liquid Glass, and upgraded `QuickSettingBarView` / `AssistantSendStopButton` (`+`, `Tools`, skills, context, voice, dismiss keyboard, send/stop) inside `AssistantUI` to interactive Liquid Glass on iOS 26+.\n\n### Fixed\n- **Fixed iOS SSH AI Copilot header bar still stretching vertically in v1.0.2/v1.0.3 and unified its background with the sheet.** Raised the compact hugging constraints on `headerBar` and `liveStrip` from priority `200` to `900`, set `emptyScroll` and `transcriptHost` (`sizingOptions = []`) to vertical priority `50`, removed the competing `composerHug` constraint so the header always stays `44pt` tall, and made `headerBar` transparent with a hairline divider so the navigation bar, context header, and body share one seamless surface in Light and Dark mode.\n\n\n---\n### Downloads\n- **iOS / iPadOS**: `TamioMobile-v1.0.4.ipa` (unsigned sideloadable IPA for AltStore, SideStore, Sideloadly, Feather, or TrollStore)\n- **macOS**: `Tamio-v1.0.4-macOS.dmg` (ad-hoc signed DMG; right-click → Open on first launch if Gatekeeper prompts)",
+      "downloadURL": "https://github.com/zxfccmm4/tamio/releases/download/v1.0.4/TamioMobile-v1.0.4.ipa",
+      "size": 37214125
     },
     {
       "name": "Gnoix",
@@ -3514,6 +3514,16 @@
       "tintColor": "1F6FEB",
       "category": "other",
       "versions": [
+        {
+          "version": "1.3.43",
+          "buildVersion": "1",
+          "date": "2026-12-29T12:56:25Z",
+          "downloadURL": "https://github.com/oilycn/Gnoix/releases/download/v1.3.43/Gnoix_v1.3.43.ipa",
+          "size": 19164384,
+          "sha256": "f7e0b53c2c30a35c541febf6a099f044041f448af2c91e748498e26f7fb0060b",
+          "localizedDescription": "• 同步最新 LiveContainer 核心并加固稳定性：修复插件与多任务签名校验异常，优化冷启动插件秒级直载体验\n• 新增安装前「安装设置」（自定义名称/图标/版本/插件注入/扩展策略），修复沙盒「兼容与诊断」自动复原及 Watch 伴生应用写入失败\n• 多账号全面修复与界面焕新：修复商店更新误用当前账号、证书同步 Team 串号及单账号配额串号（16/10）异常；重塑「签名与证书」顶部卡片、多账号管理与选号弹窗\n• 流畅度与交互升级：重构沙盒应用分区拖动排序、重新设计「设备配对与 UDID」页面，大幅优化商店、设置切 Tab 与安装页掉帧问题\n• 安全与底层加固：合入社区修复并完成多项安全审计修复，DDI 开发者镜像下载改用官方 R2 镜像优先与多节点兜底",
+          "beta": false
+        },
         {
           "version": "1.3.42",
           "buildVersion": "1",
@@ -3650,11 +3660,11 @@
         "privacy": {}
       },
       "sourceURL": "https://github.com/oilycn/gnoix",
-      "version": "1.3.42",
-      "versionDate": "2026-12-28T10:32:26Z",
-      "versionDescription": "• 新增多 Apple ID 账号管理与自动续签隔离，安装时可独立指定账号不串号，快捷指令支持一键续签全部账号\n• 升级内置 apple-auth 至 v0.1.6，移除硬编码序列号回退，优化云端证书管理（展示关联应用）与 -29004 容错重试\n• 合并社区贡献（@marshaha）：完善多容器数据隔离与多任务窗口展示，加固宿主与客态进程同步 Keychain 命名空间隔离\n• 微内核宿主瘦身：将「网络代理 (ProxyVPNPlugin)」与「远程 AI 调试 (MCPPlugin)」拆分为独立按需插件（支持与内置 VPN 扩展一键联动安装），彻底清理废弃自定义网页残留\n• 分享扩展「用 Gnoix 打开」常驻显示，全面支持 .ipa / .gnoixplugin / .gnoixvpnext / .dylib / .deb / .zip 与链接导入",
-      "downloadURL": "https://github.com/oilycn/Gnoix/releases/download/v1.3.42/Gnoix_v1.3.42_b236.ipa",
-      "size": 19104256
+      "version": "1.3.43",
+      "versionDate": "2026-12-29T12:56:25Z",
+      "versionDescription": "• 同步最新 LiveContainer 核心并加固稳定性：修复插件与多任务签名校验异常，优化冷启动插件秒级直载体验\n• 新增安装前「安装设置」（自定义名称/图标/版本/插件注入/扩展策略），修复沙盒「兼容与诊断」自动复原及 Watch 伴生应用写入失败\n• 多账号全面修复与界面焕新：修复商店更新误用当前账号、证书同步 Team 串号及单账号配额串号（16/10）异常；重塑「签名与证书」顶部卡片、多账号管理与选号弹窗\n• 流畅度与交互升级：重构沙盒应用分区拖动排序、重新设计「设备配对与 UDID」页面，大幅优化商店、设置切 Tab 与安装页掉帧问题\n• 安全与底层加固：合入社区修复并完成多项安全审计修复，DDI 开发者镜像下载改用官方 R2 镜像优先与多节点兜底",
+      "downloadURL": "https://github.com/oilycn/Gnoix/releases/download/v1.3.43/Gnoix_v1.3.43.ipa",
+      "size": 19164384
     },
     {
       "name": "GestaltX",
