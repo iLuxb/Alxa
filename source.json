@@ -9,10 +9,10 @@
   "tintColor": "1F6FEB",
   "featuredApps": [
     "local.iluxb/alxa",
+    "local.pxx917144686/app",
+    "local.mikasa-san/samae",
     "local.huami1314/facet",
-    "local.pcgger/alink-apps-plus",
-    "local.ping-2o/lara-f2",
-    "local.soci-art/3ufpsync-ios"
+    "local.pcgger/alink-apps-plus"
   ],
   "apps": [
     {
@@ -220,6 +220,16 @@
       "tintColor": "1F6FEB",
       "category": "other",
       "versions": [
+        {
+          "version": "3.3.7",
+          "buildVersion": "1",
+          "date": "2026-12-29T06:59:28Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.3.7/APP_3.3.7.ipa",
+          "size": 69202904,
+          "sha256": "51a9bcb826637942eaafc49967910b5bd571ec9dec8629a85edb37241b2bae2f",
+          "localizedDescription": "```js\r\n\r\n1.改进：“玻璃”的效果\r\n\r\n```\r\n\r\n<img width=\"358\" height=\"237\" alt=\"image\" src=\"https://github.com/user-attachments/assets/f73d153a-0f87-410f-a2cc-3bfd983beedf\" />\r\n<img width=\"414\" height=\"734\" alt=\"image\" src=\"https://github.com/user-attachments/assets/28f5848d-73b9-4298-86f7-48a36f49480a\" />",
+          "beta": false
+        },
         {
           "version": "3.3.6",
           "buildVersion": "1",
@@ -509,16 +519,6 @@
           "sha256": "4c101be355b35d82dde27faa49b54e9ef126eb636f43884c8ebae32ddec80645",
           "localizedDescription": "# Unlicense 许可证——你用、改、卖，换命名，你开心就好！\r\n\r\n```js\r\n\r\n1.修改：ADIKit 工具链\r\n\r\n```",
           "beta": false
-        },
-        {
-          "version": "3.0.7",
-          "buildVersion": "1",
-          "date": "2026-12-04T17:19:11Z",
-          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.0.7/APP_3.0.7.ipa",
-          "size": 73472086,
-          "sha256": "c04a1deb8aa6c260058f2b3d5f5908f5a1984717d4a42cd51dd3db418ea86841",
-          "localizedDescription": "#修改\r\n\r\n```js\r\n\r\n1.新增：完善多国语言字符串\r\n2.改进：修改一些已知错误\r\n\r\n```",
-          "beta": false
         }
       ],
       "appPermissions": {
@@ -526,11 +526,11 @@
         "privacy": {}
       },
       "sourceURL": "https://github.com/pxx917144686/app",
-      "version": "3.3.6",
-      "versionDate": "2026-12-28T14:57:59Z",
-      "versionDescription": "```js\r\n\r\n1.修改：修改一些内容\r\n\r\n```\r\n<img width=\"1320\" height=\"398\" alt=\"image\" src=\"https://github.com/user-attachments/assets/db537fdf-c34b-4545-8d6d-ccc8c9fe949b\" />",
-      "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.3.6/APP_3.3.6.ipa",
-      "size": 69202119
+      "version": "3.3.7",
+      "versionDate": "2026-12-29T06:59:28Z",
+      "versionDescription": "```js\r\n\r\n1.改进：“玻璃”的效果\r\n\r\n```\r\n\r\n<img width=\"358\" height=\"237\" alt=\"image\" src=\"https://github.com/user-attachments/assets/f73d153a-0f87-410f-a2cc-3bfd983beedf\" />\r\n<img width=\"414\" height=\"734\" alt=\"image\" src=\"https://github.com/user-attachments/assets/28f5848d-73b9-4298-86f7-48a36f49480a\" />",
+      "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.3.7/APP_3.3.7.ipa",
+      "size": 69202904
     },
     {
       "name": "AirBeep",
@@ -4707,6 +4707,16 @@
       "category": "other",
       "versions": [
         {
+          "version": "3.1",
+          "buildVersion": "1",
+          "date": "2026-12-29T06:55:45Z",
+          "downloadURL": "https://github.com/Mikasa-san/Samae/releases/download/3.1/Samae_3.1.ipa",
+          "size": 19092895,
+          "sha256": "76c490846d75b2de8d1cfc168951144d2d338c3279b3b10bacb1b0da1988ba6f",
+          "localizedDescription": "# Samae 3.1\r\n\r\nBlock OS updates with an Apple TV profile, a new Control Center tool, Home Screen layout sorting with real icons, a System Caches cleaner, and WebClips fixes — plus a reliability pass so every change applies live, full localization across all 14 languages, and a reworked Terminus engine.\r\n\r\n## Software Updates\r\n- **Block updates with an Apple TV profile** — the OTA tool can point MobileAsset at a tvOS seed catalog (with the matching seed and audience keys) so iOS finds no applicable update.\r\n- Every key in the profile — MobileAsset audience, the four asset server URLs, seed group, seed program and the Feedback Assistant flag — is now individually editable in the Software Updates section.\r\n\r\n## Control Center\r\n- New **Control Center** tool: arrange controls, try presets, and adjust module options, with a live layout preview and the legacy module list.\r\n\r\n## Home Screen\r\n- New **Layout & Sorting**: sort and preview your Home Screen pages. The preview now shows **real app icons**, and **WebClips appear by name with their icon** instead of a hex folder ID.\r\n\r\n## Maintenance\r\n- New **System Caches** cleaner frees space from system cache folders, with re-downloadable or re-indexable folders flagged before you clean.\r\n\r\n## WebClips\r\n- WebClips are resolved by their title and icon. **Icon Themes** renews the WebClips grant and retries a denied create, and storage-class paths are requested from the Terminus helper service.\r\n\r\n## Reliability\r\n- **Everything applies live.** Every Apply and Restore now flushes cfprefsd and posts the domain's reload notifications, so changes take effect without a reboot.\r\n- **UIKit** apply now refreshes cfprefsd too and offers a **Refresh SpringBoard** button.\r\n- Tools that read system paths (like System Caches) now open full file access at launch and on entry, so they work on first open without needing **Test Access**.\r\n\r\n## Languages\r\n- **Full localization** — every screen and message across the app is now translated in all **14 languages**.\r\n\r\n## Under the hood\r\n- The **Terminus** access engine was reorganized and expanded with new device support.\r\n- Removed the in-app update checker.\r\n- Launch Images, the Cloud gallery, and the Morph/Video editors and Vault received fixes and polish.",
+          "beta": false
+        },
+        {
           "version": "3.0.2",
           "buildVersion": "1",
           "date": "2026-12-27T13:17:34Z",
@@ -4852,11 +4862,11 @@
         "privacy": {}
       },
       "sourceURL": "https://github.com/mikasa-san/samae",
-      "version": "3.0.2",
-      "versionDate": "2026-12-27T13:17:34Z",
-      "versionDescription": "## What’s changed in 3.0.2\n\n- **Automatic Terminus fallback.** On **iOS 27.0–27.2.1 (builds 24A/24B)**, if Terminus fails to open, Samae now switches to **hotd0g/blobswap file access** and **Splork’s legacy MobileGestalt cache token** automatically in the same process. A fresh launch tries Terminus again. No relaunch or reinstall is required to use the fallback.\n- **One effective route everywhere.** File grants, direct I/O, UIKit/CSStore, MobileGestalt, TwitterGlass, Settings, and Test Access now all follow the active route instead of retrying Terminus on every operation.\n- **Better diagnostics.** A failed Terminus run is recorded in Session Log with the automatic switch to hotd0g/Splork. **Settings → Access → Test Access** retries Terminus, then probes the hotd0g carrier, XPC connection, Splork token, and representative system paths.\n- **Carrier fallback.** If automatic hotd0g carrier discovery also fails, Settings → Access falls back to the **On My iPhone** folder picker instead of showing Terminus-only guidance.\n- **Faster local and CI builds.** The new `scripts/build-ipa.sh` reuses DerivedData with incremental Swift compilation, disables the index store, skips dSYM generation by default, and ad-hoc signs the widget and app with their entitlements before packaging. GitHub Actions uses the same script and caches DerivedData between runs. The first cold build still compiles everything.\n\n### Affected devices\n\nThis update is for **iOS 27.0–27.2.1**. The existing routes for **iOS 26** and **iOS 27.3–27.4 beta 1** are unchanged.\n\n## Install\n\nDownload **`Samae_3.0.2.ipa`** from the assets below (build **2**). It is an ad-hoc signed IPA with the app and widget entitlements for iOS 26.0–27.4 beta 1; a sideloading tool still signs it with your own certificate/profile. Use SideStore, AltStore, LiveContainer, or your own signing service. No pairing file is needed.\n\nSee the [README](https://github.com/Mikasa-san/Samae#readme) for access modes, signing requirements, and troubleshooting, and the [full changelog](https://github.com/Mikasa-san/Samae/blob/main/CHANGELOG.md) for every release note.",
-      "downloadURL": "https://github.com/Mikasa-san/Samae/releases/download/3.0.2/Samae_3.0.2.ipa",
-      "size": 17634007
+      "version": "3.1",
+      "versionDate": "2026-12-29T06:55:45Z",
+      "versionDescription": "# Samae 3.1\r\n\r\nBlock OS updates with an Apple TV profile, a new Control Center tool, Home Screen layout sorting with real icons, a System Caches cleaner, and WebClips fixes — plus a reliability pass so every change applies live, full localization across all 14 languages, and a reworked Terminus engine.\r\n\r\n## Software Updates\r\n- **Block updates with an Apple TV profile** — the OTA tool can point MobileAsset at a tvOS seed catalog (with the matching seed and audience keys) so iOS finds no applicable update.\r\n- Every key in the profile — MobileAsset audience, the four asset server URLs, seed group, seed program and the Feedback Assistant flag — is now individually editable in the Software Updates section.\r\n\r\n## Control Center\r\n- New **Control Center** tool: arrange controls, try presets, and adjust module options, with a live layout preview and the legacy module list.\r\n\r\n## Home Screen\r\n- New **Layout & Sorting**: sort and preview your Home Screen pages. The preview now shows **real app icons**, and **WebClips appear by name with their icon** instead of a hex folder ID.\r\n\r\n## Maintenance\r\n- New **System Caches** cleaner frees space from system cache folders, with re-downloadable or re-indexable folders flagged before you clean.\r\n\r\n## WebClips\r\n- WebClips are resolved by their title and icon. **Icon Themes** renews the WebClips grant and retries a denied create, and storage-class paths are requested from the Terminus helper service.\r\n\r\n## Reliability\r\n- **Everything applies live.** Every Apply and Restore now flushes cfprefsd and posts the domain's reload notifications, so changes take effect without a reboot.\r\n- **UIKit** apply now refreshes cfprefsd too and offers a **Refresh SpringBoard** button.\r\n- Tools that read system paths (like System Caches) now open full file access at launch and on entry, so they work on first open without needing **Test Access**.\r\n\r\n## Languages\r\n- **Full localization** — every screen and message across the app is now translated in all **14 languages**.\r\n\r\n## Under the hood\r\n- The **Terminus** access engine was reorganized and expanded with new device support.\r\n- Removed the in-app update checker.\r\n- Launch Images, the Cloud gallery, and the Morph/Video editors and Vault received fixes and polish.",
+      "downloadURL": "https://github.com/Mikasa-san/Samae/releases/download/3.1/Samae_3.1.ipa",
+      "size": 19092895
     },
     {
       "name": "lara-f2",
