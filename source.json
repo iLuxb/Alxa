@@ -9,9 +9,9 @@
   "tintColor": "1F6FEB",
   "featuredApps": [
     "local.iluxb/alxa",
+    "local.huami1314/facet",
     "local.pxx917144686/app",
     "local.mikasa-san/samae",
-    "local.huami1314/facet",
     "local.pcgger/alink-apps-plus"
   ],
   "apps": [
@@ -1141,6 +1141,16 @@
       "category": "other",
       "versions": [
         {
+          "version": "0.4.1",
+          "buildVersion": "1",
+          "date": "2026-12-29T08:39:36Z",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.1/Facet_0.4.1.ipa",
+          "size": 3954234,
+          "sha256": "d48a57cf29ccb179f183fd1e6c8098b9bb0b36c99ea80aa06f7a1bb37c55a35e",
+          "localizedDescription": "English | [简体中文](https://github.com/huami1314/Facet/blob/v0.4.1/CHANGELOG_ZH-CN.md)\n\nSupports iOS/iPadOS 27.0–27.2.1.\n\n### Fixed\n\n- Fixed known issues.",
+          "beta": false
+        },
+        {
           "version": "0.4.0",
           "buildVersion": "1",
           "date": "2026-12-29T05:34:22Z",
@@ -1326,11 +1336,11 @@
         "privacy": {}
       },
       "sourceURL": "https://github.com/huami1314/facet",
-      "version": "0.4.0",
-      "versionDate": "2026-12-29T05:34:22Z",
-      "versionDescription": "English | [简体中文](https://github.com/huami1314/Facet/blob/v0.4.0/CHANGELOG_ZH-CN.md)\n\n## [0.4.0] - 2026-12-29\n\nSupports iOS/iPadOS 27.0–27.2.1.\n\n### Added\n\n- **Real App Icon** (Tools → Real App Icon): replace an app's actual Home Screen icon, with separate **light and dark** icons — set a dark icon even for apps that don't ship one. Automatic backup and one-tap restore. Apps that use the new iOS 26 layered icon are detected and flagged as possibly unsupported.\n- **WeType (微信输入法) Skin** (Tools → WeType Input Method Skin): recolor the keyboard and replace its key and toolbar icons, import `.zip` skin packs, separate light/dark configs, automatic backup and one-tap restore.\n- **System Font replacement**: replace the system font (iOS 27 compatible).\n- **SpringBoard tweaks**: status-bar time format, hide icon labels, Dock columns, Home Screen grid, grid App Switcher, upside-down mode and UIKit debug overlays, plus SpringBoard preferences / hidden settings.",
-      "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.0/Facet_0.4.0.ipa",
-      "size": 3953348
+      "version": "0.4.1",
+      "versionDate": "2026-12-29T08:39:36Z",
+      "versionDescription": "English | [简体中文](https://github.com/huami1314/Facet/blob/v0.4.1/CHANGELOG_ZH-CN.md)\n\nSupports iOS/iPadOS 27.0–27.2.1.\n\n### Fixed\n\n- Fixed known issues.",
+      "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.1/Facet_0.4.1.ipa",
+      "size": 3954234
     },
     {
       "name": "Getipa",
