@@ -9,10 +9,10 @@
   "tintColor": "1F6FEB",
   "featuredApps": [
     "local.iluxb/alxa",
+    "local.zxfccmm4/tamio",
     "local.huami1314/facet",
-    "local.pxx917144686/app",
-    "local.mikasa-san/samae",
-    "local.pcgger/alink-apps-plus"
+    "local.soci-art/3ufpsync-ios",
+    "local.pxx917144686/app"
   ],
   "apps": [
     {
@@ -119,6 +119,16 @@
       "category": "other",
       "versions": [
         {
+          "version": "1.1.0",
+          "buildVersion": "1",
+          "date": "2026-12-29T09:43:28Z",
+          "downloadURL": "https://github.com/soci-art/3uFPSync-iOS/releases/download/v1.1.0/3uFPSync-iOS-1.1.0-unsigned.ipa",
+          "size": 9889565,
+          "sha256": "541a2833b5d21d0a7b580ccad0c23120d9a5375408a71b494e44949125f3e721",
+          "localizedDescription": "简体中文 | [English](https://github.com/soci-art/3uFPSync-iOS/blob/main/docs/RELEASE-1.1.0.en.md)\n\n> [!WARNING]\n> **iOS 15/16 的 classic 首次授权、TLS ATC 仍未真机验证（本次修复依据 issue #16 的日志与代码路径核对）。**\n> 遇到问题请提交到仓库 issues：https://github.com/soci-art/3uFPSync-iOS/issues\n\n# 3uFPSync-iOS v1.1.0（build 2）\n\n## 修复内容\n\n### iOS 15/16 授权与安装\n- 修复 iOS 15/16「设备授权 / 重新授权」报 `code=15 InvalidService`（issue #16）：设备授权改为走 classic 回环路径（此前被排除，落入 iOS 17+ 的 CoreDeviceProxy / RSD 路径）；缺 classic 配对或 10.7.0.1:62078 不可达时给出明确提示\n- classic `com.apple.atc` 不再发送 RSDCheckin（该消息只属于 iOS 17+ 的 `.shim.remote` 服务），修复 ATC 帧错位\n- 重新授权完成后直接结束，不再进入 IPA 处理阶段\n- 经典路径安装遇 keybag 授权类失败（`e8008018` / `ApplicationVerificationFailed` / code signature / keybag 等）时，自动执行一次授权同步并重试安装\n- 授权后离线安装：跳过在线授权，阶段/日志显示「使用已保存的设备授权」「已授权，跳过 step2 / ATC / step3 在线认证」\n- classic ATC 的 TLS 读写等待改为 25 s / 15 s（原 8 s），超时统一由 30 s watchdog 判定；明文 ATC 读超时 3 s → 10 s\n- 修复 classic ATC 连接与 AFC socket 未关闭的问题\n- 取消安装时统一显示「已取消」，不再显示底层 socket / AFC 原始错误\n\n### 免 VPN 直连\n- 免 VPN 直连（ldprobe + CoreDeviceProxy）仅限 iOS 26.4 及以上；iOS 17–26.3 复合配对直接走远程配对 + 回环，纯传统配对给出「需要远程配对」提示\n- 主页状态：iOS 17–26.3 显示「免 VPN · 需 iOS 26.4+」；iOS 15/16 显示「iOS 15/16 · 需开启回环」\n\n### 其它\n- 授权状态（首次授权时间）继续保存在 Keychain，按 3u / i4 分开；卸载、重装、更换或清除配对文件不会清除授权状态\n- 构建号升至 2（版本号仍为 1.1.0）\n\n## 兼容性\n\n- 最低系统：iOS 15.0\n- iOS 15/16：classic 回环路径（需开启内置回环或 LocalDevVPN，10.7.0.1:62078 可达）\n- iOS 17/18/26/27：RSD / RemotePairing；免 VPN 直连需 iOS 26.4+\n- 无线配对：iOS 27\n\n## 已知限制\n\n- 内置回环需要签名带 NetworkExtension 权限；无权限时使用 LocalDevVPN 或外部回环\n- 其他账户加密的 IPA 需要填写源 FairPlay 凭证\n- aid 路线已移除\n- iOS 15/16 的 classic 首次授权、TLS ATC 尚未真机验证\n\n## 校验\n\nSHA-256（`3uFPSync-iOS-1.1.0-unsigned.ipa`，build 2）：\n`541a2833b5d21d0a7b580ccad0c23120d9a5375408a71b494e44949125f3e721`",
+          "beta": false
+        },
+        {
           "version": "1.0.9",
           "buildVersion": "1",
           "date": "2026-12-28T17:03:14Z",
@@ -204,11 +214,11 @@
         "privacy": {}
       },
       "sourceURL": "https://github.com/soci-art/3ufpsync-ios",
-      "version": "1.0.9",
-      "versionDate": "2026-12-28T17:03:14Z",
-      "versionDescription": "简体中文 | [English](https://github.com/soci-art/3uFPSync-iOS/blob/main/docs/RELEASE-1.0.9.en.md)\n\n> [!WARNING]\n> **iOS 15/16 的 classic 首次授权、TLS ATC、安装取消/进度尚未真机验证。**\n> 遇到问题请及时提交到仓库 issues：https://github.com/soci-art/3uFPSync-iOS/issues\n\n# 3uFPSync-iOS v1.0.9\n\n## 修复内容\n\n- 修复上传安装包中途卡住（常见于进度 80% 附近）的问题\n- 修复取消安装时显示「写入失败」的问题，改为「已取消」\n- 修复连接已断开时 staging 清理误报「文件已由系统清理」的问题\n\n## 兼容性\n\n- 最低系统：iOS 15.0\n- iOS 15/16：classic 回环路径\n- iOS 17/18/26/27：RSD/RemotePairing\n- 无线配对：iOS 27\n\n## 已知限制\n\n- 内置回环需要签名带 NetworkExtension 权限；无权限时使用 LocalDevVPN 或外部回环\n- 其他账户加密的 IPA 需要填写源 FairPlay 凭证\n- aid 路线已移除\n- 若上传仍中断，续传 3 次仍失败会报错，重试即可",
-      "downloadURL": "https://github.com/soci-art/3uFPSync-iOS/releases/download/v1.0.9/3uFPSync-iOS-1.0.9-unsigned.ipa",
-      "size": 9883592
+      "version": "1.1.0",
+      "versionDate": "2026-12-29T09:43:28Z",
+      "versionDescription": "简体中文 | [English](https://github.com/soci-art/3uFPSync-iOS/blob/main/docs/RELEASE-1.1.0.en.md)\n\n> [!WARNING]\n> **iOS 15/16 的 classic 首次授权、TLS ATC 仍未真机验证（本次修复依据 issue #16 的日志与代码路径核对）。**\n> 遇到问题请提交到仓库 issues：https://github.com/soci-art/3uFPSync-iOS/issues\n\n# 3uFPSync-iOS v1.1.0（build 2）\n\n## 修复内容\n\n### iOS 15/16 授权与安装\n- 修复 iOS 15/16「设备授权 / 重新授权」报 `code=15 InvalidService`（issue #16）：设备授权改为走 classic 回环路径（此前被排除，落入 iOS 17+ 的 CoreDeviceProxy / RSD 路径）；缺 classic 配对或 10.7.0.1:62078 不可达时给出明确提示\n- classic `com.apple.atc` 不再发送 RSDCheckin（该消息只属于 iOS 17+ 的 `.shim.remote` 服务），修复 ATC 帧错位\n- 重新授权完成后直接结束，不再进入 IPA 处理阶段\n- 经典路径安装遇 keybag 授权类失败（`e8008018` / `ApplicationVerificationFailed` / code signature / keybag 等）时，自动执行一次授权同步并重试安装\n- 授权后离线安装：跳过在线授权，阶段/日志显示「使用已保存的设备授权」「已授权，跳过 step2 / ATC / step3 在线认证」\n- classic ATC 的 TLS 读写等待改为 25 s / 15 s（原 8 s），超时统一由 30 s watchdog 判定；明文 ATC 读超时 3 s → 10 s\n- 修复 classic ATC 连接与 AFC socket 未关闭的问题\n- 取消安装时统一显示「已取消」，不再显示底层 socket / AFC 原始错误\n\n### 免 VPN 直连\n- 免 VPN 直连（ldprobe + CoreDeviceProxy）仅限 iOS 26.4 及以上；iOS 17–26.3 复合配对直接走远程配对 + 回环，纯传统配对给出「需要远程配对」提示\n- 主页状态：iOS 17–26.3 显示「免 VPN · 需 iOS 26.4+」；iOS 15/16 显示「iOS 15/16 · 需开启回环」\n\n### 其它\n- 授权状态（首次授权时间）继续保存在 Keychain，按 3u / i4 分开；卸载、重装、更换或清除配对文件不会清除授权状态\n- 构建号升至 2（版本号仍为 1.1.0）\n\n## 兼容性\n\n- 最低系统：iOS 15.0\n- iOS 15/16：classic 回环路径（需开启内置回环或 LocalDevVPN，10.7.0.1:62078 可达）\n- iOS 17/18/26/27：RSD / RemotePairing；免 VPN 直连需 iOS 26.4+\n- 无线配对：iOS 27\n\n## 已知限制\n\n- 内置回环需要签名带 NetworkExtension 权限；无权限时使用 LocalDevVPN 或外部回环\n- 其他账户加密的 IPA 需要填写源 FairPlay 凭证\n- aid 路线已移除\n- iOS 15/16 的 classic 首次授权、TLS ATC 尚未真机验证\n\n## 校验\n\nSHA-256（`3uFPSync-iOS-1.1.0-unsigned.ipa`，build 2）：\n`541a2833b5d21d0a7b580ccad0c23120d9a5375408a71b494e44949125f3e721`",
+      "downloadURL": "https://github.com/soci-art/3uFPSync-iOS/releases/download/v1.1.0/3uFPSync-iOS-1.1.0-unsigned.ipa",
+      "size": 9889565
     },
     {
       "name": "APP",
@@ -1141,6 +1151,16 @@
       "category": "other",
       "versions": [
         {
+          "version": "0.4.2",
+          "buildVersion": "1",
+          "date": "2026-12-29T09:46:02Z",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.2/Facet_0.4.2.ipa",
+          "size": 4098356,
+          "sha256": "dd2945d6644e4bc70eccd5e0e452f91cde2a7e8f128e3179ddfa4c08e2e85d38",
+          "localizedDescription": "English | [简体中文](https://github.com/huami1314/Facet/blob/v0.4.2/CHANGELOG_ZH-CN.md)\n\nSupports iOS/iPadOS 27.0–27.2.1.\n\n### Added\n\n- **Status bar clock seconds**: when the time format includes seconds, the clock now ticks live every second instead of only updating each minute.\n- **Import a font by path**: in System Font, import a `.ttf` / `.ttc` / `.otf` directly from a file path, in addition to the file picker.\n- **Sort apps by icon color**: a new Home Organizer option that arranges apps into a color order.\n\n### Fixed\n\n- Fixed initialization and \"Apply\" failures/crashes on more device models.\n- Fixed importing fonts from files other apps provide.\n- Removed an incorrect signing/Bundle ID warning that could appear even when everything was working.\n- Various stability fixes.",
+          "beta": false
+        },
+        {
           "version": "0.4.1",
           "buildVersion": "1",
           "date": "2026-12-29T08:39:36Z",
@@ -1336,11 +1356,11 @@
         "privacy": {}
       },
       "sourceURL": "https://github.com/huami1314/facet",
-      "version": "0.4.1",
-      "versionDate": "2026-12-29T08:39:36Z",
-      "versionDescription": "English | [简体中文](https://github.com/huami1314/Facet/blob/v0.4.1/CHANGELOG_ZH-CN.md)\n\nSupports iOS/iPadOS 27.0–27.2.1.\n\n### Fixed\n\n- Fixed known issues.",
-      "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.1/Facet_0.4.1.ipa",
-      "size": 3954234
+      "version": "0.4.2",
+      "versionDate": "2026-12-29T09:46:02Z",
+      "versionDescription": "English | [简体中文](https://github.com/huami1314/Facet/blob/v0.4.2/CHANGELOG_ZH-CN.md)\n\nSupports iOS/iPadOS 27.0–27.2.1.\n\n### Added\n\n- **Status bar clock seconds**: when the time format includes seconds, the clock now ticks live every second instead of only updating each minute.\n- **Import a font by path**: in System Font, import a `.ttf` / `.ttc` / `.otf` directly from a file path, in addition to the file picker.\n- **Sort apps by icon color**: a new Home Organizer option that arranges apps into a color order.\n\n### Fixed\n\n- Fixed initialization and \"Apply\" failures/crashes on more device models.\n- Fixed importing fonts from files other apps provide.\n- Removed an incorrect signing/Bundle ID warning that could appear even when everything was working.\n- Various stability fixes.",
+      "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.2/Facet_0.4.2.ipa",
+      "size": 4098356
     },
     {
       "name": "Getipa",
@@ -3153,6 +3173,26 @@
       "category": "other",
       "versions": [
         {
+          "version": "1.0.1",
+          "buildVersion": "1",
+          "date": "2026-12-29T10:00:12Z",
+          "downloadURL": "https://github.com/zxfccmm4/tamio/releases/download/v1.0.1/TamioMobile-v1.0.1.ipa",
+          "size": 34308948,
+          "sha256": "208e7da5dbc247bd2433106affc0b611ae9dc3bc0ecc1cd7df8f3add6a192621",
+          "localizedDescription": "### Added\n- **Quick-close buttons and Close All Sessions on macOS and iOS.** Adds hover `×` close buttons on macOS sidebar session rows and sub-terminal rows (fading out trailing tool icons with no overlap), a Close All Sessions button and context menu on the `Sessions` header, and a `Close All Sessions` menu action across macOS sidebar menus, iPad top tab strip context menus, and the iOS tab switcher.\n\n### Fixed\n- **Fixed untappable close (`×`) buttons on the iPad top terminal tab strip.** Moved each tab's close button out of its non-interactive label stack so taps register reliably.\n\n---\n### Downloads\n- **iOS / iPadOS**: `TamioMobile-v1.0.1.ipa` (unsigned sideloadable IPA for AltStore, SideStore, Sideloadly, Feather, or TrollStore)\n- **macOS**: `Tamio-v1.0.1-macOS.dmg` (ad-hoc signed DMG; right-click → Open on first launch if Gatekeeper prompts)",
+          "beta": false
+        },
+        {
+          "version": "1.0.0",
+          "buildVersion": "1",
+          "date": "2026-12-29T09:34:24Z",
+          "downloadURL": "https://github.com/zxfccmm4/tamio/releases/download/v1.0.0/TamioMobile-v1.0.0.ipa",
+          "size": 34295892,
+          "sha256": "de81b998f8d4301e60df59d511ec1301fed1b879aad5904c6ab5904a13b09194",
+          "localizedDescription": "### Added\n- **Smart command history suggestions and autocomplete on macOS and iOS.** Tracks executed SSH commands per server in `CommandHistoryStore` with real-time prefix and fuzzy matching ranked by recency and frequency, an inline ghost preview and pooled suggestion popup with `Tab`/`Enter` completion on macOS, a compact touch suggestion strip above the keyboard bar on iOS, and a toggle in Session Settings.\n- **SecureCRT-style per-session terminal logging on macOS and iOS.** Adds `TerminalSessionLogger` backed by a serial background queue with streaming UTF-8-safe ANSI cleanup, customizable save directory (macOS default `~/Documents/Tamio Logs`, iOS `Documents/SessionLogs`), customizable filename templates (`{name}`, `{host}`, `{date}`, `{time}` with collision avoidance), optional auto-record on SSH connect, live pulsing red `REC` badges, macOS toolbar (`⌥⌘L`) / context menu / Finder reveal, and an iOS saved logs browser with Files access and Share Sheet export.\n- **Expanded localized macOS terminal right-click menu and live SSH encoding switching.** Adds Copy Command, Copy Current Line, Paste Selected Text (preserving the clipboard), a 7-color highlight dot bar, Highlight Text…, Clear Highlight, Find…, Search Online (Google / GitHub / Stack Overflow / DuckDuckGo), Clear Scrollback, Clear Screen, Select All, Previous/Next Command navigation, Send Ctrl+C / Ctrl+D, live `NSRemoteShell` channel encoding switching (`UTF-8`, `GB18030 / GBK`, `Big5`, `Shift-JIS`, `ISO-8859-1` with safe UTF-8/Latin-1 fallback), Session Log actions, Reconnect, and Reset.\n- **Minimalist layered vector app icon (`Resources/Tamio.icon`) with Light, Dark, and Tinted appearances.** Uses pure porcelain white (`#FFFFFF`) in Light mode and obsidian (`#11121A`) in Dark mode with closed-fill vector artwork compiled natively for macOS and iOS 26.\n- **Brand-tinted OS distribution thumbnail badges across Home, Servers, Inspector, and Monitor.** Adds `OSLogo.platformTintColor(for:)` across 12 Linux/BSD distributions on both macOS and iOS.\n\n### Changed\n- **Refreshed macOS and iOS UI with native AppKit/UIKit controls, motion, and soft progressive blur.** Upgrades Home cards across all four styles, Bento server cards, unified Mail-style category pickers, macOS 26-styled MCP hub with full-bleed scrolling, iOS 26 soft progressive blur navigation bars across 42 scrollable views (`applySoftTopEdgeEffect()`), iOS 18+ Zoom Transitions, and smooth animated numeric counters.\n- **Synced `TamioLogo.png` with the new minimalist vector icon** as a full-bleed `512×512` asset (`393 KB → 56 KB`) used in READMEs and iOS welcome/about/settings/update views.\n- **Optimized command suggestion typing latency.** Uses a pooled 8-row popup with arithmetic frame layout, cached fonts and caret geometry, pure `[UInt8]` ASCII matching fast paths, and UTF-8-boundary-safe trailing output slicing.\n\n### Fixed\n- **Improved SSH auth reliability on slow PAM / EulerOS servers and fixed terminal theme vs preview mismatches.** `NSRemoteShell` now checks advertised auth methods first, uses separate 15-second deadlines for `password` and `keyboard-interactive` instead of sharing one 8-second timer, and recognizes Chinese `密码`/`口令` and `passphrase` prompts. macOS frosted glass (`RXGlass`) now defaults to off and raises `terminalOpacity` from `0.3` to `0.82` when enabled, while `TamioTerminalAppearance` resolves active theme luminance so live sessions match the Settings preview.\n- **Fixed macOS Monitor Load card vertical stretching and Menu Bar popover clipping.** Decoupled the two-column dashboard layout with direct Auto Layout constraints, enforced required vertical hugging on monitor cards, collapsed overflowing Docker network interfaces behind a **Show all N interfaces** toggle (6 on Monitor, 4 in Menu Bar), stopped rebuilding `MonitorFactsNSView` on every 3-second tick, widened the Menu Bar popover to `408pt` with `sizingOptions = []`, and stacked compact throughput peak labels above their sparklines…",
+          "beta": false
+        },
+        {
           "version": "0.11.0",
           "buildVersion": "1",
           "date": "2026-12-27T00:01:38Z",
@@ -3431,16 +3471,6 @@
           "sha256": "a0e0be8e2d35ed1ca4ef9b7dd5e114e38832b57a6f98bd0c0abaa85530b7f7fa",
           "localizedDescription": "Unsigned sideloadable IPA for iOS 17+ / iPadOS 17+ (install via AltStore, SideStore, Sideloadly, Feather, or TrollStore).\n\n### What's New\n- **AI Assistant Stream Resilience**: Dedicated streaming `URLSession` (`waitsForConnectivity`, 300s request / 900s resource timeouts), iOS background execution grace for active AI streams, automatic exponential-backoff retry on transient network/HTTP drops, partial output preservation on interruption, and one-tap **Retry** on error bubbles.\n- **One-Click Backup Export & Import**: Export and import all Servers, SSH keys & private credentials, Known Hosts, Snippets, Port Forwards, AI Providers & Keychain API keys, Custom Ops Skills, and AI preferences via **Settings › Export & Import Backup** with optional **AES-256-GCM (PBKDF2-HMAC-SHA256)** passphrase encryption, AirDrop/Files sharing, and Merge/Replace preview.",
           "beta": false
-        },
-        {
-          "version": "0.2.21",
-          "buildVersion": "1",
-          "date": "2026-11-24T09:41:08Z",
-          "downloadURL": "https://github.com/zxfccmm4/tamio/releases/download/v0.2.21-ios/TamioMobile-v0.2.21-ios.ipa",
-          "size": 25728021,
-          "sha256": "32cc0eaba137362ad8ca0fb52e30954a4e4b3a49ddba4db4d2b83890a6fe9eda",
-          "localizedDescription": "Unsigned sideloadable IPA for iOS 17+ / iPadOS 17+ (install via AltStore, SideStore, Sideloadly, Feather, or TrollStore).\n\n### Highlights\n- **Apple HIG & iOS 26/27 Liquid Glass UI**: Native adaptive TabView, iOS 18+ Zoom navigation transitions, and 5-language localization (`en`, `zh-Hans`, `zh-Hant`, `ja`, `ko`).\n- **Ghostty GPU Terminal**: Persistent `ZStack` tabs, iPad top tab strip & multi-window, Safari-style swipeable bar, Find, customizable keyboard bar, interaction/keyboard lock, Apple Shortcuts, and Live Activities.\n- **Agentless Live Monitor & Animated Charts**: 6 animated Swift Charts (`CPU`, `Memory / Swap`, `Disk`, `Processes`, `Upload / Download`, `TCP / UDP`), Processes & Docker Containers.\n- **AI Fleet Assistant**: 23 shared MCP tools, 10+ AI providers + Apple Intelligence, 14 ops skills, FlowDown-style multi-session history, and inline approval.\n- **Upstream**: Secondary development forked from [missuo/tamio](https://github.com/missuo/tamio) with non-jailbreak mobile terminal ergonomics inspired by [owngoal-dev/iGhostVT](https://github.com/owngoal-dev/iGhostVT).",
-          "beta": false
         }
       ],
       "appPermissions": {
@@ -3448,11 +3478,11 @@
         "privacy": {}
       },
       "sourceURL": "https://github.com/zxfccmm4/tamio",
-      "version": "0.11.0",
-      "versionDate": "2026-12-27T00:01:38Z",
-      "versionDescription": "### Changed\n- **Updated `Packages/AssistantKit` to v0.4.0 (`MarkdownView` 4.9.4 / `Litext` 3.8.3) with stop-reason hints, branch trees, origin-bound API keys, crash-recovery checkpoints, and reasoning search.** Adds inline length-limit truncation banners (`LLMStopReason`), memoized 70% Prompt Caching trim anchors and cache-reset notices (backed by deterministic `AssistantEndpointSecurity.stableHash` for Tamio's host-scope fingerprint), endpoint-origin Keychain binding with **Trust Endpoint** confirmation UI and recursive credential redaction, throttled streaming crash-recovery checkpoints, tool-generated file cards with sandboxed HTML previews, non-destructive downstream branch trees with `< n/m >` switchers and `.assistantconv` archives, optional reasoning full-text search toggles on macOS (`MacAssistantSidebar`) and iOS (`AssistantIOSHistoryView`), universal drag-and-drop in the composer, non-conflicting macOS shortcuts (`⌘D`, `⌘E`, `⇧⌘R`, `⇧⌘S`, `⌘R`, `⌘L`, keeping `⌘T` for new SSH terminal tabs), and iOS keep-awake (`assistantKeepAwake`) while AI replies stream in `AssistantView` and `TerminalAICopilotSheet`, while preserving Tamio's bounded multi-line command scroll containers (`AssistantBoundedScrollView`).\n\n### Fixed\n- **Password logins now fall back to `keyboard-interactive` and report real failure details.** `NSRemoteShell` now falls back to `libssh2_userauth_keyboard_interactive_ex` when a server rejects direct `password` authentication on a healthy connection and advertises `keyboard-interactive` (for example OpenSSH with PAM / `ChallengeResponseAuthentication`), preserves the real `libssh2` error and accepted auth methods when sign-in still fails, and surfaces `shell.getLastError()` in the macOS/iOS server editors, terminal, and SFTP failure messages instead of showing a generic wrong-password error.\n- **Fixed a crash when the last reference to a terminal session was released on an SSH worker thread.** The session now hands its main-actor presentation back to the main actor before releasing it, so Ghostty's surface teardown never runs off the main thread.\n\n---\n### Downloads\n- **iOS / iPadOS**: `TamioMobile-v0.11.0.ipa` (unsigned sideloadable IPA for AltStore, SideStore, Sideloadly, Feather, or TrollStore)\n- **macOS**: `Tamio-v0.11.0-macOS.dmg` (ad-hoc signed DMG; right-click → Open on first launch if Gatekeeper prompts)",
-      "downloadURL": "https://github.com/zxfccmm4/tamio/releases/download/v0.11.0/TamioMobile-v0.11.0.ipa",
-      "size": 37185513
+      "version": "1.0.1",
+      "versionDate": "2026-12-29T10:00:12Z",
+      "versionDescription": "### Added\n- **Quick-close buttons and Close All Sessions on macOS and iOS.** Adds hover `×` close buttons on macOS sidebar session rows and sub-terminal rows (fading out trailing tool icons with no overlap), a Close All Sessions button and context menu on the `Sessions` header, and a `Close All Sessions` menu action across macOS sidebar menus, iPad top tab strip context menus, and the iOS tab switcher.\n\n### Fixed\n- **Fixed untappable close (`×`) buttons on the iPad top terminal tab strip.** Moved each tab's close button out of its non-interactive label stack so taps register reliably.\n\n---\n### Downloads\n- **iOS / iPadOS**: `TamioMobile-v1.0.1.ipa` (unsigned sideloadable IPA for AltStore, SideStore, Sideloadly, Feather, or TrollStore)\n- **macOS**: `Tamio-v1.0.1-macOS.dmg` (ad-hoc signed DMG; right-click → Open on first launch if Gatekeeper prompts)",
+      "downloadURL": "https://github.com/zxfccmm4/tamio/releases/download/v1.0.1/TamioMobile-v1.0.1.ipa",
+      "size": 34308948
     },
     {
       "name": "Gnoix",
