@@ -9,10 +9,10 @@
   "tintColor": "1F6FEB",
   "featuredApps": [
     "local.iluxb/alxa",
+    "local.pcgger/alink-apps-plus",
     "local.huami1314/facet",
     "local.mikasa-san/samae",
-    "local.soci-art/3ufpsync-ios",
-    "local.oilycn/gnoix"
+    "local.soci-art/3ufpsync-ios"
   ],
   "apps": [
     {
@@ -4183,6 +4183,16 @@
       "category": "other",
       "versions": [
         {
+          "version": "1.4.7",
+          "buildVersion": "358",
+          "date": "2026-12-29T21:24:09Z",
+          "downloadURL": "https://github.com/pcgger/alink-apps-plus/releases/download/v1.4.7-build358/ALink-Apps-Plus-1.4.7-build358.ipa",
+          "size": 580351931,
+          "sha256": "e2c3f6950f2dcab5af3af5a54b75210e5d8e34a4075c025af226b43afc045645",
+          "localizedDescription": "## ALink Apps+ 1.4.7 (Build 358)\n\nWebsite / 官网：https://alinkgram.com/apps/plus/\n\n### 更新内容（简体中文）\n- **开发者选项与隐身容器 Root（默认关闭）**：在桌面版与标准版设置统一新增「开发者选项与 Root」，支持一键直达原生安卓开发者选项、按应用独立授权与即时撤权（类 KernelSU 隐身机制，未授权应用完全不可见）、虚拟 `/system/bin/su` 与可写 `/system` 覆盖层（支持一键重置）。\n- **内置用户态无线调试 TCP `adbd`（端口 `5555`，默认关闭）**：原生兼容 Google 官方 `adb`，支持 `shell`、文件 `push`/`pull`、`install`、`forward` TCP 端口转发及秒级 `adb root`/`unroot`。\n- **新一代内存压缩与 CPU 拓扑优化**：引入冷页 LZ4 内存压缩（读保留 + O(1) 秒级回收、RGBA 像素差分编码、AMS OOM 精准选页、<0.5 ms 前台让路）及普通/辅助进程自适应 2 核拓扑，大幅降低内存占用与线程压力。\n- **体验与稳定性**：新增自动游戏模式与横屏提示、生产级帧率账本与崩溃飞行记录仪；修复冷页 `PROT_NONE` 访存异常与 `AdbDebuggingManager` 刷屏日志。\n\n### What's New (English)\n- **Developer Options & Stealth Container Root (off by default)**: Unified **Developer Options & Root** entry in both Desktop and Classic Settings, with one-tap native Android Developer Options, per-app Root whitelist & live revocation (KernelSU-style stealth, invisible to unauthorized apps), virtual `/system/bin/su`, and writable `/system` overlay with one-tap reset.\n- **Built-in User-Space Wireless Debugging TCP `adbd` (port `5555`, off by default)**: Compatible with official Google `adb` for `shell`, `push`/`pull`, `install`, `forward` TCP port forwarding, and instant `adb root`/`unroot`.\n- **Next-Gen Memory Compression & CPU Topology**: Cold-page LZ4 compression (read-keep + O(1) instant reclaim, RGBA pixel-delta encoding, AMS OOM targeting, <0.5 ms foreground abort) and adaptive 2-core CPU topology for ordinary/helper processes to reduce memory footprint and thread pressure.\n- **Stability & Telemetry**: Automatic Game Mode & landscape hints, production frame ledger & crash flight recorder, plus fixes for `PROT_NONE` cold-page faults and `AdbDebuggingManager` log spam.\n\n### Package Verification / 包校验\n- File: `ALink-Apps-Plus-1.4.7-build358.ipa`\n- Size: `580,351,931` bytes (~553 MB)\n- SHA-256: `e2c3f6950f2dcab5af3af5a54b75210e5d8e34a4075c025af226b43afc045645`",
+          "beta": false
+        },
+        {
           "version": "1.4.6",
           "buildVersion": "348",
           "date": "2026-12-29T01:10:01Z",
@@ -4471,16 +4481,6 @@
           "sha256": "2b5bd3e6ebb5b26ca21abdcb424155039e7ff87ebbd36e1dfb405bfedaa9c02e",
           "localizedDescription": "ALink Apps+ 1.1.7, build 240. See https://alinkgram.com/apps/plus/",
           "beta": false
-        },
-        {
-          "version": "1.1.6",
-          "buildVersion": "236",
-          "date": "2026-12-09T08:43:55Z",
-          "downloadURL": "https://github.com/pcgger/alink-apps-plus/releases/download/v1.1.6-build236/ALink-Apps-Plus-1.1.6-build236.ipa",
-          "size": 579122073,
-          "sha256": "0437c575ee441312877694df24f137f2513ab55ec37c24d12dd28a6d6714ae4d",
-          "localizedDescription": "ALink Apps+ 1.1.6, build 236. See https://alinkgram.com/apps/plus/",
-          "beta": false
         }
       ],
       "appPermissions": {
@@ -4488,11 +4488,11 @@
         "privacy": {}
       },
       "sourceURL": "https://github.com/pcgger/alink-apps-plus",
-      "version": "1.4.6",
-      "versionDate": "2026-12-29T01:10:01Z",
-      "versionDescription": "## 中文更新说明（ALink Apps+ 1.4.6 · Build 348）\n\n- **《王者荣耀》等大型 3D 游戏流畅度深度优化**：重构系统调用与 `sys_clone` 无锁热路径、引入 NEON 视频帧转换与原生 420v 零拷贝输出、根除 `PROT_EXEC` 邻页 JIT 保护风暴（per-file 64-bit 跟踪）并优化温控降频阈值，大幅消除卡顿掉帧。\n- **AV1 硬件解码与短视频/小内存稳定性**：新增通用 Apple VideoToolbox AV1 硬件解码（A17 Pro / iPhone 15 Pro 及以上机型自动启用，旧芯片安全隐藏）；新增第三层抖音 ByteVC2 拦截加固；修复 3 GB 内存机型（如 iPhone XR）视频闪屏与 OOM 闪退。\n- **音频、microG 与多应用崩溃修复**：彻底修复每 500ms 周期性音频卡顿断音；发布统一签名的 `moregms-342` 并修复 microG / WebView Google 登录「此浏览器或应用可能不安全」拦截；修复支付宝/LSPatch `memfd` `SIGILL`、百度网盘 `file://` MIME、WebView `JavaBridge`、安卓设置「系统更新」与媒体服务 Binder UAF 崩溃，并加固主机 FD 复用与 overlay 容错。\n- **界面过渡、横屏与 iPad 体验打磨**：消除打开安卓应用时的白转灰过渡闪烁帧；修复横屏桌面图标文字裁切（如 iPhone 12 mini）及输入法软键盘呼出异常；新增 iPad「锁定横屏」开关并在标准模式下直接开放原生「安卓设置」。\n\n---\n\n## English Release Notes (ALink Apps+ 1.4.6 · Build 348)\n\n- **Large 3D Game Performance Overhaul (Honor of Kings, etc.)**: Refactored lock-free syscall and `sys_clone` hot paths, added ARM64 NEON video frame conversion and native 420v zero-copy output, eliminated `PROT_EXEC` neighbor JIT guard-page storms with per-file 64-bit tracking, and tuned thermal throttling thresholds to eliminate frame drops and stutter.\n- **AV1 Hardware Decoding & Video / Low-RAM Stability**: Added Apple VideoToolbox AV1 hardware decoding (automatically enabled on A17 Pro / iPhone 15 Pro and newer, safely hidden on older chips); added third-layer Douyin ByteVC2 hardening; fixed video flicker and OOM crashes on 3 GB RAM devices (e.g. iPhone XR).\n- **Audio, microG & App Crash Fixes**: Fixed periodic 500 ms audio stuttering/dropouts; shipped unified-signature `moregms-342` and fixed microG/WebView Google sign-in \"This browser or app may not be secure\" blocks; fixed crashes in Alipay/LSPatch (`memfd` `SIGILL`), Baidu Netdisk (`file://` MIME), WebView `JavaBridge`, Android Settings System Update, and media Binder UAF, plus host FD and overlay hardening.\n- **UI Transitions, Landscape & iPad Polish**: Eliminated the brief transitional nav-bar frame when opening Android apps; fixed clipped landscape desktop icon labels (e.g. iPhone 12 mini) and IME keyboard activation; added iPad \"Lock Landscape\" toggle and exposed native Android Settings in Standard Mode.\n\n---\n\n- **File**: `ALink-Apps-Plus-1.4.6-build348.ipa`\n- **Size**: `580,293,844` bytes (~553 MB)\n- **SHA-256**: `a92ff4a1bff4b380fde881519df6bf1d3e97ea51284c54b8d1e802ff7ad0ad90`\n- **Website**: https://alinkgram.com/apps/plus/",
-      "downloadURL": "https://github.com/pcgger/alink-apps-plus/releases/download/v1.4.6-build348/ALink-Apps-Plus-1.4.6-build348.ipa",
-      "size": 580293844
+      "version": "1.4.7",
+      "versionDate": "2026-12-29T21:24:09Z",
+      "versionDescription": "## ALink Apps+ 1.4.7 (Build 358)\n\nWebsite / 官网：https://alinkgram.com/apps/plus/\n\n### 更新内容（简体中文）\n- **开发者选项与隐身容器 Root（默认关闭）**：在桌面版与标准版设置统一新增「开发者选项与 Root」，支持一键直达原生安卓开发者选项、按应用独立授权与即时撤权（类 KernelSU 隐身机制，未授权应用完全不可见）、虚拟 `/system/bin/su` 与可写 `/system` 覆盖层（支持一键重置）。\n- **内置用户态无线调试 TCP `adbd`（端口 `5555`，默认关闭）**：原生兼容 Google 官方 `adb`，支持 `shell`、文件 `push`/`pull`、`install`、`forward` TCP 端口转发及秒级 `adb root`/`unroot`。\n- **新一代内存压缩与 CPU 拓扑优化**：引入冷页 LZ4 内存压缩（读保留 + O(1) 秒级回收、RGBA 像素差分编码、AMS OOM 精准选页、<0.5 ms 前台让路）及普通/辅助进程自适应 2 核拓扑，大幅降低内存占用与线程压力。\n- **体验与稳定性**：新增自动游戏模式与横屏提示、生产级帧率账本与崩溃飞行记录仪；修复冷页 `PROT_NONE` 访存异常与 `AdbDebuggingManager` 刷屏日志。\n\n### What's New (English)\n- **Developer Options & Stealth Container Root (off by default)**: Unified **Developer Options & Root** entry in both Desktop and Classic Settings, with one-tap native Android Developer Options, per-app Root whitelist & live revocation (KernelSU-style stealth, invisible to unauthorized apps), virtual `/system/bin/su`, and writable `/system` overlay with one-tap reset.\n- **Built-in User-Space Wireless Debugging TCP `adbd` (port `5555`, off by default)**: Compatible with official Google `adb` for `shell`, `push`/`pull`, `install`, `forward` TCP port forwarding, and instant `adb root`/`unroot`.\n- **Next-Gen Memory Compression & CPU Topology**: Cold-page LZ4 compression (read-keep + O(1) instant reclaim, RGBA pixel-delta encoding, AMS OOM targeting, <0.5 ms foreground abort) and adaptive 2-core CPU topology for ordinary/helper processes to reduce memory footprint and thread pressure.\n- **Stability & Telemetry**: Automatic Game Mode & landscape hints, production frame ledger & crash flight recorder, plus fixes for `PROT_NONE` cold-page faults and `AdbDebuggingManager` log spam.\n\n### Package Verification / 包校验\n- File: `ALink-Apps-Plus-1.4.7-build358.ipa`\n- Size: `580,351,931` bytes (~553 MB)\n- SHA-256: `e2c3f6950f2dcab5af3af5a54b75210e5d8e34a4075c025af226b43afc045645`",
+      "downloadURL": "https://github.com/pcgger/alink-apps-plus/releases/download/v1.4.7-build358/ALink-Apps-Plus-1.4.7-build358.ipa",
+      "size": 580351931
     },
     {
       "name": "Husk",
