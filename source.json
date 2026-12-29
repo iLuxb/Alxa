@@ -9,10 +9,10 @@
   "tintColor": "1F6FEB",
   "featuredApps": [
     "local.iluxb/alxa",
+    "local.pcgger/alink-apps-plus",
     "local.ping-2o/lara-f2",
     "local.soci-art/3ufpsync-ios",
-    "local.pxx917144686/app",
-    "local.huami1314/awe"
+    "local.pxx917144686/app"
   ],
   "apps": [
     {
@@ -4073,6 +4073,16 @@
       "category": "other",
       "versions": [
         {
+          "version": "1.4.6",
+          "buildVersion": "348",
+          "date": "2026-12-29T01:10:01Z",
+          "downloadURL": "https://github.com/pcgger/alink-apps-plus/releases/download/v1.4.6-build348/ALink-Apps-Plus-1.4.6-build348.ipa",
+          "size": 580293844,
+          "sha256": "a92ff4a1bff4b380fde881519df6bf1d3e97ea51284c54b8d1e802ff7ad0ad90",
+          "localizedDescription": "## 中文更新说明（ALink Apps+ 1.4.6 · Build 348）\n\n- **《王者荣耀》等大型 3D 游戏流畅度深度优化**：重构系统调用与 `sys_clone` 无锁热路径、引入 NEON 视频帧转换与原生 420v 零拷贝输出、根除 `PROT_EXEC` 邻页 JIT 保护风暴（per-file 64-bit 跟踪）并优化温控降频阈值，大幅消除卡顿掉帧。\n- **AV1 硬件解码与短视频/小内存稳定性**：新增通用 Apple VideoToolbox AV1 硬件解码（A17 Pro / iPhone 15 Pro 及以上机型自动启用，旧芯片安全隐藏）；新增第三层抖音 ByteVC2 拦截加固；修复 3 GB 内存机型（如 iPhone XR）视频闪屏与 OOM 闪退。\n- **音频、microG 与多应用崩溃修复**：彻底修复每 500ms 周期性音频卡顿断音；发布统一签名的 `moregms-342` 并修复 microG / WebView Google 登录「此浏览器或应用可能不安全」拦截；修复支付宝/LSPatch `memfd` `SIGILL`、百度网盘 `file://` MIME、WebView `JavaBridge`、安卓设置「系统更新」与媒体服务 Binder UAF 崩溃，并加固主机 FD 复用与 overlay 容错。\n- **界面过渡、横屏与 iPad 体验打磨**：消除打开安卓应用时的白转灰过渡闪烁帧；修复横屏桌面图标文字裁切（如 iPhone 12 mini）及输入法软键盘呼出异常；新增 iPad「锁定横屏」开关并在标准模式下直接开放原生「安卓设置」。\n\n---\n\n## English Release Notes (ALink Apps+ 1.4.6 · Build 348)\n\n- **Large 3D Game Performance Overhaul (Honor of Kings, etc.)**: Refactored lock-free syscall and `sys_clone` hot paths, added ARM64 NEON video frame conversion and native 420v zero-copy output, eliminated `PROT_EXEC` neighbor JIT guard-page storms with per-file 64-bit tracking, and tuned thermal throttling thresholds to eliminate frame drops and stutter.\n- **AV1 Hardware Decoding & Video / Low-RAM Stability**: Added Apple VideoToolbox AV1 hardware decoding (automatically enabled on A17 Pro / iPhone 15 Pro and newer, safely hidden on older chips); added third-layer Douyin ByteVC2 hardening; fixed video flicker and OOM crashes on 3 GB RAM devices (e.g. iPhone XR).\n- **Audio, microG & App Crash Fixes**: Fixed periodic 500 ms audio stuttering/dropouts; shipped unified-signature `moregms-342` and fixed microG/WebView Google sign-in \"This browser or app may not be secure\" blocks; fixed crashes in Alipay/LSPatch (`memfd` `SIGILL`), Baidu Netdisk (`file://` MIME), WebView `JavaBridge`, Android Settings System Update, and media Binder UAF, plus host FD and overlay hardening.\n- **UI Transitions, Landscape & iPad Polish**: Eliminated the brief transitional nav-bar frame when opening Android apps; fixed clipped landscape desktop icon labels (e.g. iPhone 12 mini) and IME keyboard activation; added iPad \"Lock Landscape\" toggle and exposed native Android Settings in Standard Mode.\n\n---\n\n- **File**: `ALink-Apps-Plus-1.4.6-build348.ipa`\n- **Size**: `580,293,844` bytes (~553 MB)\n- **SHA-256**: `a92ff4a1bff4b380fde881519df6bf1d3e97ea51284c54b8d1e802ff7ad0ad90`\n- **Website**: https://alinkgram.com/apps/plus/",
+          "beta": false
+        },
+        {
           "version": "1.4.5",
           "buildVersion": "338",
           "date": "2026-12-27T22:36:45Z",
@@ -4361,16 +4371,6 @@
           "sha256": "0437c575ee441312877694df24f137f2513ab55ec37c24d12dd28a6d6714ae4d",
           "localizedDescription": "ALink Apps+ 1.1.6, build 236. See https://alinkgram.com/apps/plus/",
           "beta": false
-        },
-        {
-          "version": "1.1.6",
-          "buildVersion": "235",
-          "date": "2026-12-09T08:03:13Z",
-          "downloadURL": "https://github.com/pcgger/alink-apps-plus/releases/download/v1.1.6-build235/ALink-Apps-Plus-1.1.6-build235.ipa",
-          "size": 579123330,
-          "sha256": "86522906c6d276b16e2089ff1c3cbb86c49687adeff63a07624729123f8068ea",
-          "localizedDescription": "ALink Apps+ 1.1.6, build 235. See https://alinkgram.com/apps/plus/",
-          "beta": false
         }
       ],
       "appPermissions": {
@@ -4378,11 +4378,11 @@
         "privacy": {}
       },
       "sourceURL": "https://github.com/pcgger/alink-apps-plus",
-      "version": "1.4.5",
-      "versionDate": "2026-12-27T22:36:45Z",
-      "versionDescription": "## 中文更新说明（ALink Apps+ 1.4.5 · Build 338）\n\n- **抖音硬解流畅度根治**：修复抖音私改 ByteVC2 软解覆盖路径，双入口自动接入苹果 VideoToolbox 硬件 HEVC 解码，并解除渲染线程无谓阻塞，大幅改善播放卡顿与掉帧。\n- **安卓系统与原生设置稳定性**：彻底消除点击应用图标和进入「原生安卓设置」时的瞬间黑屏闪烁；修复点击设置「亮度」触发 `ActivityNotFoundException` 崩溃；修复提示条与添加按钮文字未居中。\n- **microG 与内置浏览器登录修复**：修复未装 32 位扩展包时开启 microG 后未正确注册以及冷启动遗漏问题；完善 WebView/浏览器对 Google 登录（JS/UA/CORS/弹窗/软键盘）的兼容，并修复内置相册首次启动及桌面渲染崩溃。\n- **多 WebView 第三方社区应用适配**：修复 APICloud / YonBuilder 类多 WebView 应用（如奇异社区）子页标签旋转遮挡、叠层错位与底部滚动无法触发翻页的问题。\n- **侧载安装与全面屏导航栏适配**：移除安装包内 Windows 非法文件名条目 `linux/bin/:`（全包 4,979 项零非法字符，兼容 Windows iloader / isideload 等严格侧载工具）；全面屏 iPhone 底部安卓三键导航栏上移避让 iOS 底部小黑条（Home 指示条），点击更准确。\n\n---\n\n## English Release Notes (ALink Apps+ 1.4.5 · Build 338)\n\n- **Hardware HEVC Video Decoding for Douyin**: Fixed Douyin's custom ByteVC2 software decoder bypass via host-side dual hooks into Apple VideoToolbox hardware HEVC decoding and removed redundant render-thread stalls for smooth playback.\n- **Android Settings & UI Polish**: Eliminated brief black flashes when tapping apps and inside native Android Settings; fixed `ActivityNotFoundException` crash when tapping Brightness in Display settings; fixed toast and add-button label centering.\n- **microG, Built-in Browser & Gallery Fixes**: Fixed microG package registration on devices without the 32-bit pack and cold-boot discovery; improved Google sign-in compatibility in WebView/browser (JS/UA/CORS/popups/IME); fixed first-launch Gallery and Home RenderThread crashes.\n- **Multi-WebView App Compatibility**: Fixed rotated/overlapping offscreen WebView tabs and broken bottom-scroll pagination in APICloud/YonBuilder apps.\n- **Windows Sideloading & Face ID Nav Bar**: Removed the Windows-invalid `linux/bin/:` zip entry (all 4,979 archive entries validated for strict sideloaders like `iloader` / `isideload` on Windows); raised the Android 3-button navigation bar above the iOS Home indicator on Face ID iPhones.\n\n---\n\n- **File**: `ALink-Apps-Plus-1.4.5-build338.ipa`\n- **Size**: `580,246,319` bytes (~553 MB)\n- **SHA-256**: `82234fc7cbd9818a2b63fe6bd1b1774ec72cd67b020e4672a42c9caa9cdb71ce`\n- **Website**: https://alinkgram.com/apps/plus/",
-      "downloadURL": "https://github.com/pcgger/alink-apps-plus/releases/download/v1.4.5-build338/ALink-Apps-Plus-1.4.5-build338.ipa",
-      "size": 580246319
+      "version": "1.4.6",
+      "versionDate": "2026-12-29T01:10:01Z",
+      "versionDescription": "## 中文更新说明（ALink Apps+ 1.4.6 · Build 348）\n\n- **《王者荣耀》等大型 3D 游戏流畅度深度优化**：重构系统调用与 `sys_clone` 无锁热路径、引入 NEON 视频帧转换与原生 420v 零拷贝输出、根除 `PROT_EXEC` 邻页 JIT 保护风暴（per-file 64-bit 跟踪）并优化温控降频阈值，大幅消除卡顿掉帧。\n- **AV1 硬件解码与短视频/小内存稳定性**：新增通用 Apple VideoToolbox AV1 硬件解码（A17 Pro / iPhone 15 Pro 及以上机型自动启用，旧芯片安全隐藏）；新增第三层抖音 ByteVC2 拦截加固；修复 3 GB 内存机型（如 iPhone XR）视频闪屏与 OOM 闪退。\n- **音频、microG 与多应用崩溃修复**：彻底修复每 500ms 周期性音频卡顿断音；发布统一签名的 `moregms-342` 并修复 microG / WebView Google 登录「此浏览器或应用可能不安全」拦截；修复支付宝/LSPatch `memfd` `SIGILL`、百度网盘 `file://` MIME、WebView `JavaBridge`、安卓设置「系统更新」与媒体服务 Binder UAF 崩溃，并加固主机 FD 复用与 overlay 容错。\n- **界面过渡、横屏与 iPad 体验打磨**：消除打开安卓应用时的白转灰过渡闪烁帧；修复横屏桌面图标文字裁切（如 iPhone 12 mini）及输入法软键盘呼出异常；新增 iPad「锁定横屏」开关并在标准模式下直接开放原生「安卓设置」。\n\n---\n\n## English Release Notes (ALink Apps+ 1.4.6 · Build 348)\n\n- **Large 3D Game Performance Overhaul (Honor of Kings, etc.)**: Refactored lock-free syscall and `sys_clone` hot paths, added ARM64 NEON video frame conversion and native 420v zero-copy output, eliminated `PROT_EXEC` neighbor JIT guard-page storms with per-file 64-bit tracking, and tuned thermal throttling thresholds to eliminate frame drops and stutter.\n- **AV1 Hardware Decoding & Video / Low-RAM Stability**: Added Apple VideoToolbox AV1 hardware decoding (automatically enabled on A17 Pro / iPhone 15 Pro and newer, safely hidden on older chips); added third-layer Douyin ByteVC2 hardening; fixed video flicker and OOM crashes on 3 GB RAM devices (e.g. iPhone XR).\n- **Audio, microG & App Crash Fixes**: Fixed periodic 500 ms audio stuttering/dropouts; shipped unified-signature `moregms-342` and fixed microG/WebView Google sign-in \"This browser or app may not be secure\" blocks; fixed crashes in Alipay/LSPatch (`memfd` `SIGILL`), Baidu Netdisk (`file://` MIME), WebView `JavaBridge`, Android Settings System Update, and media Binder UAF, plus host FD and overlay hardening.\n- **UI Transitions, Landscape & iPad Polish**: Eliminated the brief transitional nav-bar frame when opening Android apps; fixed clipped landscape desktop icon labels (e.g. iPhone 12 mini) and IME keyboard activation; added iPad \"Lock Landscape\" toggle and exposed native Android Settings in Standard Mode.\n\n---\n\n- **File**: `ALink-Apps-Plus-1.4.6-build348.ipa`\n- **Size**: `580,293,844` bytes (~553 MB)\n- **SHA-256**: `a92ff4a1bff4b380fde881519df6bf1d3e97ea51284c54b8d1e802ff7ad0ad90`\n- **Website**: https://alinkgram.com/apps/plus/",
+      "downloadURL": "https://github.com/pcgger/alink-apps-plus/releases/download/v1.4.6-build348/ALink-Apps-Plus-1.4.6-build348.ipa",
+      "size": 580293844
     },
     {
       "name": "Husk",
