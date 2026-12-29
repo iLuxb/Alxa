@@ -9,8 +9,8 @@
   "tintColor": "1F6FEB",
   "featuredApps": [
     "local.iluxb/alxa",
-    "local.zxfccmm4/tamio",
     "local.huami1314/facet",
+    "local.zxfccmm4/tamio",
     "local.soci-art/3ufpsync-ios",
     "local.pxx917144686/app"
   ],
@@ -1151,6 +1151,16 @@
       "category": "other",
       "versions": [
         {
+          "version": "0.4.3",
+          "buildVersion": "1",
+          "date": "2026-12-29T10:08:10Z",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.3/Facet_0.4.3.ipa",
+          "size": 4102909,
+          "sha256": "32ff01de8140544fb4cf64225ba0cd6fd04cf27a9bbe8a3406d0a3cd4f03f53c",
+          "localizedDescription": "English | [简体中文](https://github.com/huami1314/Facet/blob/v0.4.3/CHANGELOG_ZH-CN.md)\n\nSupports iOS/iPadOS 27.0–27.2.1.\n\n### Added\n\n- **Status bar clock seconds**: when the time format includes seconds, the clock now ticks live every second instead of only updating each minute.\n- **Custom path replacement (advanced)**: in System Font, replace the font at any system path you specify with a font you pick.\n- **Auto target on import**: importing a Chinese font now auto-selects the Chinese target, so a Chinese font no longer looks \"too large\" on the English slot.\n- **Sort apps by icon color**: a new Home Organizer option that arranges apps into a color order.\n\n### Fixed\n\n- Fixed initialization, file access, and \"Apply\" failing/crashing on more device models, so applying changes now works on those devices.\n- Fixed importing fonts from files other apps provide.\n- Removed an incorrect signing/Bundle ID warning that could appear even when everything was working.\n- Various stability fixes.",
+          "beta": false
+        },
+        {
           "version": "0.4.2",
           "buildVersion": "1",
           "date": "2026-12-29T09:46:02Z",
@@ -1356,11 +1366,11 @@
         "privacy": {}
       },
       "sourceURL": "https://github.com/huami1314/facet",
-      "version": "0.4.2",
-      "versionDate": "2026-12-29T09:46:02Z",
-      "versionDescription": "English | [简体中文](https://github.com/huami1314/Facet/blob/v0.4.2/CHANGELOG_ZH-CN.md)\n\nSupports iOS/iPadOS 27.0–27.2.1.\n\n### Added\n\n- **Status bar clock seconds**: when the time format includes seconds, the clock now ticks live every second instead of only updating each minute.\n- **Import a font by path**: in System Font, import a `.ttf` / `.ttc` / `.otf` directly from a file path, in addition to the file picker.\n- **Sort apps by icon color**: a new Home Organizer option that arranges apps into a color order.\n\n### Fixed\n\n- Fixed initialization and \"Apply\" failures/crashes on more device models.\n- Fixed importing fonts from files other apps provide.\n- Removed an incorrect signing/Bundle ID warning that could appear even when everything was working.\n- Various stability fixes.",
-      "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.2/Facet_0.4.2.ipa",
-      "size": 4098356
+      "version": "0.4.3",
+      "versionDate": "2026-12-29T10:08:10Z",
+      "versionDescription": "English | [简体中文](https://github.com/huami1314/Facet/blob/v0.4.3/CHANGELOG_ZH-CN.md)\n\nSupports iOS/iPadOS 27.0–27.2.1.\n\n### Added\n\n- **Status bar clock seconds**: when the time format includes seconds, the clock now ticks live every second instead of only updating each minute.\n- **Custom path replacement (advanced)**: in System Font, replace the font at any system path you specify with a font you pick.\n- **Auto target on import**: importing a Chinese font now auto-selects the Chinese target, so a Chinese font no longer looks \"too large\" on the English slot.\n- **Sort apps by icon color**: a new Home Organizer option that arranges apps into a color order.\n\n### Fixed\n\n- Fixed initialization, file access, and \"Apply\" failing/crashing on more device models, so applying changes now works on those devices.\n- Fixed importing fonts from files other apps provide.\n- Removed an incorrect signing/Bundle ID warning that could appear even when everything was working.\n- Various stability fixes.",
+      "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.3/Facet_0.4.3.ipa",
+      "size": 4102909
     },
     {
       "name": "Getipa",
