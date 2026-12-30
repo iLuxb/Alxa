@@ -9,10 +9,10 @@
   "tintColor": "1F6FEB",
   "featuredApps": [
     "local.iluxb/alxa",
+    "local.34306/filzajailed27",
     "local.pcgger/alink-apps-plus",
     "local.huami1314/facet",
-    "local.mikasa-san/samae",
-    "local.soci-art/3ufpsync-ios"
+    "local.mikasa-san/samae"
   ],
   "apps": [
     {
@@ -5443,6 +5443,16 @@
       "category": "other",
       "versions": [
         {
+          "version": "3.9",
+          "buildVersion": "1",
+          "date": "2026-12-30T00:54:10Z",
+          "downloadURL": "https://github.com/34306/FilzaJailed27/releases/download/3.9/FilzaJailed27.ipa",
+          "size": 21287835,
+          "sha256": "34269b5ce9d19f33904e435c4fd1e5390f29275e99b51b236b9f6fd69e843f85",
+          "localizedDescription": "**Fixes for devices that 3.8 broke** (4b21a0e)\n\n3.8 moved to a new kernel engine, and on several chips it chose different models from the ones 3.7.3 used. This release puts the 3.7.3 choices back where reports showed 3.8 failing:\n\n- **A13 on iOS 27.0 – 27.0.1** (iPhone 11 / 11 Pro / SE 2, iPad 9): `ANE subtype 3 has no confirmed plan for redirect geometry`. Fixed. These devices also try the faster socket-based read/write now, and continue the old way if that set-up does not succeed.\n- **A16 on iOS 27.0 – 27.0.1** (iPhone 14 Pro / 14 Pro Max): `observed write timed out` while getting the sandbox tokens. Fixed.\n- **A14 / M1 on iOS 27.1 and later**: `Program load failed — operation not permitted` (error 57). Fixed; any other device that gets error 57 now retries through the other loading route by itself.\n- **Kernelcache download**: tried twice, and the log says why it failed.\n- **App Manager**: the data path of an app pointed to its bundle on some devices; it is now looked up among the data containers.\n\n**Not tested on a device.** I had none of the affected devices within reach for this build, so every fix above comes from the logs in your reports and from checks against the kernelcaches. If 3.9 fails, please open an issue with the Copy text, and use 3.7.3 meanwhile.\n\nIf you are on iPhone 11 with iOS 27.2.x, an M-series iPad, or an A17/A18 iPhone and 3.8 works for you, nothing changes for your device in this release.\n\nDo not close Filza while it is working on a protected folder (a second or two after a paste or delete there): an interrupted kernel session can hang the next one until a reboot, and on A13 – A18 it can restart the phone.",
+          "beta": false
+        },
+        {
           "version": "3.8",
           "buildVersion": "1",
           "date": "2026-12-28T12:06:57Z",
@@ -5638,11 +5648,11 @@
         "privacy": {}
       },
       "sourceURL": "https://github.com/34306/filzajailed27",
-      "version": "3.8",
-      "versionDate": "2026-12-28T12:06:57Z",
-      "versionDescription": "**New kernel engine**\n- The iOS 27.0 – 27.2.1 path now uses the Terminus engine as published upstream on 2026-12-27 (814da9c). It works out the kernel and model layout on the device instead of from a table of devices, has models for more Neural Engine generations (A14 among them), and on iPhones with A13 – A18 it switches to a socket-based read/write after set-up, which does not need the Neural Engine for each operation.\n- A kernelcache that an earlier version downloaded is reused; nothing is downloaded again.\n\n**App bundles**\n- Writing into `/var/containers/Bundle/Application/...` is enabled on every device where the new engine writes in one step or through zero only. That now includes A13 – A18 on all supported versions (they were off in 3.7.3). It is still refused, with a message, where the write is not known to be clean.\n\n**Tested**\n- iPad Pro M5, iOS 27.0: sandbox tokens, ownership of root-owned folders (and handing them back), paste and move into an app bundle, the name window closing again.\n- **Not tested by me: any iPhone.** The socket path (A13 – A18) and the A14 models come from upstream and have not run on my devices with this build. If 3.8 fails where 3.7.3 worked, please open an issue with the log and go back to 3.7.3.\n\nDo not close Filza while it is working on a protected folder (a second or two after a paste or delete there): an interrupted kernel session can hang the next one until a reboot, and on A13 – A18 it can restart the phone.",
-      "downloadURL": "https://github.com/34306/FilzaJailed27/releases/download/3.8/FilzaJailed27.ipa",
-      "size": 21285184
+      "version": "3.9",
+      "versionDate": "2026-12-30T00:54:10Z",
+      "versionDescription": "**Fixes for devices that 3.8 broke** (4b21a0e)\n\n3.8 moved to a new kernel engine, and on several chips it chose different models from the ones 3.7.3 used. This release puts the 3.7.3 choices back where reports showed 3.8 failing:\n\n- **A13 on iOS 27.0 – 27.0.1** (iPhone 11 / 11 Pro / SE 2, iPad 9): `ANE subtype 3 has no confirmed plan for redirect geometry`. Fixed. These devices also try the faster socket-based read/write now, and continue the old way if that set-up does not succeed.\n- **A16 on iOS 27.0 – 27.0.1** (iPhone 14 Pro / 14 Pro Max): `observed write timed out` while getting the sandbox tokens. Fixed.\n- **A14 / M1 on iOS 27.1 and later**: `Program load failed — operation not permitted` (error 57). Fixed; any other device that gets error 57 now retries through the other loading route by itself.\n- **Kernelcache download**: tried twice, and the log says why it failed.\n- **App Manager**: the data path of an app pointed to its bundle on some devices; it is now looked up among the data containers.\n\n**Not tested on a device.** I had none of the affected devices within reach for this build, so every fix above comes from the logs in your reports and from checks against the kernelcaches. If 3.9 fails, please open an issue with the Copy text, and use 3.7.3 meanwhile.\n\nIf you are on iPhone 11 with iOS 27.2.x, an M-series iPad, or an A17/A18 iPhone and 3.8 works for you, nothing changes for your device in this release.\n\nDo not close Filza while it is working on a protected folder (a second or two after a paste or delete there): an interrupted kernel session can hang the next one until a reboot, and on A13 – A18 it can restart the phone.",
+      "downloadURL": "https://github.com/34306/FilzaJailed27/releases/download/3.9/FilzaJailed27.ipa",
+      "size": 21287835
     },
     {
       "name": "Awe",
