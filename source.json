@@ -3233,6 +3233,16 @@
       "category": "other",
       "versions": [
         {
+          "version": "1.0.9",
+          "buildVersion": "1",
+          "date": "2026-12-30T04:55:56Z",
+          "downloadURL": "https://github.com/zxfccmm4/tamio/releases/download/v1.0.9/TamioMobile-v1.0.9.ipa",
+          "size": 37333856,
+          "sha256": "6d5149a2dd77def08a2886af03ad6b56082d5d421e6c9a6cc6a49bd1c19748d8",
+          "localizedDescription": "## [1.0.9] - 2026-12-30\n\n### Changed\n- **Upgraded macOS buttons and Picker bars to native macOS 26 Liquid Glass.** Migrated `RXNativeButton` (`.primary`, `.secondary`, `.tonal`, `.destructive`, keeping `.ghost` lightweight), `RXMailCategoryPickerView` / `RXMailPickerPillNSView` (wrapped in `NSGlassEffectContainerView` for single-pass GPU fusion), and SwiftUI `RXButtonStyle` (`.bordered`, `.primary`, `.danger`) to native `NSGlassEffectView` / `.glassEffect()` with no extra white rim layers, click pass-through directly to `NSButton`, and automatic fallbacks on macOS 14–15 or Reduce Transparency.\n\n### Fixed\n- **Fixed macOS “What’s New” sheet not closing when clicking Continue from Settings › About.** Added an explicit `onClose` callback to `MacWhatsNewSheet` and wired both AppKit `beginSheet` call sites (`AboutSettingsVC.openWhatsNew` and `MacAboutWindowVC.openWhatsNew`) to call `endSheet(sheet)`, since SwiftUI’s `@Environment(\\.dismiss)` is disconnected from a host `NSWindow`.",
+          "beta": false
+        },
+        {
           "version": "1.0.8",
           "buildVersion": "1",
           "date": "2026-12-30T04:27:34Z",
@@ -3521,16 +3531,6 @@
           "sha256": "52ee67bc0d709340059f8d1301b1f01e25faef3db7466eb99514a8b62f36f324",
           "localizedDescription": "### Added\n- **Apple-native What’s New sheet across iOS, iPadOS, and macOS.** Shows release highlights once after accepting the license on a fresh install and automatically on every subsequent version update, with full 5-language localization (`en`, `zh-Hans`, `zh-Hant`, `ja`, `ko`). You can reopen it anytime from **Settings › About › What’s New** on iOS or **Tamio › What’s New…** / **Settings › About** on macOS.\n\n### Fixed\n- **Fixed iOS SSH terminal Find bar not closing.** Separated the close control into a dedicated circular glass button with proper hit testing and keyboard dismissal, and made all Find triggers (floating toolbar, iPad toolbar, and More menu) toggle the bar cleanly.\n- **Enabled and fixed iOS Live Activities for Dynamic Island, Lock Screen, and StandBy.** Added the missing `NSSupportsLiveActivities` and `NSSupportsLiveActivitiesFrequentUpdates` keys to `Info.plist`, kept active session state synced across tab switches, connection closures, foreground transitions, and throttled CPU/memory updates, and added luminance-reduced dimming for Always-On Display and StandBy night mode.\n\n---\n### Downloads\n- **iOS / iPadOS**: `TamioMobile-v0.3.1.ipa` (unsigned sideloadable IPA for AltStore, SideStore, Sideloadly, Feather, or TrollStore)\n- **macOS**: `Tamio-v0.3.1-macOS.dmg` (ad-hoc signed DMG; right-click → Open on first launch if Gatekeeper prompts)",
           "beta": false
-        },
-        {
-          "version": "0.3.0",
-          "buildVersion": "1",
-          "date": "2026-11-28T09:11:02Z",
-          "downloadURL": "https://github.com/zxfccmm4/tamio/releases/download/v0.3.0/TamioMobile-v0.3.0.ipa",
-          "size": 30764431,
-          "sha256": "5e0d88ff2411f24f7d8161df522396812fe6671aa5a4b478f8f3e65da7ff7086",
-          "localizedDescription": "### Added\n- **Redesigned FlowDown-inspired AI Assistant & SSH Terminal Copilot across macOS and iOS.** Extracted a shared `Foundation/TamioAssistant` package (`TamioAssistant` core + `TamioAssistantUI` components) powered by `Lakr233/MarkdownView` with streaming fade-in, full GFM tables, syntax highlighting, and native **Insert** / **Run in SSH** / **Save as Snippet** actions inside shell code block headers. Consecutive thoughts and tool calls fold into a single **Activity Summary** row that opens a live-updating **Trace** sheet (with an optional **Inline Activity Steps** mode), every tool call asks the model for a human-readable `reason`, tool approvals morph in place inside the composer card with risk grading and scrollable full commands, and messages now support **Rewrite** presets, **View Raw**, **Redo (Edit)** in composer, **Delete w/ After**, and file/image/terminal-snapshot attachments.\n- **Automatic AI secret redaction.** Private keys, embedded URL passwords, HTTP authorization headers, well-known API/JWT tokens, and secret environment assignments are now scrubbed locally by default before terminal context or command output is sent to AI models or recorded in agent activity logs.\n- **MCP background jobs and per-host access control.** External agents and in-app AI can now run long commands asynchronously with `start_command`, `poll_command` (offset-based incremental output), and `stop_command`. Servers can be set to **Full Access**, **Read-Only** (`observe`), or **Disabled** for AI & MCP in Edit Server and Settings › MCP.\n- **Command risk grading and Ask / Agent modes for SSH AI Copilot.** Shell commands are classified locally as Read-only, Modify, or High Risk with explanations shown on approval dialogs and inline cards; high-risk commands always require explicit confirmation even during a 1-hour allowance. Terminal Copilot panels now support switching between read-only **Ask** mode (with one-click escalation to Agent mode) and full **Agent** mode.\n- **Atomic SFTP writes and remote edit conflict detection.** Remote text edits and replacing SFTP uploads now stage to a sibling temporary file, preserve POSIX file permissions, and rename atomically into place; saving in the remote editor checks SHA-256 and metadata first to prevent silent overwrites when a file changed on the server.\n- **Session-only `sudo` elevation for remote SFTP files.** Remote file panes on macOS and iOS now include a default-off `sudo` toggle that starts a privileged `sftp-server` channel for browsing, transfers, and editing root-owned files without elevating SSH terminals or saving sudo passwords.\n- **Open remote folders in VS Code / Cursor / Zed and opt-in reverse folder sync.** On macOS, select an installed external editor in Settings › Files to open the current remote SFTP directory via its SSH URL scheme. Both macOS and iOS also support an optional, default-off **Terminal follows Files** switch that uses OSC 133 prompt readiness markers to `cd` an idle SSH terminal safely.\n- **SOCKS5 dynamic port forwarding (`-D`) and native cross-platform Jump Hosts.** Port Forward now supports loopback-only SOCKS5 dynamic proxies alongside local (`-L`) and remote (`-R`) rules. Saved servers can now chain through native Jump Hosts on both macOS and iOS using in-process libssh2 tunnels with independent host-key verification on every hop.\n- **PuTTY `.ppk` key import and multi-client host importers.** Importing or pasting PuTTY `.ppk` v2/v3 keys (including passphrase-encrypted RSA, ECDSA, and Ed25519 keys) converts them automatically to OpenSSH format; macOS Servers › Import now also reads Xshell (`.xsh`), WindTerm (`.sessions`), FinalShell (JSON), Termius (JSON), and CSV exports.\n\n### Changed\n- **Complete 5-language localization across all apps, widgets, and packages.** Refactored remaining hardcoded Swift UI and error strings to modern Xcode localization and brought all five `Localizable.xcstrings` catalogs (macOS, iOS, Live Activity widgets, Ghostty terminal se…",
-          "beta": false
         }
       ],
       "appPermissions": {
@@ -3538,11 +3538,11 @@
         "privacy": {}
       },
       "sourceURL": "https://github.com/zxfccmm4/tamio",
-      "version": "1.0.8",
-      "versionDate": "2026-12-30T04:27:34Z",
-      "versionDescription": "## [1.0.8] - 2026-12-30\n\n### Fixed\n- **Fixed macOS sidebar icons and badges turning dark or faint in Dark Mode (#19).** Replaced eager `.labelColor.withAlphaComponent(...)` calls in `SidebarView.swift` (which AppKit flattened into a static Light-mode color `sRGB 0 0 0 0.8` whenever created before switching to Dark Mode) with dynamic `SidebarPalette` tokens, raised Dark Mode icon, tool-icon, badge, close-button, and section-header contrast, and refreshed icon/badge/selection tints inside `viewDidChangeEffectiveAppearance()`.",
-      "downloadURL": "https://github.com/zxfccmm4/tamio/releases/download/v1.0.8/TamioMobile-v1.0.8.ipa",
-      "size": 37328846
+      "version": "1.0.9",
+      "versionDate": "2026-12-30T04:55:56Z",
+      "versionDescription": "## [1.0.9] - 2026-12-30\n\n### Changed\n- **Upgraded macOS buttons and Picker bars to native macOS 26 Liquid Glass.** Migrated `RXNativeButton` (`.primary`, `.secondary`, `.tonal`, `.destructive`, keeping `.ghost` lightweight), `RXMailCategoryPickerView` / `RXMailPickerPillNSView` (wrapped in `NSGlassEffectContainerView` for single-pass GPU fusion), and SwiftUI `RXButtonStyle` (`.bordered`, `.primary`, `.danger`) to native `NSGlassEffectView` / `.glassEffect()` with no extra white rim layers, click pass-through directly to `NSButton`, and automatic fallbacks on macOS 14–15 or Reduce Transparency.\n\n### Fixed\n- **Fixed macOS “What’s New” sheet not closing when clicking Continue from Settings › About.** Added an explicit `onClose` callback to `MacWhatsNewSheet` and wired both AppKit `beginSheet` call sites (`AboutSettingsVC.openWhatsNew` and `MacAboutWindowVC.openWhatsNew`) to call `endSheet(sheet)`, since SwiftUI’s `@Environment(\\.dismiss)` is disconnected from a host `NSWindow`.",
+      "downloadURL": "https://github.com/zxfccmm4/tamio/releases/download/v1.0.9/TamioMobile-v1.0.9.ipa",
+      "size": 37333856
     },
     {
       "name": "Gnoix",
