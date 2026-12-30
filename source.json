@@ -9,10 +9,10 @@
   "tintColor": "1F6FEB",
   "featuredApps": [
     "local.iluxb/alxa",
+    "local.zxfccmm4/tamio",
     "local.resistanceto/miniwatts",
     "local.34306/filzajailed27",
-    "local.pcgger/alink-apps-plus",
-    "local.huami1314/facet"
+    "local.pcgger/alink-apps-plus"
   ],
   "apps": [
     {
@@ -3233,6 +3233,16 @@
       "category": "other",
       "versions": [
         {
+          "version": "1.0.5",
+          "buildVersion": "1",
+          "date": "2026-12-30T02:48:17Z",
+          "downloadURL": "https://github.com/zxfccmm4/tamio/releases/download/v1.0.5/TamioMobile-v1.0.5.ipa",
+          "size": 37225886,
+          "sha256": "1c6eccb35b600cb89125018e8d2c81b59086ce2edaab11f94aecb37c39de1d46",
+          "localizedDescription": "## [1.0.5] - 2026-12-30\n\n### Added\n- **Added model-matched brand icons across the AI Assistant on macOS and iOS.** Updated `AIModelVendor.detect(for:)` to inspect the leaf model segment before falling back to path prefixes so routed IDs such as `auto/deepseek-v4.1-flash`, `github-copilot/gemini-4-hydrogen`, and `openrouter/anthropic/claude-sonnet-4-6` resolve to their real model family (and mapped `gemini`, `claude`, `openrouter`, `ollama`, and `magpie` keys). Displayed matching `AIProviderInlineIcon` / `AIProviderInlineIconNSView` glyphs in AI reply footers, macOS and iOS toolbar/welcome model pills, and gateway/router model pickers.\n\n### Fixed\n- **Fixed sent attachment chips leaving a wide gap above right-aligned user bubbles on macOS.** Changed `MessageAttachmentsView` from an always-expanding horizontal `ScrollView` to `ViewThatFits(in: .horizontal)` so chips hug tightly next to the user message bubble when they fit and fall back to horizontal scrolling only when they overflow.\n- **Fixed the iOS Home Live Network card title and captions being clipped and empty-state hint truncating.** Replaced the hardcoded `intrinsicContentSize` height in `MobileHomeOverviewDashboardUIView` with dynamic `rootStack` `systemLayoutSizeFitting` measurement via `sizeThatFits(_:uiView:context:)`, added `.required` vertical compression resistance to card headers, captions, stats, and footer, pinned the footer minimum height to `12pt` so the first sample never steals space from Upload/Download captions, and set `preferredMaxLayoutWidth` on `distHintLabel` so it wraps cleanly without ellipsis.\n- **Fixed macOS AI Assistant composer hiding characters typed past ~240–260pt and interrupting CJK IME composition.** Moved off-width height probing in `MacComposerScrollView` onto a scratch TextKit 1 measurer so SwiftUI `sizeThatFits` probes never shrink the live `textContainer` (which wrapped subsequent text onto hidden lines below a 1-line clip rect), kept `cachedPreferredHeight` bound to the live width, stopped `updateNSView` from clobbering active `hasMarkedText()` IME composition or dropping first responder on unsolicited `requestedFocus` flips, and called `scrollRangeToVisible` after typing.",
+          "beta": false
+        },
+        {
           "version": "1.0.4",
           "buildVersion": "1",
           "date": "2026-12-29T12:33:48Z",
@@ -3521,16 +3531,6 @@
           "sha256": "fc12f7f7d12bf27446932f60d4fcd2d136a2d7fd2f698aaf28134abfd8a891c3",
           "localizedDescription": "Unsigned sideloadable iOS/iPadOS IPA (`TamioMobile-v0.2.21-ios.10.ipa`) and ad-hoc signed macOS DMG (`Tamio-v0.2.21-ios.10-macOS.dmg`). Built from [zxfccmm4/tamio](https://github.com/zxfccmm4/tamio) (forked from [missuo/tamio](https://github.com/missuo/tamio)).",
           "beta": false
-        },
-        {
-          "version": "0.2.21",
-          "buildVersion": "1",
-          "date": "2026-11-25T04:25:06Z",
-          "downloadURL": "https://github.com/zxfccmm4/tamio/releases/download/v0.2.21-ios.8/TamioMobile-v0.2.21-ios.8.ipa",
-          "size": 23949180,
-          "sha256": "e0181d0277c231c4b46dd10c6daa612d26aa44c5864a964bc208a258feb1109f",
-          "localizedDescription": "Unsigned sideloadable iOS/iPadOS IPA (`TamioMobile-v0.2.21-ios.8.ipa`) and ad-hoc signed macOS DMG (`Tamio-v0.2.21-ios.8-macOS.dmg`). Built from [zxfccmm4/tamio](https://github.com/zxfccmm4/tamio) (forked from [missuo/tamio](https://github.com/missuo/tamio)).",
-          "beta": false
         }
       ],
       "appPermissions": {
@@ -3538,11 +3538,11 @@
         "privacy": {}
       },
       "sourceURL": "https://github.com/zxfccmm4/tamio",
-      "version": "1.0.4",
-      "versionDate": "2026-12-29T12:33:48Z",
-      "versionDescription": "### Changed\n- **Improved AI composer legibility and upgraded Copilot suggestion cards and Home card terminal buttons to iOS 26 Liquid Glass.** Brightened placeholder and toolbar icon/label contrast in `IOSComposerTextView` and `QuickSettingBarView` so controls stay clear over translucent Liquid Glass sheets, wrapped SSH AI Copilot empty-state suggestions inside `RXGlassContainerView` with interactive `RXGlassSurfaceView` cards, and switched all four Home server card `>_` terminal buttons (`makeTerminalButton`) to tinted `.rxProminentGlass()` squircles.\n- **Upgraded iOS buttons, AI Assistant skills capsules, composer controls, and headers to iOS 26 Liquid Glass.** Added shared `.rxProminentGlass()` / `.rxGlass()` UIKit helpers and `.appleGlassButton()` / `.appleGlassCapsule(tint:)` SwiftUI helpers (falling back cleanly to `.filled()` / `.tinted()` / `.bordered()` on iOS 17–25) and migrated all action, filter, card, empty-state, backup, lock-screen, and What's New buttons. Refined the SSH AI Copilot header with a live status dot for connected hosts and soft tinted glass toggles complementing Done, upgraded the standalone AI Assistant toolbar, top pinned skills strip, browse/history capsules, and tab bar accessory buttons with `ellipsis`, `GlassEffectContainer`, and Liquid Glass, and upgraded `QuickSettingBarView` / `AssistantSendStopButton` (`+`, `Tools`, skills, context, voice, dismiss keyboard, send/stop) inside `AssistantUI` to interactive Liquid Glass on iOS 26+.\n\n### Fixed\n- **Fixed iOS SSH AI Copilot header bar still stretching vertically in v1.0.2/v1.0.3 and unified its background with the sheet.** Raised the compact hugging constraints on `headerBar` and `liveStrip` from priority `200` to `900`, set `emptyScroll` and `transcriptHost` (`sizingOptions = []`) to vertical priority `50`, removed the competing `composerHug` constraint so the header always stays `44pt` tall, and made `headerBar` transparent with a hairline divider so the navigation bar, context header, and body share one seamless surface in Light and Dark mode.\n\n\n---\n### Downloads\n- **iOS / iPadOS**: `TamioMobile-v1.0.4.ipa` (unsigned sideloadable IPA for AltStore, SideStore, Sideloadly, Feather, or TrollStore)\n- **macOS**: `Tamio-v1.0.4-macOS.dmg` (ad-hoc signed DMG; right-click → Open on first launch if Gatekeeper prompts)",
-      "downloadURL": "https://github.com/zxfccmm4/tamio/releases/download/v1.0.4/TamioMobile-v1.0.4.ipa",
-      "size": 37214125
+      "version": "1.0.5",
+      "versionDate": "2026-12-30T02:48:17Z",
+      "versionDescription": "## [1.0.5] - 2026-12-30\n\n### Added\n- **Added model-matched brand icons across the AI Assistant on macOS and iOS.** Updated `AIModelVendor.detect(for:)` to inspect the leaf model segment before falling back to path prefixes so routed IDs such as `auto/deepseek-v4.1-flash`, `github-copilot/gemini-4-hydrogen`, and `openrouter/anthropic/claude-sonnet-4-6` resolve to their real model family (and mapped `gemini`, `claude`, `openrouter`, `ollama`, and `magpie` keys). Displayed matching `AIProviderInlineIcon` / `AIProviderInlineIconNSView` glyphs in AI reply footers, macOS and iOS toolbar/welcome model pills, and gateway/router model pickers.\n\n### Fixed\n- **Fixed sent attachment chips leaving a wide gap above right-aligned user bubbles on macOS.** Changed `MessageAttachmentsView` from an always-expanding horizontal `ScrollView` to `ViewThatFits(in: .horizontal)` so chips hug tightly next to the user message bubble when they fit and fall back to horizontal scrolling only when they overflow.\n- **Fixed the iOS Home Live Network card title and captions being clipped and empty-state hint truncating.** Replaced the hardcoded `intrinsicContentSize` height in `MobileHomeOverviewDashboardUIView` with dynamic `rootStack` `systemLayoutSizeFitting` measurement via `sizeThatFits(_:uiView:context:)`, added `.required` vertical compression resistance to card headers, captions, stats, and footer, pinned the footer minimum height to `12pt` so the first sample never steals space from Upload/Download captions, and set `preferredMaxLayoutWidth` on `distHintLabel` so it wraps cleanly without ellipsis.\n- **Fixed macOS AI Assistant composer hiding characters typed past ~240–260pt and interrupting CJK IME composition.** Moved off-width height probing in `MacComposerScrollView` onto a scratch TextKit 1 measurer so SwiftUI `sizeThatFits` probes never shrink the live `textContainer` (which wrapped subsequent text onto hidden lines below a 1-line clip rect), kept `cachedPreferredHeight` bound to the live width, stopped `updateNSView` from clobbering active `hasMarkedText()` IME composition or dropping first responder on unsolicited `requestedFocus` flips, and called `scrollRangeToVisible` after typing.",
+      "downloadURL": "https://github.com/zxfccmm4/tamio/releases/download/v1.0.5/TamioMobile-v1.0.5.ipa",
+      "size": 37225886
     },
     {
       "name": "Gnoix",
