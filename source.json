@@ -9,10 +9,10 @@
   "tintColor": "1F6FEB",
   "featuredApps": [
     "local.iluxb/alxa",
+    "local.pxx917144686/app",
     "local.soci-art/3ufpsync-ios",
     "local.zxfccmm4/tamio",
-    "local.34306/filzajailed27",
-    "local.resistanceto/miniwatts"
+    "local.34306/filzajailed27"
   ],
   "apps": [
     {
@@ -270,6 +270,16 @@
       "tintColor": "1F6FEB",
       "category": "other",
       "versions": [
+        {
+          "version": "3.3.8",
+          "buildVersion": "1",
+          "date": "2026-12-30T12:09:07Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.3.8/APP_3.3.8.ipa",
+          "size": 69218408,
+          "sha256": "c8161ad629d2b9579fe7fac508db7b0db8551d5cf88ab2e8ac7c34105ac29e2c",
+          "localizedDescription": "```js\r\n\r\n1.修改：修改已知问题\r\n\r\n```\r\n\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/24b6ac27-a34d-4c75-aa11-8bb34af2933d\" />",
+          "beta": false
+        },
         {
           "version": "3.3.7",
           "buildVersion": "1",
@@ -559,16 +569,6 @@
           "sha256": "a06d5006f4baa5bf6e8d687c3b078476e48f066173d033b9712fc18913c0c8f3",
           "localizedDescription": "# Unlicense 许可证——你用、改、卖，换命名，你开心就好！\r\n\r\n```js\r\n\r\n1.修改：下载页-下载任务-下载曲线UI\r\n\r\n```\r\n\r\n<img width=\"1320\" height=\"1241\" alt=\"image\" src=\"https://github.com/user-attachments/assets/0157f5c9-a778-4122-84e4-03bae52b0d72\" />",
           "beta": false
-        },
-        {
-          "version": "3.0.8",
-          "buildVersion": "1",
-          "date": "2026-12-06T10:06:00Z",
-          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.0.8/APP_3.0.8.ipa",
-          "size": 67946056,
-          "sha256": "4c101be355b35d82dde27faa49b54e9ef126eb636f43884c8ebae32ddec80645",
-          "localizedDescription": "# Unlicense 许可证——你用、改、卖，换命名，你开心就好！\r\n\r\n```js\r\n\r\n1.修改：ADIKit 工具链\r\n\r\n```",
-          "beta": false
         }
       ],
       "appPermissions": {
@@ -576,11 +576,11 @@
         "privacy": {}
       },
       "sourceURL": "https://github.com/pxx917144686/app",
-      "version": "3.3.7",
-      "versionDate": "2026-12-29T06:59:28Z",
-      "versionDescription": "```js\r\n\r\n1.改进：“玻璃”的效果\r\n\r\n```\r\n\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/1ea73982-0074-4477-a789-fd6a841dbd79\" />\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/4e20142e-e2f9-401e-976f-f6be4484fbd3\" />",
-      "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.3.7/APP_3.3.7.ipa",
-      "size": 69202904
+      "version": "3.3.8",
+      "versionDate": "2026-12-30T12:09:07Z",
+      "versionDescription": "```js\r\n\r\n1.修改：修改已知问题\r\n\r\n```\r\n\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/24b6ac27-a34d-4c75-aa11-8bb34af2933d\" />",
+      "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.3.8/APP_3.3.8.ipa",
+      "size": 69218408
     },
     {
       "name": "AirBeep",
