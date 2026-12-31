@@ -9,9 +9,9 @@
   "tintColor": "1F6FEB",
   "featuredApps": [
     "local.iluxb/alxa",
+    "local.huami1314/facet",
     "local.zxfccmm4/tamio",
     "local.pcgger/alink-apps-plus",
-    "local.huami1314/facet",
     "local.mikasa-san/samae"
   ],
   "apps": [
@@ -1151,6 +1151,16 @@
       "category": "other",
       "versions": [
         {
+          "version": "0.4.9",
+          "buildVersion": "1",
+          "date": "2026-12-31T03:08:20Z",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.9/Facet_0.4.9.ipa",
+          "size": 4244297,
+          "sha256": "21efd5f5faff677c9e3d1ba31b1dda2123b5348b7e2d891ce482cde9b1b77dcd",
+          "localizedDescription": "Supports iOS/iPadOS 27.0–27.2.1.\n\n### Fixed\n\n- Fixed some characters overlapping after applying a font.\n- Fixed some characters showing up as boxes after applying a font.\n\n---\n\n### 修复\n\n- 修复应用字体后部分字符重叠的问题。\n- 修复应用字体后部分字符显示为方框的问题。",
+          "beta": false
+        },
+        {
           "version": "0.4.8",
           "buildVersion": "1",
           "date": "2026-12-30T20:09:16Z",
@@ -1406,11 +1416,11 @@
         "privacy": {}
       },
       "sourceURL": "https://github.com/huami1314/facet",
-      "version": "0.4.8",
-      "versionDate": "2026-12-30T20:09:16Z",
-      "versionDescription": "Supports iOS/iPadOS 27.0–27.2.1.\n\n### Fixed\n\n- Fixed some symbols showing up blank after applying a font.\n\n---\n\n### 修复\n\n- 修复应用字体后部分符号显示为空白的问题。",
-      "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.8/Facet_0.4.8.ipa",
-      "size": 4244344
+      "version": "0.4.9",
+      "versionDate": "2026-12-31T03:08:20Z",
+      "versionDescription": "Supports iOS/iPadOS 27.0–27.2.1.\n\n### Fixed\n\n- Fixed some characters overlapping after applying a font.\n- Fixed some characters showing up as boxes after applying a font.\n\n---\n\n### 修复\n\n- 修复应用字体后部分字符重叠的问题。\n- 修复应用字体后部分字符显示为方框的问题。",
+      "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.9/Facet_0.4.9.ipa",
+      "size": 4244297
     },
     {
       "name": "Getipa",
