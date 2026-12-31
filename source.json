@@ -9,10 +9,10 @@
   "tintColor": "1F6FEB",
   "featuredApps": [
     "local.iluxb/alxa",
-    "local.zxfccmm4/cardatlas",
-    "local.mikasa-san/samae",
     "local.huami1314/facet",
-    "local.zxfccmm4/tamio"
+    "local.huami1314/wclab",
+    "local.iskyjie/alohamusic",
+    "local.zxfccmm4/cardatlas"
   ],
   "apps": [
     {
@@ -56,6 +56,16 @@
       "tintColor": "1F6FEB",
       "category": "other",
       "versions": [
+        {
+          "version": "2.27.0101",
+          "buildVersion": "1",
+          "date": "2026-12-31T08:09:35Z",
+          "downloadURL": "https://github.com/iSkyJIE/AlohaMusic/releases/download/v2.27.0101/Aloha-2.27.0101.ipa",
+          "size": 17985463,
+          "sha256": "ebb0c4ad046286683787aea6be3ef6a0996cc079d1efbd61f7eff48e45303f06",
+          "localizedDescription": "# Aloha 2.27.0101 正式版\r\n\r\nAloha 2.27.0101 正式版发布。本版本由 `dev` 分支合并到 `main` 后发布（合并 PR：#16、#17），版本号 `MARKETING_VERSION` 与 `CURRENT_PROJECT_VERSION` 均更新为 `2.27.0101`。这是继 v1.26.1222（2026-12-22）之后的正式版，汇总了其后 `dev` 分支的全部开发成果。\r\n\r\nAloha 是一款 iOS 音乐播放器：映匣的音乐目录 + Coda 的沉浸界面 + Gnoix 插件版，并支持来源与账号、网盘与服务器、桌面小组件与 iPhone Duo 适配。\r\n\r\n## 本版重点\r\n\r\n### 沉浸播放界面与节日场景\r\n- 新增/完善 `FestivalHeroScene` 节日氛围场景，封面与场景之间平滑交叉淡入淡出（crossfade），切换歌曲时过渡更自然。\r\n- Hero 封面尺寸与布局多轮调校，竖屏下封面、歌词与控制区比例更协调。\r\n- 播放页视觉细节打磨：背景氛围、封面呈现与信息层级统一到 Coda 沉浸式设计语言。\r\n\r\n### 横屏播放与 iPhone Duo 适配\r\n- 横屏播放器（landscape player）专项适配：横屏时封面、歌词与播放控制重新排布，不再是竖屏界面的简单拉伸。\r\n- iPhone Duo 折叠/展开形态适配，折叠状态与展开大屏下布局分别优化，旋转与形态切换时界面保持稳定。\r\n\r\n### 来源与账号、网盘与服务器\r\n- 「来源与账号」体系继续完善：多来源音乐目录统一接入，账号登录状态与来源切换更清晰。\r\n- 网盘与服务器来源支持：可将网盘/自建服务器中的音乐纳入 Aloha 统一浏览与播放。\r\n- 映匣音乐目录与本地/远程来源在同一界面下浏览、搜索与播放。\r\n\r\n### 桌面小组件\r\n- 桌面小组件（Widget）支持，快速查看正在播放并控制播放，无需打开 App。\r\n\r\n### Gnoix 插件版\r\n- 同步提供 Gnoix 插件包 `Aloha-2.27.0101.gnoixplugin.zip`，与本版 IPA 同版本发布，插件与主 App 功能保持一致。\r\n- 插件版适合已在使用 Gnoix 的用户；独立安装请使用 IPA。\r\n\r\n### 稳定性与细节修复\r\n- 汇总 v1.26.1222 之后 `dev` 分支数百次提交中的修复与打磨：界面布局、动画过渡、横竖屏切换、封面加载与播放状态同步等细节问题逐项修正。\r\n- 工程整理：`.github/workflows/bootstrap.yml` 等 CI/工程配置清理，版本号统一为 2.27.0101。\r\n\r\n## 附件\r\n\r\n| 文件 | 说明 | 大小 |\r\n| --- | --- | --- |\r\n| `Aloha-2.27.0101.ipa` | iOS 独立安装包（未签名，需自行签名后安装） | 约 17.2 MB |\r\n| `Aloha-2.27.0101.gnoixplugin.zip` | Gnoix 插件包 | 约 12.7 MB |\r\n\r\n## 安装说明\r\n\r\n1. **IPA**：下载 `Aloha-2.27.0101.ipa`，使用你常用的签名工具签名后安装到 iPhone。未签名的 IPA 不能直接安装。\r\n2. **Gnoix 插件**：下载 `Aloha-2.27.0101.gnoixplugin.zip`，在 Gnoix 中导入/更新插件。\r\n3. 升级用户建议直接覆盖安装，来源与账号配置一般会保留；如遇异常，可先备份配置再重装。\r\n\r\n## 已知说明\r\n- IPA 为未签名包，签名与安装方式因工具而异，请按所用签名工具的说明操作。\r\n- 部分来源的可用性取决于对应服务与账号状态（如会员曲目需对应账号权限）。\r\n- 如遇问题，请在仓库 Issues 中反馈，并注明版本号 2.27.0101、设备型号与 iOS 版本。\r\n\r\n## 完整变更\r\n- 合并记录：#16（dev → main，功能汇总）、#17（dev → main，2.27.0101 版本号与发布准备）\r\n- 完整提交对比：https://github.com/iSkyJIE/AlohaMusic/compare/v1.26.1222...v2.27.0101",
+          "beta": false
+        },
         {
           "version": "1.26.1222",
           "buildVersion": "1",
@@ -102,11 +112,11 @@
         "privacy": {}
       },
       "sourceURL": "https://github.com/iskyjie/alohamusic",
-      "version": "1.26.1222",
-      "versionDate": "2026-12-22T22:49:43Z",
-      "versionDescription": "# Aloha 1.26.1222 更新说明\r\n## 新增\r\n- 音源优选唯一音质入口，Wi-Fi/蜂窝分别设定。\r\n- 音源优选整页重做，逐节逐档真实查询，当前行实测 kbps。\r\n- 自定义音源开页自动查询。\r\n- Cover Flow 停下5秒回当前歌，外屏切换钮。\r\n- 底栏歌词接入歌词系统逐字。\r\n- 更多页编辑标签栏入口。\r\n- 沉浸专辑歌单随机播放。\r\n- 洛雪延迟检测。\r\n- 外观启动页与编辑标签栏。\r\n- 小组件人脸裁切。\r\n\r\n## 改进\r\n- 母带真播，勾落母带，徽章母带。\r\n- 已下载低档在线问更高。\r\n- 长按菜单全页面统一纯文字，下一首真插。\r\n- 收藏新页。\r\n- 简约改名沉浸，标准格局统一。\r\n- 流体按音乐律动。\r\n- 五套逐字歌词统一。\r\n- Duo只避摄像头角落吃满。\r\n- 底栏左栏跟随编辑顺序数量。\r\n- 齿轮辅导航栏。\r\n- 资料库分组与播客。\r\n- 小组件排版。\r\n- 包瘦身。\r\n- README分类。\r\n\r\n## 修复\r\n- 迷你条深浅跟随。\r\n- 黑胶移位缩小出屏。\r\n- 沉浸胶囊暂停。\r\n- 标签栏数量。\r\n- 逐字时有时无。\r\n- 歌词换行热区。\r\n- 录音室卡热。\r\n- 玻璃细节。\r\n- 标准避让对齐。\r\n- 沉浸边距出屏。\r\n- 探索图标。\r\n- 音乐页卡顿。\r\n- 错误提示位置。\r\n- 关屏微热。\r\n- 关于构建号。\r\n\r\n## 说明\r\n- 下载直接缓存无逐曲选源。\r\n- 整行歌词无逐字。\r\n- 流式流体无律动。\r\n- 会员标识会员/非会员。",
-      "downloadURL": "https://github.com/iSkyJIE/AlohaMusic/releases/download/v1.26.1222/Aloha-1.26.1222.ipa",
-      "size": 16583840
+      "version": "2.27.0101",
+      "versionDate": "2026-12-31T08:09:35Z",
+      "versionDescription": "# Aloha 2.27.0101 正式版\r\n\r\nAloha 2.27.0101 正式版发布。本版本由 `dev` 分支合并到 `main` 后发布（合并 PR：#16、#17），版本号 `MARKETING_VERSION` 与 `CURRENT_PROJECT_VERSION` 均更新为 `2.27.0101`。这是继 v1.26.1222（2026-12-22）之后的正式版，汇总了其后 `dev` 分支的全部开发成果。\r\n\r\nAloha 是一款 iOS 音乐播放器：映匣的音乐目录 + Coda 的沉浸界面 + Gnoix 插件版，并支持来源与账号、网盘与服务器、桌面小组件与 iPhone Duo 适配。\r\n\r\n## 本版重点\r\n\r\n### 沉浸播放界面与节日场景\r\n- 新增/完善 `FestivalHeroScene` 节日氛围场景，封面与场景之间平滑交叉淡入淡出（crossfade），切换歌曲时过渡更自然。\r\n- Hero 封面尺寸与布局多轮调校，竖屏下封面、歌词与控制区比例更协调。\r\n- 播放页视觉细节打磨：背景氛围、封面呈现与信息层级统一到 Coda 沉浸式设计语言。\r\n\r\n### 横屏播放与 iPhone Duo 适配\r\n- 横屏播放器（landscape player）专项适配：横屏时封面、歌词与播放控制重新排布，不再是竖屏界面的简单拉伸。\r\n- iPhone Duo 折叠/展开形态适配，折叠状态与展开大屏下布局分别优化，旋转与形态切换时界面保持稳定。\r\n\r\n### 来源与账号、网盘与服务器\r\n- 「来源与账号」体系继续完善：多来源音乐目录统一接入，账号登录状态与来源切换更清晰。\r\n- 网盘与服务器来源支持：可将网盘/自建服务器中的音乐纳入 Aloha 统一浏览与播放。\r\n- 映匣音乐目录与本地/远程来源在同一界面下浏览、搜索与播放。\r\n\r\n### 桌面小组件\r\n- 桌面小组件（Widget）支持，快速查看正在播放并控制播放，无需打开 App。\r\n\r\n### Gnoix 插件版\r\n- 同步提供 Gnoix 插件包 `Aloha-2.27.0101.gnoixplugin.zip`，与本版 IPA 同版本发布，插件与主 App 功能保持一致。\r\n- 插件版适合已在使用 Gnoix 的用户；独立安装请使用 IPA。\r\n\r\n### 稳定性与细节修复\r\n- 汇总 v1.26.1222 之后 `dev` 分支数百次提交中的修复与打磨：界面布局、动画过渡、横竖屏切换、封面加载与播放状态同步等细节问题逐项修正。\r\n- 工程整理：`.github/workflows/bootstrap.yml` 等 CI/工程配置清理，版本号统一为 2.27.0101。\r\n\r\n## 附件\r\n\r\n| 文件 | 说明 | 大小 |\r\n| --- | --- | --- |\r\n| `Aloha-2.27.0101.ipa` | iOS 独立安装包（未签名，需自行签名后安装） | 约 17.2 MB |\r\n| `Aloha-2.27.0101.gnoixplugin.zip` | Gnoix 插件包 | 约 12.7 MB |\r\n\r\n## 安装说明\r\n\r\n1. **IPA**：下载 `Aloha-2.27.0101.ipa`，使用你常用的签名工具签名后安装到 iPhone。未签名的 IPA 不能直接安装。\r\n2. **Gnoix 插件**：下载 `Aloha-2.27.0101.gnoixplugin.zip`，在 Gnoix 中导入/更新插件。\r\n3. 升级用户建议直接覆盖安装，来源与账号配置一般会保留；如遇异常，可先备份配置再重装。\r\n\r\n## 已知说明\r\n- IPA 为未签名包，签名与安装方式因工具而异，请按所用签名工具的说明操作。\r\n- 部分来源的可用性取决于对应服务与账号状态（如会员曲目需对应账号权限）。\r\n- 如遇问题，请在仓库 Issues 中反馈，并注明版本号 2.27.0101、设备型号与 iOS 版本。\r\n\r\n## 完整变更\r\n- 合并记录：#16（dev → main，功能汇总）、#17（dev → main，2.27.0101 版本号与发布准备）\r\n- 完整提交对比：https://github.com/iSkyJIE/AlohaMusic/compare/v1.26.1222...v2.27.0101",
+      "downloadURL": "https://github.com/iSkyJIE/AlohaMusic/releases/download/v2.27.0101/Aloha-2.27.0101.ipa",
+      "size": 17985463
     },
     {
       "name": "3uFPSync-iOS",
@@ -1151,6 +1161,16 @@
       "category": "other",
       "versions": [
         {
+          "version": "0.4.12",
+          "buildVersion": "1",
+          "date": "2026-12-31T08:22:32Z",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.12/Facet_0.4.12.ipa",
+          "size": 4251661,
+          "sha256": "01daf3bec071e8684c18cc034660e96981f3e47d2a205b8522a9e3040d96c39a",
+          "localizedDescription": "Supports iOS/iPadOS 27.0–27.2.1.\n\n### Fixed\n\n- Fixed the time colon overlapping the digits next to it with some fonts.\n- Fixed letters, digits, punctuation and Japanese kana sitting slightly off to one side after applying a font.\n- Fixed character size and line spacing adjustments having no effect on English, digits and Japanese.\n\n### Added\n\n- Added a Chinese punctuation spacing adjustment.\n\n---\n\n支持 iOS/iPadOS 27.0–27.2.1。\n\n### 修复\n\n- 修复部分字体的时间冒号与旁边数字重叠的问题。\n- 修复应用字体后英文、数字、标点和日文假名左右位置略有偏移的问题。\n- 修复字面大小和行距调整对英文、数字和日文不生效的问题。\n\n### 新增\n\n- 新增中文标点间距调整。",
+          "beta": false
+        },
+        {
           "version": "0.4.9",
           "buildVersion": "1",
           "date": "2026-12-31T03:08:20Z",
@@ -1416,11 +1436,11 @@
         "privacy": {}
       },
       "sourceURL": "https://github.com/huami1314/facet",
-      "version": "0.4.9",
-      "versionDate": "2026-12-31T03:08:20Z",
-      "versionDescription": "Supports iOS/iPadOS 27.0–27.2.1.\n\n### Fixed\n\n- Fixed some characters overlapping after applying a font.\n- Fixed some characters showing up as boxes after applying a font.\n\n---\n\n### 修复\n\n- 修复应用字体后部分字符重叠的问题。\n- 修复应用字体后部分字符显示为方框的问题。",
-      "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.9/Facet_0.4.9.ipa",
-      "size": 4244297
+      "version": "0.4.12",
+      "versionDate": "2026-12-31T08:22:32Z",
+      "versionDescription": "Supports iOS/iPadOS 27.0–27.2.1.\n\n### Fixed\n\n- Fixed the time colon overlapping the digits next to it with some fonts.\n- Fixed letters, digits, punctuation and Japanese kana sitting slightly off to one side after applying a font.\n- Fixed character size and line spacing adjustments having no effect on English, digits and Japanese.\n\n### Added\n\n- Added a Chinese punctuation spacing adjustment.\n\n---\n\n支持 iOS/iPadOS 27.0–27.2.1。\n\n### 修复\n\n- 修复部分字体的时间冒号与旁边数字重叠的问题。\n- 修复应用字体后英文、数字、标点和日文假名左右位置略有偏移的问题。\n- 修复字面大小和行距调整对英文、数字和日文不生效的问题。\n\n### 新增\n\n- 新增中文标点间距调整。",
+      "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.12/Facet_0.4.12.ipa",
+      "size": 4251661
     },
     {
       "name": "Getipa",
@@ -2777,6 +2797,16 @@
       "category": "other",
       "versions": [
         {
+          "version": "2.0.6",
+          "buildVersion": "1",
+          "date": "2026-12-31T08:22:18Z",
+          "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v2.0.6/WCLab_2.0.6.ipa",
+          "size": 1164982,
+          "sha256": "3b75ba9a8648f979f6c32844c1c357cc1a65bd28c6f99c975c1eb6b6003932e7",
+          "localizedDescription": "- 新增：实验配置里的「恢复官方配置」——灰度改乱后，一键删除微信下发的实验缓存，让微信重新拉取；删除前自动备份，免打扰设置不受影响\n- 说明：操作前请先彻底退出微信；重新下发的时间由微信服务器决定，不一定立刻恢复",
+          "beta": false
+        },
+        {
           "version": "2.0.5",
           "buildVersion": "1",
           "date": "2026-12-16T08:43:18Z",
@@ -2882,11 +2912,11 @@
         "privacy": {}
       },
       "sourceURL": "https://github.com/huami1314/wclab",
-      "version": "2.0.5",
-      "versionDate": "2026-12-16T08:43:18Z",
-      "versionDescription": "- 修复：显式声明非空 `UILaunchScreen` 与 `UIApplicationSceneManifest`，防止部分签名工具重签后偶发全面屏上下黑边问题",
-      "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v2.0.5/WCLab_2.0.5.ipa",
-      "size": 1152643
+      "version": "2.0.6",
+      "versionDate": "2026-12-31T08:22:18Z",
+      "versionDescription": "- 新增：实验配置里的「恢复官方配置」——灰度改乱后，一键删除微信下发的实验缓存，让微信重新拉取；删除前自动备份，免打扰设置不受影响\n- 说明：操作前请先彻底退出微信；重新下发的时间由微信服务器决定，不一定立刻恢复",
+      "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v2.0.6/WCLab_2.0.6.ipa",
+      "size": 1164982
     },
     {
       "name": "Relay",
