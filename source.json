@@ -9,10 +9,10 @@
   "tintColor": "1F6FEB",
   "featuredApps": [
     "local.iluxb/alxa",
+    "local.pxx917144686/app",
     "local.coflyn/mori",
     "local.oilycn/gnoix",
-    "local.mikasa-san/samae",
-    "local.pxx917144686/app"
+    "local.mikasa-san/samae"
   ],
   "apps": [
     {
@@ -240,6 +240,16 @@
       "tintColor": "1F6FEB",
       "category": "other",
       "versions": [
+        {
+          "version": "3.4.0",
+          "buildVersion": "1",
+          "date": "2027-01-01T07:40:02Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.4.0/APP_3.4.0.ipa",
+          "size": 69461021,
+          "sha256": "194ff54be75fd7e7b6a12f0671aa6851d6754c900aa26090136ee2eb6ccfb25b",
+          "localizedDescription": "```js\r\n\r\n1.新增：搜索页-搜索结果-显示：版本更新内容+文件大小\r\n\r\n```\r\n<img width=\"1320\" height=\"2357\" alt=\"image\" src=\"https://github.com/user-attachments/assets/dd96127c-cb58-496e-bdfb-c0967641f9d2\" />\r\n<img width=\"1320\" height=\"2720\" alt=\"image\" src=\"https://github.com/user-attachments/assets/d8fa3f80-9802-4c34-badd-f5ab39c5ba93\" />\r\n<img width=\"1320\" height=\"2728\" alt=\"image\" src=\"https://github.com/user-attachments/assets/cc4c2d5b-8bc7-4284-89d1-6120a6b54299\" />",
+          "beta": false
+        },
         {
           "version": "3.3.9",
           "buildVersion": "1",
@@ -529,16 +539,6 @@
           "sha256": "c5dbe460852767aa62a228da3f39a04d50cabef6289044a1136fc2ffda7dc859",
           "localizedDescription": "## 大白话：Unlicense 许可证——你用、改、卖，换命名，你开心就好！\r\n```js\r\n\r\n1.下载：重写分段下载的功能。（速度自动均衡。选项为 8/16/32 ，避免选错了。）\r\n\r\n2.灵动岛的动画：下载页面，删除操作“吸入灵动岛”效果\r\n\r\n3.TF页面：进入页面避免闪现登录界面+登录过期，自动重新认证；\r\n\r\n```\r\n\r\n<img width=\"1320\" height=\"2726\" alt=\"image\" src=\"https://github.com/user-attachments/assets/0b0aa5bd-7ed9-4b76-bdd6-f226086b2f3b\" />",
           "beta": false
-        },
-        {
-          "version": "3.1.0",
-          "buildVersion": "1",
-          "date": "2026-12-08T18:20:22Z",
-          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.1.0/APP_3.1.0.ipa",
-          "size": 68041200,
-          "sha256": "24d3709978ff364e14eb06d27f5e5738b68e23122087868c3c5c4408cc40237a",
-          "localizedDescription": "```js\r\n\r\n1.改进：进入和弹出灵动岛UI效果\r\n2.改进：签名页-签名历史，多选\r\n\r\n```",
-          "beta": false
         }
       ],
       "appPermissions": {
@@ -546,11 +546,11 @@
         "privacy": {}
       },
       "sourceURL": "https://github.com/pxx917144686/app",
-      "version": "3.3.9",
-      "versionDate": "2026-12-31T08:32:46Z",
-      "versionDescription": "```js\r\n\r\n1.修改：找了找 bug\r\n2.改进：Rust下载器，修改了lib.rs文件\r\n\r\n```",
-      "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.3.9/APP_3.3.9.ipa",
-      "size": 69424428
+      "version": "3.4.0",
+      "versionDate": "2027-01-01T07:40:02Z",
+      "versionDescription": "```js\r\n\r\n1.新增：搜索页-搜索结果-显示：版本更新内容+文件大小\r\n\r\n```\r\n<img width=\"1320\" height=\"2357\" alt=\"image\" src=\"https://github.com/user-attachments/assets/dd96127c-cb58-496e-bdfb-c0967641f9d2\" />\r\n<img width=\"1320\" height=\"2720\" alt=\"image\" src=\"https://github.com/user-attachments/assets/d8fa3f80-9802-4c34-badd-f5ab39c5ba93\" />\r\n<img width=\"1320\" height=\"2728\" alt=\"image\" src=\"https://github.com/user-attachments/assets/cc4c2d5b-8bc7-4284-89d1-6120a6b54299\" />",
+      "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.4.0/APP_3.4.0.ipa",
+      "size": 69461021
     },
     {
       "name": "AirBeep",
