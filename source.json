@@ -2282,7 +2282,7 @@
       "developerName": "yangjiiii",
       "subtitle": "iOS 17.0-27.3 sandbox escape!",
       "localizedDescription": "iOS 17.0-27.3 sandbox escape!",
-      "iconURL": "https://github.com/yangjiiii.png?size=256",
+      "iconURL": "https://raw.githubusercontent.com/iLuxb/Alxa/main/client/ios/AltBridge/Assets.xcassets/AppIcon.appiconset/icon-light.png",
       "tintColor": "1F6FEB",
       "category": "other",
       "versions": [
@@ -3936,7 +3936,7 @@
       "developerName": "a54731037",
       "subtitle": "红果果 · iOS 26 液态玻璃短剧客户端",
       "localizedDescription": "红果果 · iOS 26 液态玻璃短剧客户端",
-      "iconURL": "https://github.com/a54731037.png?size=256",
+      "iconURL": "https://raw.githubusercontent.com/iLuxb/Alxa/main/icons/a54731037-hg-ios-1.3.81.png",
       "tintColor": "1F6FEB",
       "category": "other",
       "versions": [
@@ -4258,10 +4258,20 @@
       "developerName": "pcgger",
       "subtitle": "ALink Apps+ install packages (iOS). https://alinkgram.com/apps/plus/",
       "localizedDescription": "ALink Apps+ install packages (iOS). https://alinkgram.com/apps/plus/",
-      "iconURL": "https://github.com/pcgger.png?size=256",
+      "iconURL": "https://raw.githubusercontent.com/iLuxb/Alxa/main/icons/pcgger-alink-apps-plus-1.4.9.png",
       "tintColor": "1F6FEB",
       "category": "other",
       "versions": [
+        {
+          "version": "1.4.9",
+          "buildVersion": "375",
+          "date": "2027-01-02T15:33:18Z",
+          "downloadURL": "https://github.com/pcgger/alink-apps-plus/releases/download/v1.4.9-build375/ALink-Apps-Plus-1.4.9-build375.ipa",
+          "size": 579640983,
+          "sha256": "74ee856a67f356e3f8687d4301089cfcdd2912abd2015117eb9381b91bb55445",
+          "localizedDescription": "## ALink Apps+ 1.4.9 (Build 375)\n\n- **slots 引擎 16 KiB 子页映射与 sys_mmap 规范加固**：修复 Darwin 宿主对 64 KiB 槽内 16 KiB 局部重映射偶发 EINVAL（重置目标子页单次重试并保留错误码），在 sys_mmap 入口按 Linux 语义规范化虚拟对象/非常规文件描述符及 off_t 溢出检查，100% 保持抖音双引擎预编译与 512 GiB 槽表基线。\n- **Android 16 sensitive_content_protection_service 与系统服务非空集合契约**：AlinkHome 新增 sensitive_content_protection_service 消除 ViewRootImpl 报错；Absent 反射补齐所有 ParceledListSlice/List/Map/Bundle/数组方法的非空返回契约及 usb.registerForDisplayPortEvents/usb.getDeviceList；同步加固 BluetoothBridge 非空序列化与 ARM32/64 Netlink \recvfrom 来源地址/短缓冲区写回。\n- **usual 引擎 Arena 前台驱逐与 guards 探针加固**：前台应用切换驱逐期间延后全局 sys.alink.trim 防止误杀后台系统进程；guards 单步探针失败时显式清除 MDSCR_EL1.SS 并完整回收线程与 Mach 端口；ARM64 非对齐 PC 按架构优先级先触发 SIGBUS/BUS_ADRALN。\n- **SHA-256**：`74ee856a67f356e3f8687d4301089cfcdd2912abd2015117eb9381b91bb55445`",
+          "beta": false
+        },
         {
           "version": "1.4.9",
           "buildVersion": "374",
@@ -4551,16 +4561,6 @@
           "sha256": "a55b8daf451f5510d3d9bde450ab3d6b74c2047ad5cb16472d7d9210bd74a0f6",
           "localizedDescription": "ALink Apps+ 1.2.5, build 253. See https://alinkgram.com/apps/plus/",
           "beta": false
-        },
-        {
-          "version": "1.2.4",
-          "buildVersion": "252",
-          "date": "2026-12-13T15:51:28Z",
-          "downloadURL": "https://github.com/pcgger/alink-apps-plus/releases/download/v1.2.4-build252/ALink-Apps-Plus-1.2.4-build252.ipa",
-          "size": 578911077,
-          "sha256": "23859468c19d485c7cd6a7d720ea83d57ef30106cb7d4db7fc7fe72102880c0c",
-          "localizedDescription": "ALink Apps+ 1.2.4, build 252. See https://alinkgram.com/apps/plus/",
-          "beta": false
         }
       ],
       "appPermissions": {
@@ -4569,10 +4569,10 @@
       },
       "sourceURL": "https://github.com/pcgger/alink-apps-plus",
       "version": "1.4.9",
-      "versionDate": "2027-01-02T14:48:35Z",
-      "versionDescription": "## ALink Apps+ 1.4.9 (Build 374)\n\n- **App-Scoped Bluetooth / BLE Feature Parity**: Projects `android.hardware.bluetooth` and `android.hardware.bluetooth_le` cleanly to third-party apps (`UID >= 10000`) across Android 16 `ApplicationSharedMemory` (`SystemFeaturesCache` on `bindApplication`) and `IPackageManager` (`hasSystemFeature` / `getSystemAvailableFeatures`) while keeping `alink_hardware.xml` free of `bluetooth_le` / `uwb` (zero `RangingService` boot risk).\n- **Android 16 Binder Freezer**: Implements `BINDER_FREEZE`, `BINDER_GET_FROZEN_INFO`, `BR_FROZEN_REPLY`, and frozen oneway queueing/unfreeze delivery, eliminating `ActivityManager: Unable to freeze binder` exceptions.\n- **Linux 5.15 Kernel Virtual Endpoints**: Adds standard read-only `/proc/net/psched`, `/proc/wakelocks`, `/sys/power/state`, `/sys/power/wakeup_count`, and `/sys/kernel/wakeup_reasons/last_resume_reason`.\n- **Full Parity**: 100% instruction-level parity with Build 366 dual-engine `ALDC0008` / `vmem` / `ubfx14` tables, retaining Build 373 Netlink dispatch fix, Build 372 telemetry/boot fixes, and Wave 1–3 fixes.",
-      "downloadURL": "https://github.com/pcgger/alink-apps-plus/releases/download/v1.4.9-build374/ALink-Apps-Plus-1.4.9-build374.ipa",
-      "size": 579634693
+      "versionDate": "2027-01-02T15:33:18Z",
+      "versionDescription": "## ALink Apps+ 1.4.9 (Build 375)\n\n- **slots 引擎 16 KiB 子页映射与 sys_mmap 规范加固**：修复 Darwin 宿主对 64 KiB 槽内 16 KiB 局部重映射偶发 EINVAL（重置目标子页单次重试并保留错误码），在 sys_mmap 入口按 Linux 语义规范化虚拟对象/非常规文件描述符及 off_t 溢出检查，100% 保持抖音双引擎预编译与 512 GiB 槽表基线。\n- **Android 16 sensitive_content_protection_service 与系统服务非空集合契约**：AlinkHome 新增 sensitive_content_protection_service 消除 ViewRootImpl 报错；Absent 反射补齐所有 ParceledListSlice/List/Map/Bundle/数组方法的非空返回契约及 usb.registerForDisplayPortEvents/usb.getDeviceList；同步加固 BluetoothBridge 非空序列化与 ARM32/64 Netlink \recvfrom 来源地址/短缓冲区写回。\n- **usual 引擎 Arena 前台驱逐与 guards 探针加固**：前台应用切换驱逐期间延后全局 sys.alink.trim 防止误杀后台系统进程；guards 单步探针失败时显式清除 MDSCR_EL1.SS 并完整回收线程与 Mach 端口；ARM64 非对齐 PC 按架构优先级先触发 SIGBUS/BUS_ADRALN。\n- **SHA-256**：`74ee856a67f356e3f8687d4301089cfcdd2912abd2015117eb9381b91bb55445`",
+      "downloadURL": "https://github.com/pcgger/alink-apps-plus/releases/download/v1.4.9-build375/ALink-Apps-Plus-1.4.9-build375.ipa",
+      "size": 579640983
     },
     {
       "name": "Husk",
@@ -5608,7 +5608,7 @@
       "developerName": "34306",
       "subtitle": "FilzaJailed27, support iOS 17.0-26.0.1 & 27.0-27.2.1. This repo open source the tweak inject into the Filza iPA (5.0.1)",
       "localizedDescription": "FilzaJailed27, support iOS 17.0-26.0.1 & 27.0-27.2.1. This repo open source the tweak inject into the Filza iPA (5.0.1)",
-      "iconURL": "https://github.com/34306.png?size=256",
+      "iconURL": "https://raw.githubusercontent.com/iLuxb/Alxa/main/icons/34306-filzajailed27-3.9.1.png",
       "tintColor": "1F6FEB",
       "category": "other",
       "versions": [
