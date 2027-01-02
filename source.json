@@ -9,8 +9,8 @@
   "tintColor": "1F6FEB",
   "featuredApps": [
     "local.iluxb/alxa",
-    "local.mikasa-san/samae",
     "local.pcgger/alink-apps-plus",
+    "local.mikasa-san/samae",
     "local.34306/jinsb",
     "local.ping-2o/lara-f2"
   ],
@@ -4264,6 +4264,16 @@
       "versions": [
         {
           "version": "1.4.9",
+          "buildVersion": "372",
+          "date": "2027-01-02T13:07:35Z",
+          "downloadURL": "https://github.com/pcgger/alink-apps-plus/releases/download/v1.4.9-build372/ALink-Apps-Plus-1.4.9-build372.ipa",
+          "size": 579637635,
+          "sha256": "c0063796847e3dfb059ffc3cbce436ba51d67ed92c6d7e253a879ad9e3465819",
+          "localizedDescription": "ALink Apps+ 1.4.9, build 372. Fixes Android 16 boot halt (RangingService) and restores consent-gated live diagnostics telemetry while keeping all Wave 1-3 compatibility fixes. See https://alinkgram.com/apps/plus/",
+          "beta": false
+        },
+        {
+          "version": "1.4.9",
           "buildVersion": "371",
           "date": "2027-01-02T11:19:56Z",
           "downloadURL": "https://github.com/pcgger/alink-apps-plus/releases/download/v1.4.9-build371/ALink-Apps-Plus-1.4.9-build371.ipa",
@@ -4551,16 +4561,6 @@
           "sha256": "fd3e5e4732169db6a65922c2695b5c32fc4b95950111ec327a88ceb9bc38527c",
           "localizedDescription": "ALink Apps+ 1.2.3, build 250. See https://alinkgram.com/apps/plus/",
           "beta": false
-        },
-        {
-          "version": "1.2.2",
-          "buildVersion": "248",
-          "date": "2026-12-11T15:52:50Z",
-          "downloadURL": "https://github.com/pcgger/alink-apps-plus/releases/download/v1.2.2-build248/ALink-Apps-Plus-1.2.2-build248.ipa",
-          "size": 579214562,
-          "sha256": "2963749e583d6ed206950b09b86dca05ad97e565cdce47f0bcebd428387ea4f2",
-          "localizedDescription": "ALink Apps+ 1.2.2, build 248. See https://alinkgram.com/apps/plus/",
-          "beta": false
         }
       ],
       "appPermissions": {
@@ -4569,10 +4569,10 @@
       },
       "sourceURL": "https://github.com/pcgger/alink-apps-plus",
       "version": "1.4.9",
-      "versionDate": "2027-01-02T11:19:56Z",
-      "versionDescription": "## ALink Apps+ 1.4.9 (Build 371)\n\n### What's New\n- **AudioQueue Stability (Top #9)**: Expanded AudioQueue ring buffer & pending limit from 16 to 48 (64-bit atomic mask) with an 800 ms cold-start grace window and high-watermark noise absorption to eliminate `non-zero let go` audio drops and crackles.\n- **TUN Netstack Teardown UAF Fix (Top #12)**: Serialized `tun0` socket closure and slot reclamation onto `tun_netstack_loop` with explicit `closing` state, active/TIME_WAIT PCB sweeping, null-safe callback guards, and a 500 ms `run_over()` timed wait—eliminating `host fault during system call -1` in lwIP TCP input.\n- **AOT Fallback & Real Linux ARM64 NX Fault Delivery (Top #14 & #17)**: Added single-instruction decode fallback on `aot_part_enter` failure, 8 MiB emergency `code_parts_shed` under cache pressure, and authentic Linux ARM64 `SIGSEGV (SEGV_ACCERR)` / `SIGBUS (BUS_ADRALN)` delivery (with 8-hit loop guard) to prevent `control left the program` and `servicemanager` exits.\n- **Write-Trap Step Server Hardening (Top #16)**: Expanded `step_table` to 4096 entries with full-table compaction retry, added `ARM_EXCEPTION_STATE64.__far` fallback, and lowered `step_wanted` fast-ease threshold to 4 retries.\n- **Linux Kernel-Compatible SHA-256 `fs-verity` (Top #18)**: Implemented byte-compatible SHA-256 Merkle-tree `fs-verity` (4 KiB blocks, 256 B descriptor, 64 B padded salted hashing, APFS/Linux xattr + 256-slot LRU) across `FS_IOC_{ENABLE,MEASURE,READ}_VERITY`, `FS_IOC_{GET,SET}FLAGS`, and `statx` `STATX_ATTR_VERITY`.\n- **Host FD Ceiling & `EMFILE` Recovery (Top #19)**: Binary-searched iOS `RLIMIT_NOFILE` up to 10,240 (+2,048 host FDs), fixed accurate `-EMFILE` propagation, and added `host_fd_reclaim()` retry across host-FD allocation paths.\n\n### Verification\n- File: `ALink-Apps-Plus-1.4.9-build371.ipa`\n- Size: `579640444` bytes\n- SHA-256: `5135374d5d3810cd5b70354e39ceadc430e18eb77b8fac4286a3551401e15fd5`\n- Binary `__TEXT,__text` SHA-256: `a9480e3c6929d750919b2cd639fbbe05af1ac1fb1ec6b54521b231f3dafbcea4`\n- Dual-Engine Parity: `engine_prebuilt_audit.py audit-binary --ref Build366` PASS (zero `ALDC0008` regression)",
-      "downloadURL": "https://github.com/pcgger/alink-apps-plus/releases/download/v1.4.9-build371/ALink-Apps-Plus-1.4.9-build371.ipa",
-      "size": 579640444
+      "versionDate": "2027-01-02T13:07:35Z",
+      "versionDescription": "ALink Apps+ 1.4.9, build 372. Fixes Android 16 boot halt (RangingService) and restores consent-gated live diagnostics telemetry while keeping all Wave 1-3 compatibility fixes. See https://alinkgram.com/apps/plus/",
+      "downloadURL": "https://github.com/pcgger/alink-apps-plus/releases/download/v1.4.9-build372/ALink-Apps-Plus-1.4.9-build372.ipa",
+      "size": 579637635
     },
     {
       "name": "Husk",
