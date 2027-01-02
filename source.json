@@ -9,8 +9,8 @@
   "tintColor": "1F6FEB",
   "featuredApps": [
     "local.iluxb/alxa",
-    "local.ping-2o/lara-f2",
     "local.pcgger/alink-apps-plus",
+    "local.ping-2o/lara-f2",
     "local.zongruichd-rd/iosmony",
     "local.mikasa-san/samae"
   ],
@@ -47,7 +47,7 @@
       "size": 1019275
     },
     {
-      "name": "AlohaMusic",
+      "name": "Aloha",
       "bundleIdentifier": "local.iskyjie/alohamusic",
       "developerName": "iskyjie",
       "subtitle": "Aloha — iOS 音乐播放器：映匣的音乐目录 + Coda 的沉浸界面。来源与账号、网盘与服务器、桌面小组件、iPhone Duo 适配。",
@@ -829,7 +829,7 @@
       "size": 11253583
     },
     {
-      "name": "Erosion-CN",
+      "name": "Erosion",
       "bundleIdentifier": "local.kianuni/erosion-cn",
       "developerName": "kianuni",
       "subtitle": "iOS / iPadOS 国行 Apple 智能、eSIM 与 MobileGestalt 系统配置工具箱（中英双语 · 防白苹果安全加固版） | Bootloop-Safe iOS / iPadOS MobileGestalt, Apple Intelligence & eSIM Toolbox (EN/ZH)",
@@ -1765,7 +1765,7 @@
       "size": 3355627
     },
     {
-      "name": "helix",
+      "name": "Helix",
       "bundleIdentifier": "local.e5n97/helix",
       "developerName": "e5n97",
       "subtitle": "A console-style home for the iOS games and apps you run on iPhone and iPad: cartridges, Play Together with friends, built-in JIT and controller support everywhere. Built on LiveContainer.",
@@ -1901,7 +1901,7 @@
       "size": 21014918
     },
     {
-      "name": "ipadn",
+      "name": "iPadn",
       "bundleIdentifier": "local.mengangs/ipadn",
       "developerName": "mengangs",
       "subtitle": "iOS App Store IPA downloader & installer (GPL-2.0). Public repo archived at v2.3.5; v2.3.6+ updates & source via Afdian (afdian.com/a/mengangs) & @ipadn_bot; announcements: t.me/ipadn_official",
@@ -2277,7 +2277,7 @@
       "size": 4534295
     },
     {
-      "name": "blobswap",
+      "name": "hotd0g",
       "bundleIdentifier": "local.yangjiiii/blobswap",
       "developerName": "yangjiiii",
       "subtitle": "iOS 17.0-27.3 sandbox escape!",
@@ -2491,7 +2491,7 @@
       "size": 5053770
     },
     {
-      "name": "SysMetricMeasurement",
+      "name": "MeasurementPoC",
       "bundleIdentifier": "local.abooodix0/sysmetricmeasurement",
       "developerName": "abooodix0",
       "subtitle": "CocoaTop-inspired iOS process monitor with live CPU and RAM readings and trace-based process details.",
@@ -2765,7 +2765,7 @@
       "size": 2342454
     },
     {
-      "name": "placard",
+      "name": "Placard",
       "bundleIdentifier": "local.linkpass888/placard",
       "developerName": "linkpass888",
       "subtitle": "PosterBoard wallpapers for iOS 18+, with hotd0g and worse_query sandbox escapes",
@@ -3283,7 +3283,7 @@
       "size": 7318542
     },
     {
-      "name": "tamio",
+      "name": "Tamio",
       "bundleIdentifier": "local.zxfccmm4/tamio",
       "developerName": "zxfccmm4",
       "subtitle": "Native iOS/iPadOS & macOS SSH client with Ghostty terminal, live telemetry charts, SFTP, iCloud sync, and AI Fleet Assistant (forked from missuo/tamio)",
@@ -3899,7 +3899,7 @@
       "size": 7142403
     },
     {
-      "name": "mloc",
+      "name": "MLoc",
       "bundleIdentifier": "local.huami1314/mloc",
       "developerName": "huami1314",
       "subtitle": "Device location spoofing via the CVE-2026-114015 gs-loc MITM. Based on wloc-ios.",
@@ -3931,7 +3931,7 @@
       "size": 4095886
     },
     {
-      "name": "HG-ios",
+      "name": "红果果",
       "bundleIdentifier": "local.a54731037/hg-ios",
       "developerName": "a54731037",
       "subtitle": "红果果 · iOS 26 液态玻璃短剧客户端",
@@ -4253,7 +4253,7 @@
       "size": 11162793
     },
     {
-      "name": "alink-apps-plus",
+      "name": "ALink Apps+",
       "bundleIdentifier": "local.pcgger/alink-apps-plus",
       "developerName": "pcgger",
       "subtitle": "ALink Apps+ install packages (iOS). https://alinkgram.com/apps/plus/",
@@ -4262,6 +4262,16 @@
       "tintColor": "1F6FEB",
       "category": "other",
       "versions": [
+        {
+          "version": "1.4.9",
+          "buildVersion": "376",
+          "date": "2027-01-02T16:34:55Z",
+          "downloadURL": "https://github.com/pcgger/alink-apps-plus/releases/download/v1.4.9-build376/ALink-Apps-Plus-1.4.9-build376.ipa",
+          "size": 579645538,
+          "sha256": "498dece787dcad1a09b54a175e16ab22607d3e67fa3fbc857ebda1f64b6dc0a0",
+          "localizedDescription": "### ALink Apps+ 1.4.9 (Build 376) — Wave 6 Real-Device BLE & nRF Connect Full Parity\n\n- **Root-caused & fixed `PackageManager.hasSystemFeature(FEATURE_BLUETOOTH_LE)` for third-party apps (e.g. `nRF Connect`)**: Aligned `ApplicationSharedMemory` `SystemFeaturesCache` patching with Android 16's signed 32-bit `String.hashCode()` `ArraySet` layout (`android.hardware.bluetooth` = slot 55 / `0xec`, `android.hardware.bluetooth_le` = slot 102 / `0x1a8`) while keeping `alink_hardware.xml` free of `bluetooth`/`bluetooth_le`/`uwb` so `system_server` never triggers `RangingService` boot crashes.\n- **Full Android 16 `BluetoothLeScanner` & `IBluetoothGatt` real-device parity**:\n  - Enabled offloaded filtering, batch scanning (`onBatchScanResults` + `flushPendingBatchResults`), hardware track filters (`16`), and `CALLBACK_TYPE_FIRST_MATCH` / `CALLBACK_TYPE_MATCH_LOST` (`onFoundOrLost`) so `nRF Connect` and Nordic Scanner Compat Library work out of the box.\n  - Upgraded `ScanResult` connectable legacy `eventType` to standard BLE HCI `ADV_IND` (`0x13`) and prepended standard BLE AD Flags (`0x01 = 0x06`) plus overflow/solicited service UUIDs in `HyperOSBluetooth.swift`, with sticky scan recovery across CoreBluetooth `.resetting`.\n  - Fixed Android 16 `IBluetoothGatt.beginReliableWrite(BluetoothDevice, AttributionSource)` ABI and implemented `leConnectionUpdate` & `subrateModeRequest`.\n- **Integrity**: Official dual-engine build (`rt` + `rt-slots`) verified 100% byte-for-byte against Build 366 AOT/tables (`audit-binary --ref Build366` PASS), `AlinkHome.apk` `comp=0 mod4=0`, 0 `embedded.mobileprovision`.\n\nSHA-256 (`ALink-Apps-Plus-1.4.9-build376.ipa`): `498dece787dcad1a09b54a175e16ab22607d3e67fa3fbc857ebda1f64b6dc0a0`",
+          "beta": false
+        },
         {
           "version": "1.4.9",
           "buildVersion": "375",
@@ -4551,16 +4561,6 @@
           "sha256": "0aea74390eaf87bd851e94779df102d183307ac1a0fb86ac81c249a7c1ab3774",
           "localizedDescription": "ALink Apps+ 1.2.6, build 255. https://alinkgram.com/apps/plus/",
           "beta": false
-        },
-        {
-          "version": "1.2.5",
-          "buildVersion": "253",
-          "date": "2026-12-14T16:08:38Z",
-          "downloadURL": "https://github.com/pcgger/alink-apps-plus/releases/download/v1.2.5-build253/ALink-Apps-Plus-1.2.5-build253.ipa",
-          "size": 578974874,
-          "sha256": "a55b8daf451f5510d3d9bde450ab3d6b74c2047ad5cb16472d7d9210bd74a0f6",
-          "localizedDescription": "ALink Apps+ 1.2.5, build 253. See https://alinkgram.com/apps/plus/",
-          "beta": false
         }
       ],
       "appPermissions": {
@@ -4569,10 +4569,10 @@
       },
       "sourceURL": "https://github.com/pcgger/alink-apps-plus",
       "version": "1.4.9",
-      "versionDate": "2027-01-02T15:33:18Z",
-      "versionDescription": "## ALink Apps+ 1.4.9 (Build 375)\n\n- **slots 引擎 16 KiB 子页映射与 sys_mmap 规范加固**：修复 Darwin 宿主对 64 KiB 槽内 16 KiB 局部重映射偶发 EINVAL（重置目标子页单次重试并保留错误码），在 sys_mmap 入口按 Linux 语义规范化虚拟对象/非常规文件描述符及 off_t 溢出检查，100% 保持抖音双引擎预编译与 512 GiB 槽表基线。\n- **Android 16 sensitive_content_protection_service 与系统服务非空集合契约**：AlinkHome 新增 sensitive_content_protection_service 消除 ViewRootImpl 报错；Absent 反射补齐所有 ParceledListSlice/List/Map/Bundle/数组方法的非空返回契约及 usb.registerForDisplayPortEvents/usb.getDeviceList；同步加固 BluetoothBridge 非空序列化与 ARM32/64 Netlink \recvfrom 来源地址/短缓冲区写回。\n- **usual 引擎 Arena 前台驱逐与 guards 探针加固**：前台应用切换驱逐期间延后全局 sys.alink.trim 防止误杀后台系统进程；guards 单步探针失败时显式清除 MDSCR_EL1.SS 并完整回收线程与 Mach 端口；ARM64 非对齐 PC 按架构优先级先触发 SIGBUS/BUS_ADRALN。\n- **SHA-256**：`74ee856a67f356e3f8687d4301089cfcdd2912abd2015117eb9381b91bb55445`",
-      "downloadURL": "https://github.com/pcgger/alink-apps-plus/releases/download/v1.4.9-build375/ALink-Apps-Plus-1.4.9-build375.ipa",
-      "size": 579640983
+      "versionDate": "2027-01-02T16:34:55Z",
+      "versionDescription": "### ALink Apps+ 1.4.9 (Build 376) — Wave 6 Real-Device BLE & nRF Connect Full Parity\n\n- **Root-caused & fixed `PackageManager.hasSystemFeature(FEATURE_BLUETOOTH_LE)` for third-party apps (e.g. `nRF Connect`)**: Aligned `ApplicationSharedMemory` `SystemFeaturesCache` patching with Android 16's signed 32-bit `String.hashCode()` `ArraySet` layout (`android.hardware.bluetooth` = slot 55 / `0xec`, `android.hardware.bluetooth_le` = slot 102 / `0x1a8`) while keeping `alink_hardware.xml` free of `bluetooth`/`bluetooth_le`/`uwb` so `system_server` never triggers `RangingService` boot crashes.\n- **Full Android 16 `BluetoothLeScanner` & `IBluetoothGatt` real-device parity**:\n  - Enabled offloaded filtering, batch scanning (`onBatchScanResults` + `flushPendingBatchResults`), hardware track filters (`16`), and `CALLBACK_TYPE_FIRST_MATCH` / `CALLBACK_TYPE_MATCH_LOST` (`onFoundOrLost`) so `nRF Connect` and Nordic Scanner Compat Library work out of the box.\n  - Upgraded `ScanResult` connectable legacy `eventType` to standard BLE HCI `ADV_IND` (`0x13`) and prepended standard BLE AD Flags (`0x01 = 0x06`) plus overflow/solicited service UUIDs in `HyperOSBluetooth.swift`, with sticky scan recovery across CoreBluetooth `.resetting`.\n  - Fixed Android 16 `IBluetoothGatt.beginReliableWrite(BluetoothDevice, AttributionSource)` ABI and implemented `leConnectionUpdate` & `subrateModeRequest`.\n- **Integrity**: Official dual-engine build (`rt` + `rt-slots`) verified 100% byte-for-byte against Build 366 AOT/tables (`audit-binary --ref Build366` PASS), `AlinkHome.apk` `comp=0 mod4=0`, 0 `embedded.mobileprovision`.\n\nSHA-256 (`ALink-Apps-Plus-1.4.9-build376.ipa`): `498dece787dcad1a09b54a175e16ab22607d3e67fa3fbc857ebda1f64b6dc0a0`",
+      "downloadURL": "https://github.com/pcgger/alink-apps-plus/releases/download/v1.4.9-build376/ALink-Apps-Plus-1.4.9-build376.ipa",
+      "size": 579645538
     },
     {
       "name": "Husk",
@@ -5451,7 +5451,7 @@
       "size": 17649881
     },
     {
-      "name": "orca-ios",
+      "name": "Orca iOS",
       "bundleIdentifier": "local.huami1314/orca-ios",
       "developerName": "huami1314",
       "subtitle": "Community-maintained iPhone client for Orca",
@@ -5603,7 +5603,7 @@
       "size": 20966216
     },
     {
-      "name": "FilzaJailed27",
+      "name": "Filza",
       "bundleIdentifier": "local.34306/filzajailed27",
       "developerName": "34306",
       "subtitle": "FilzaJailed27, support iOS 17.0-26.0.1 & 27.0-27.2.1. This repo open source the tweak inject into the Filza iPA (5.0.1)",
@@ -5897,7 +5897,7 @@
       "size": 8297361
     },
     {
-      "name": "CardAtlas",
+      "name": "卡面图鉴",
       "bundleIdentifier": "local.zxfccmm4/cardatlas",
       "developerName": "zxfccmm4",
       "subtitle": "Native SwiftUI iOS catalog for 13,194 Apple Wallet card designs with built-in Wallet card skinning via WQ Files (GPL-3.0-or-later)",
@@ -6343,7 +6343,7 @@
       "size": 87150500
     },
     {
-      "name": "freeside",
+      "name": "Freeside",
       "bundleIdentifier": "local.enzoreael/freeside",
       "developerName": "enzoreael",
       "subtitle": "On-device IPA signer and installer for iPhone, powered by lara-f2 / lara-nonce",
@@ -6395,7 +6395,7 @@
       "size": 8600553
     },
     {
-      "name": "Cyanide-terminus",
+      "name": "Cyanide Terminus",
       "bundleIdentifier": "local.kolbicz/cyanide-terminus",
       "developerName": "kolbicz",
       "subtitle": "Cyanide 2.0, powered by Terminus. An open-source tweak runner and system customization toolkit for iOS 27.0-27.2.1, featuring SpringBoard tweaks, theming and advanced system utilities without requiring a jailbreak.",

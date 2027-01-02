@@ -1,0 +1,126 @@
+{
+  "version": 1,
+  "names": {
+    "34306/filzajailed27@3.9.1": {
+      "name": "Filza"
+    },
+    "34306/jinsb@2.7.0": {
+      "name": "jinsb"
+    },
+    "a54731037/hg-ios@1.3.81": {
+      "name": "红果果"
+    },
+    "abooodix0/sysmetricmeasurement@0.1.0": {
+      "name": "MeasurementPoC"
+    },
+    "coflyn/mori@4.10.1": {
+      "name": "Mori"
+    },
+    "copymuse/ireloc@1.1.0": {
+      "name": "iReloc"
+    },
+    "d1ngtalk/iap2loc@0.2.5": {
+      "name": "iap2loc"
+    },
+    "e5n97/helix@3.0.3": {
+      "name": "Helix"
+    },
+    "enzoreael/freeside@1.0.2": {
+      "name": "Freeside"
+    },
+    "gideonsenku/relay@1.0.1": {
+      "name": "Relay"
+    },
+    "huami1314/awe@1.1.2": {
+      "name": "Awe"
+    },
+    "huami1314/facet@0.4.12": {
+      "name": "Facet"
+    },
+    "huami1314/gestaltx@1.2.4": {
+      "name": "GestaltX"
+    },
+    "huami1314/mloc@1.4": {
+      "name": "MLoc"
+    },
+    "huami1314/orca-ios@0.2.1": {
+      "name": "Orca iOS"
+    },
+    "iiranlin/catloc@1.0.0": {
+      "name": "CatLoc"
+    },
+    "iluxb/alxa@2.13.4": {
+      "name": "Alxa"
+    },
+    "iskyjie/alohamusic@2.27.0101": {
+      "name": "Aloha"
+    },
+    "kianuni/erosion-cn@1.0.19": {
+      "name": "Erosion"
+    },
+    "kolbicz/cyanide-terminus@beta-12": {
+      "name": "Cyanide Terminus"
+    },
+    "leviidev/husk@3.5.1": {
+      "name": "Husk"
+    },
+    "linkpass888/airbeep@3.0.8": {
+      "name": "AirBeep"
+    },
+    "linkpass888/fila@0.9.0": {
+      "name": "Fila"
+    },
+    "linkpass888/placard@2.1.0": {
+      "name": "Placard"
+    },
+    "mengangs/ipadn@2.3.5": {
+      "name": "iPadn"
+    },
+    "mikasa-san/samae@3.9.13": {
+      "name": "Samae"
+    },
+    "naivetomcat/hotcards@1.4.0": {
+      "name": "HotCards"
+    },
+    "oilycn/gnoix@1.3.44": {
+      "name": "Gnoix"
+    },
+    "pcgger/alink-apps-plus@1.4.9": {
+      "name": "ALink Apps+"
+    },
+    "ping-2o/lara-f2@2.2.4": {
+      "name": "lara-f2"
+    },
+    "pxx917144686/app@3.4.1": {
+      "name": "APP"
+    },
+    "resistanceto/miniwatts@1.9.0": {
+      "name": "MiniWatts"
+    },
+    "sngxpro3/getipa@1.5.9": {
+      "name": "Getipa"
+    },
+    "soci-art/3ufpsync-ios@1.1.0": {
+      "name": "3uFPSync-iOS"
+    },
+    "suversal/wrappin@1.0.30": {
+      "name": "WrapPin"
+    },
+    "wow-caicai/coda@0.1.7": {
+      "name": "Coda"
+    },
+    "yangjiiii/blobswap@1.2": {
+      "name": "hotd0g",
+      "noIcon": true
+    },
+    "zongruichd-rd/iosmony@0.3.0": {
+      "name": "iOSmony"
+    },
+    "zxfccmm4/cardatlas@1.0.1": {
+      "name": "卡面图鉴"
+    },
+    "zxfccmm4/tamio@1.1.3": {
+      "name": "Tamio"
+    }
+  }
+}
