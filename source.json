@@ -9,10 +9,10 @@
   "tintColor": "1F6FEB",
   "featuredApps": [
     "local.iluxb/alxa",
+    "local.34306/jinsb",
     "local.pcgger/alink-apps-plus",
     "local.ping-2o/lara-f2",
-    "local.pxx917144686/app",
-    "local.mikasa-san/samae"
+    "local.pxx917144686/app"
   ],
   "apps": [
     {
@@ -4264,6 +4264,16 @@
       "versions": [
         {
           "version": "1.4.9",
+          "buildVersion": "370",
+          "date": "2027-01-02T10:21:23Z",
+          "downloadURL": "https://github.com/pcgger/alink-apps-plus/releases/download/v1.4.9-build370/ALink-Apps-Plus-1.4.9-build370.ipa",
+          "size": 579620996,
+          "sha256": "c4e1bd8a2bea9926af3c58ba795d725bde560de7d270a2420af43e51df14618d",
+          "localizedDescription": "## ALink Apps+ 1.4.9 (Build 370)\n\n### What's New\n- **Multithreaded EGL & Background Stability**: Eliminated Unity/SDL/GGELUA cross-thread `EGL_BAD_ACCESS (0x3002)` / `EGL_BAD_SURFACE (0x300d)` → `EGL_BAD_MATCH (0x3009)` errors with thread-aware surface selection and bounded retry; added non-blocking background `eglMakeCurrent(0,0)` unbinding to prevent `ReferenceQueueDaemon` / `HardwareRenderer` 10s watchdog timeouts.\n- **Media Storage Readiness (ScanGate)**: Gated early-boot media scans on `external_primary` mount readiness + `ACTION_MEDIA_MOUNTED` flush to eliminate `MediaProvider: Volume external_primary not found`.\n- **Low 4 GiB VA Fragmentation & Fork Stability**: Switched low-window allocation to best-fit with fragmentation-aware far-VA spilling, reserved far space above `system_server`, compacted far-region placement, and reclaimed empty far units prior to `fork`.\n- **Guard Page Trap Reduction**: Lowered non-firm trap easing to 256 for named allocator/ring-buffer VMAs (e.g. Google Maps `filament::CircularBuffer`, Hermes `hades-segment`) while preserving unnamed stack guard semantics.\n- **Includes Build 369 Hotfix**: Enforced uncompressed 4-byte-aligned `resources.arsc` and `classes.dex` in `AlinkHome.apk` (plus full Android 16 Bluetooth stack & `NETLINK_SOCK_DIAG`).\n\n### Verification\n- File: `ALink-Apps-Plus-1.4.9-build370.ipa`\n- Size: `579620996` bytes\n- SHA-256: `c4e1bd8a2bea9926af3c58ba795d725bde560de7d270a2420af43e51df14618d`\n- Binary `__TEXT,__text` SHA-256: `9ea544983dc96fe61120c5cd4a3cd58bec2b1e352e8e2c22a0434d059c169716`",
+          "beta": false
+        },
+        {
+          "version": "1.4.9",
           "buildVersion": "369",
           "date": "2027-01-02T09:19:54Z",
           "downloadURL": "https://github.com/pcgger/alink-apps-plus/releases/download/v1.4.9-build369/ALink-Apps-Plus-1.4.9-build369.ipa",
@@ -4551,16 +4561,6 @@
           "sha256": "1be0ba9b60b2b5164e8b64e1080f354b20ba749193b0edd22162bdf35aefb385",
           "localizedDescription": "ALink Apps+ 1.2.1, build 247. See https://alinkgram.com/apps/plus/",
           "beta": false
-        },
-        {
-          "version": "1.2.0",
-          "buildVersion": "246",
-          "date": "2026-12-11T06:46:33Z",
-          "downloadURL": "https://github.com/pcgger/alink-apps-plus/releases/download/v1.2.0-build246/ALink-Apps-Plus-1.2.0-build246.ipa",
-          "size": 579207556,
-          "sha256": "4d1c4f08e32f5923048f232ce22d0b77244366c9bedbcfb176963c4679737064",
-          "localizedDescription": "ALink Apps+ 1.2.0, build 246. See https://alinkgram.com/apps/plus/",
-          "beta": false
         }
       ],
       "appPermissions": {
@@ -4569,10 +4569,10 @@
       },
       "sourceURL": "https://github.com/pcgger/alink-apps-plus",
       "version": "1.4.9",
-      "versionDate": "2027-01-02T09:19:54Z",
-      "versionDescription": "## ALink Apps+ 1.4.9 (Build 369)\n\n### Core Fixes\n- **Android 16 Full Bluetooth Stack Overhaul**: Fixed dual-ABI Bluetooth binder/service bridge, advertising/scanning, bonding broadcasts, BLE GATT, UART/L2CAP compatibility, and \u0007link_hardware.xml feature declarations.\n- **Engine Compatibility**: Fixed NETLINK_SOCK_DIAG routing and stat/statx \tv_nsec normalization.\n- **Hotfix (2027-01-02)**: Repacked AlinkHome.apk with uncompressed 4-byte-aligned \resources.arsc & classes.dex (ZIP_STORED), fixing Android 16 boot hang (正在启动android…).\n\n### Verification\n- File: `ALink-Apps-Plus-1.4.9-build369.ipa`\n- Size: `579617845` bytes\n- SHA-256: `24bbf1cea6a49b9d66ced2ba9a3b1c3b0fc2c447fb58c45c75bdafbd151e1ec9`\n- Binary `__TEXT,__text` SHA-256: `2b4147ffdda2d40f4870fbfab79bc0e7c073a285a47ac179226aaa756648ba79`",
-      "downloadURL": "https://github.com/pcgger/alink-apps-plus/releases/download/v1.4.9-build369/ALink-Apps-Plus-1.4.9-build369.ipa",
-      "size": 579617845
+      "versionDate": "2027-01-02T10:21:23Z",
+      "versionDescription": "## ALink Apps+ 1.4.9 (Build 370)\n\n### What's New\n- **Multithreaded EGL & Background Stability**: Eliminated Unity/SDL/GGELUA cross-thread `EGL_BAD_ACCESS (0x3002)` / `EGL_BAD_SURFACE (0x300d)` → `EGL_BAD_MATCH (0x3009)` errors with thread-aware surface selection and bounded retry; added non-blocking background `eglMakeCurrent(0,0)` unbinding to prevent `ReferenceQueueDaemon` / `HardwareRenderer` 10s watchdog timeouts.\n- **Media Storage Readiness (ScanGate)**: Gated early-boot media scans on `external_primary` mount readiness + `ACTION_MEDIA_MOUNTED` flush to eliminate `MediaProvider: Volume external_primary not found`.\n- **Low 4 GiB VA Fragmentation & Fork Stability**: Switched low-window allocation to best-fit with fragmentation-aware far-VA spilling, reserved far space above `system_server`, compacted far-region placement, and reclaimed empty far units prior to `fork`.\n- **Guard Page Trap Reduction**: Lowered non-firm trap easing to 256 for named allocator/ring-buffer VMAs (e.g. Google Maps `filament::CircularBuffer`, Hermes `hades-segment`) while preserving unnamed stack guard semantics.\n- **Includes Build 369 Hotfix**: Enforced uncompressed 4-byte-aligned `resources.arsc` and `classes.dex` in `AlinkHome.apk` (plus full Android 16 Bluetooth stack & `NETLINK_SOCK_DIAG`).\n\n### Verification\n- File: `ALink-Apps-Plus-1.4.9-build370.ipa`\n- Size: `579620996` bytes\n- SHA-256: `c4e1bd8a2bea9926af3c58ba795d725bde560de7d270a2420af43e51df14618d`\n- Binary `__TEXT,__text` SHA-256: `9ea544983dc96fe61120c5cd4a3cd58bec2b1e352e8e2c22a0434d059c169716`",
+      "downloadURL": "https://github.com/pcgger/alink-apps-plus/releases/download/v1.4.9-build370/ALink-Apps-Plus-1.4.9-build370.ipa",
+      "size": 579620996
     },
     {
       "name": "Husk",
@@ -5929,6 +5929,16 @@
       "category": "other",
       "versions": [
         {
+          "version": "2.7.0",
+          "buildVersion": "1",
+          "date": "2027-01-02T10:24:28Z",
+          "downloadURL": "https://github.com/34306/jinsb/releases/download/2.7.0/jinsb.ipa",
+          "size": 6046494,
+          "sha256": "a5b367decdc5200188dce352573f4608b6ce6b6a1377c5a6f6ea1e39dcf3163b",
+          "localizedDescription": "- Keyboard: tweaks for the keyboard no longer end its process after some seconds (#167). They run in jinsb again, so jinsb has to stay open for them.\n- SpringBoard no longer crashes when ClipLog is switched off after its list was open (#145). The kernel panic in that report is not fixed: its cause is not known yet.\n- ClipLog: \"Always allow\" also answers the question of the app you paste into (#119).\n- Updating a tweak that is switched off leaves it off (#166).\n- Apps that come with iOS are refused before anything is done to them (#162).\n- A start in the background gives up in time and tries again (#163).\n- Respring asks SpringBoard to end when tweaks run (#134).\n- `setPref()` also works for scripts that stay without jinsb (#139). Scripts over 192 KB can stay, too (#146).\n- Up to 10 apps at once, and a closed app can be entered again (#132).\n- Build 24A8428 (iPhone 18 line, preinstalled 27.0) uses the kernelcache of 24A437. jinsb compares the kernel version first and stops if it is another one (#127, #164).\n- Developers: tweaks for a source can be written in Logos, see `source_template`.\n\nTested on iPhone Duo, iOS 27.1: injection, a keyboard tweak for two minutes and after closing jinsb, ClipLog switched off with its list open, updating a tweak that is off, Messages refused, respring, setPref, a large script, a Logos tweak.\nNot tested: other devices, build 24A8428, respring on iPad, ClipLog's paste question and the background start on a phone.",
+          "beta": false
+        },
+        {
           "version": "2.6.0",
           "buildVersion": "1",
           "date": "2027-01-01T09:00:08Z",
@@ -6217,16 +6227,6 @@
           "sha256": "17af768e02f855dbf0f0380b3d35103555463aeb89b6de3eb167bde48f4226ae",
           "localizedDescription": "iOS 27.0 - 27.2.1. One file for every device.\n\n**Fixed since 1.0.4**\n- \"thread port ... leads to ... - not a thread\" on the iPad Air 5 (M1, #20): the app expected a kernel thread at a 16-byte aligned address; they are 8-byte aligned. If the check still fails the message now carries what is needed to see why.\n\n**Confirmed by users**: iPhone 16 Pro and 16 Pro Max (27.2.1), iPhone 15 Pro Max, iPhone 14 Pro (27.0.1), iPhone 11 Pro.\n\n**Open**: the phone froze after Inject with 1.0.3 on an iPhone 15 and once on an iPhone 15 Pro Max (27.0.1; #2, #10); the same 15 Pro Max later injected fine with only Cylinder switched on. Which tweak was on at the freeze is not known yet. If a phone freezes, switch 2nd, NetHUD and MilkyWay off in the Tweaks tab before the next Inject, and please say which were on.\n\n**Tested** here on an iPhone Duo with iOS 27.1 only. The iPad fix has not run on an iPad.\n\n`jinsb.ipa` is an unsigned Debug build from `2c14440`; sign it with a tool that keeps both slices of the binary. The unsigned file itself was not installed on a device.",
           "beta": false
-        },
-        {
-          "version": "1.0.4",
-          "buildVersion": "1",
-          "date": "2026-12-30T16:40:15Z",
-          "downloadURL": "https://github.com/34306/jinsb/releases/download/1.0.4/jinsb.ipa",
-          "size": 2793031,
-          "sha256": "42b57c7e60751a33412ef5d52225d00cd85404ca6522945c2df5c6d9139c8c7a",
-          "localizedDescription": "iOS 27.0 - 27.2.1. One file for every device.\n\n**Fixed since 1.0.3**\n- \"SpringBoard thread list (1 regular threads)\" (#19): right after a respring SpringBoard has short-lived threads among its first ones, and Inject gave up after 30 seconds of waiting for them to go. It now waits up to a minute and says so; a thread that still stays is stepped over. **After a respring, wait a little before you tap Inject.**\n\n**Confirmed by users on 1.0.3**: iPhone 16 Pro and 16 Pro Max (27.2.1), iPhone 14 Pro (27.0.1), iPhone 11 Pro.\n\n**Open**: two reports of the phone freezing after Inject with 1.0.3 (iPhone 15 and iPhone 15 Pro Max, 27.0.1; #2, #10). Not understood yet. If that happens, please send `jinsb_log.txt` from the app's folder in the Files app after the restart.\n\n**Tested** here on an iPhone Duo with iOS 27.1 only, including an Inject shortly after a respring. The longer wait itself did not come up in that run.\n\n`jinsb.ipa` is an unsigned Debug build from `d2d76f5`; sign it with a tool that keeps both slices of the binary. The unsigned file itself was not installed on a device.",
-          "beta": false
         }
       ],
       "appPermissions": {
@@ -6234,11 +6234,11 @@
         "privacy": {}
       },
       "sourceURL": "https://github.com/34306/jinsb",
-      "version": "2.6.0",
-      "versionDate": "2027-01-01T09:00:08Z",
-      "versionDescription": "- Large sources work: a source list may now be up to 64 MB (8 MB before, sources with several hundred tweaks failed with \"the file is too large\").\n- Search: all sources, one source, and the installed tweaks. It looks at name, author, section and description.\n- Long lists load their icons in the background and read installed tweaks less often.\n- A source whose `repo.json` has a mistake now says what is wrong and where.\n\nTested on iPhone Duo, iOS 27.1: a source with 450 tweaks (160 KB and 23 MB lists), installing from it, the three searches, injection.\nNot tested: other devices.",
-      "downloadURL": "https://github.com/34306/jinsb/releases/download/2.6.0/jinsb.ipa",
-      "size": 4102203
+      "version": "2.7.0",
+      "versionDate": "2027-01-02T10:24:28Z",
+      "versionDescription": "- Keyboard: tweaks for the keyboard no longer end its process after some seconds (#167). They run in jinsb again, so jinsb has to stay open for them.\n- SpringBoard no longer crashes when ClipLog is switched off after its list was open (#145). The kernel panic in that report is not fixed: its cause is not known yet.\n- ClipLog: \"Always allow\" also answers the question of the app you paste into (#119).\n- Updating a tweak that is switched off leaves it off (#166).\n- Apps that come with iOS are refused before anything is done to them (#162).\n- A start in the background gives up in time and tries again (#163).\n- Respring asks SpringBoard to end when tweaks run (#134).\n- `setPref()` also works for scripts that stay without jinsb (#139). Scripts over 192 KB can stay, too (#146).\n- Up to 10 apps at once, and a closed app can be entered again (#132).\n- Build 24A8428 (iPhone 18 line, preinstalled 27.0) uses the kernelcache of 24A437. jinsb compares the kernel version first and stops if it is another one (#127, #164).\n- Developers: tweaks for a source can be written in Logos, see `source_template`.\n\nTested on iPhone Duo, iOS 27.1: injection, a keyboard tweak for two minutes and after closing jinsb, ClipLog switched off with its list open, updating a tweak that is off, Messages refused, respring, setPref, a large script, a Logos tweak.\nNot tested: other devices, build 24A8428, respring on iPad, ClipLog's paste question and the background start on a phone.",
+      "downloadURL": "https://github.com/34306/jinsb/releases/download/2.7.0/jinsb.ipa",
+      "size": 6046494
     },
     {
       "name": "iOSmony",
