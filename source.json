@@ -10,9 +10,9 @@
   "featuredApps": [
     "local.iluxb/alxa",
     "local.ping-2o/lara-f2",
+    "local.pxx917144686/app",
     "local.pcgger/alink-apps-plus",
-    "local.mikasa-san/samae",
-    "local.enzoreael/freeside"
+    "local.mikasa-san/samae"
   ],
   "apps": [
     {
@@ -240,6 +240,16 @@
       "tintColor": "1F6FEB",
       "category": "other",
       "versions": [
+        {
+          "version": "3.4.1",
+          "buildVersion": "1",
+          "date": "2027-01-02T07:21:00Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.4.1/APP_3.4.1.ipa",
+          "size": 69492440,
+          "sha256": "b169ffb3c9d976068701a9e39b2308c62e44e110501b90b2d5ef4d369d320efa",
+          "localizedDescription": "## Apple 2027-01-01 新规则，登录接口直接拒绝所有携带序列号 C02000000000 的请求，返回 -20970 \r\n\r\n```js\r\n1.修复：Apple ID 登录\r\n2.修复：TF页下载ipa，在下载页面，出现界面显示问题\r\n3.新增：TF页-历史Build，更新内容，三行显示 与“更多”按钮\r\n```\r\n\r\n\r\n<img width=\"445\" height=\"874\" alt=\"image\" src=\"https://github.com/user-attachments/assets/1704a121-dbe4-49d6-a96f-5ac413ce8d21\" />\r\n<img width=\"449\" height=\"885\" alt=\"image\" src=\"https://github.com/user-attachments/assets/b947954f-c084-4c03-b590-13499a23e47d\" />\r\n\r\n<img width=\"445\" height=\"874\" alt=\"image\" src=\"https://github.com/user-attachments/assets/ec85e533-f679-4542-a36d-415d5d956b55\" />",
+          "beta": false
+        },
         {
           "version": "3.4.0",
           "buildVersion": "1",
@@ -529,16 +539,6 @@
           "sha256": "b881d8a8e1fe0c33b031a3beb307af8e95a8323d02e682483ca3538dbb4efc23",
           "localizedDescription": "```js\r\n\r\n1.整体：改进底层设计，参考TG iOS源代码\r\n\r\n2.下载页：改进UI\r\n\r\n3.签名页：改进UI\r\n\r\n```\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/ddadba7f-8ad1-4802-a183-20004ca80ef8\" />\r\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/7d42dd29-9332-44c9-97e8-21deafc59af9\" />",
           "beta": false
-        },
-        {
-          "version": "3.1.1",
-          "buildVersion": "1",
-          "date": "2026-12-09T19:58:44Z",
-          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.1.1/APP_3.1.1.ipa",
-          "size": 68125948,
-          "sha256": "c5dbe460852767aa62a228da3f39a04d50cabef6289044a1136fc2ffda7dc859",
-          "localizedDescription": "## 大白话：Unlicense 许可证——你用、改、卖，换命名，你开心就好！\r\n```js\r\n\r\n1.下载：重写分段下载的功能。（速度自动均衡。选项为 8/16/32 ，避免选错了。）\r\n\r\n2.灵动岛的动画：下载页面，删除操作“吸入灵动岛”效果\r\n\r\n3.TF页面：进入页面避免闪现登录界面+登录过期，自动重新认证；\r\n\r\n```\r\n\r\n<img width=\"1320\" height=\"2726\" alt=\"image\" src=\"https://github.com/user-attachments/assets/0b0aa5bd-7ed9-4b76-bdd6-f226086b2f3b\" />",
-          "beta": false
         }
       ],
       "appPermissions": {
@@ -546,11 +546,11 @@
         "privacy": {}
       },
       "sourceURL": "https://github.com/pxx917144686/app",
-      "version": "3.4.0",
-      "versionDate": "2027-01-01T07:40:02Z",
-      "versionDescription": "```js\r\n\r\n1.新增：搜索页-搜索结果-显示：版本更新内容+文件大小\r\n\r\n```\r\n<img width=\"1320\" height=\"2357\" alt=\"image\" src=\"https://github.com/user-attachments/assets/dd96127c-cb58-496e-bdfb-c0967641f9d2\" />\r\n<img width=\"1320\" height=\"2720\" alt=\"image\" src=\"https://github.com/user-attachments/assets/d8fa3f80-9802-4c34-badd-f5ab39c5ba93\" />\r\n<img width=\"1320\" height=\"2728\" alt=\"image\" src=\"https://github.com/user-attachments/assets/cc4c2d5b-8bc7-4284-89d1-6120a6b54299\" />",
-      "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.4.0/APP_3.4.0.ipa",
-      "size": 69461021
+      "version": "3.4.1",
+      "versionDate": "2027-01-02T07:21:00Z",
+      "versionDescription": "## Apple 2027-01-01 新规则，登录接口直接拒绝所有携带序列号 C02000000000 的请求，返回 -20970 \r\n\r\n```js\r\n1.修复：Apple ID 登录\r\n2.修复：TF页下载ipa，在下载页面，出现界面显示问题\r\n3.新增：TF页-历史Build，更新内容，三行显示 与“更多”按钮\r\n```\r\n\r\n\r\n<img width=\"445\" height=\"874\" alt=\"image\" src=\"https://github.com/user-attachments/assets/1704a121-dbe4-49d6-a96f-5ac413ce8d21\" />\r\n<img width=\"449\" height=\"885\" alt=\"image\" src=\"https://github.com/user-attachments/assets/b947954f-c084-4c03-b590-13499a23e47d\" />\r\n\r\n<img width=\"445\" height=\"874\" alt=\"image\" src=\"https://github.com/user-attachments/assets/ec85e533-f679-4542-a36d-415d5d956b55\" />",
+      "downloadURL": "https://github.com/pxx917144686/APP/releases/download/3.4.1/APP_3.4.1.ipa",
+      "size": 69492440
     },
     {
       "name": "AirBeep",
@@ -5159,6 +5159,16 @@
       "category": "other",
       "versions": [
         {
+          "version": "2.1.1",
+          "buildVersion": "1",
+          "date": "2027-01-02T07:21:45Z",
+          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v2.1.1/lara-f2.ipa",
+          "size": 16170693,
+          "sha256": "f17924978090ddc7fd6103ad1bcb25c3b1e6e5d30f17ba1e85ece6661f68a061",
+          "localizedDescription": "# lara-f2 v2.1.1\n\nFull release on `main` (not a pre-release). Version 2.1.1, build 54.\n\n## What changed\n\n### jinsb credit\n- Added **jinsb (34306)** to app Credits (`CreditsView.swift`) with a link to\n  https://github.com/34306, credited for the **jinsb 2.1.1 runtime ported to\n  the Tweaks tab (PR #310)**.\n- Added `lara/jinsb/NOTICE_jinsb.txt`, credited 34306 in `lara/jinsb/README.md`\n  and the README Credits & licenses section, and updated the in-app license\n  notice text. All existing credits/licenses (Cyanide, Fluidity,\n  Cylinder-Reborn/Cylinder, Terminus, Lua, Ping-2o, etc.) are preserved.\n\n### RemoteCall fix on non-MTE 39-bit devices (iPhone 16e / 24A435)\n- Root cause: the v2.1.0 Cyanide beta-13 port treated two valid zero-valued\n  signed-profile offsets as \"missing\": `remote_call.ipc_entry_object = 0`\n  (`ipc_entry.ie_object` is the first field on XNU) and\n  `remote_call.thread_ro_owner = 0` (`thread_ro.owner` is offset 0). On\n  iPhone17,5/24A435 this made `rc_task_get_ipc_port_object` return 0 during\n  RemoteCall init (dummy/self thread port resolution failed), and would also\n  fail-closed the live layout resolver.\n- Fixed both profile checks to accept zero where zero is a valid field offset\n  while still requiring non-zero container/stride offsets. No hardcoded\n  offsets were added; the fix is profile-driven and keeps the 42-bit/MTE path\n  intact (`entryObjectOff == 0` is now accepted for all profiles, MTE pointer/\n  SMR tag preservation remains gated by signed `va_layout.preserve_tag` +\n  `tag_mask`).\n\n## On-device verification (iPhone17,5, iOS 27.0 RC 24A435, 39-bit non-MTE)\n\nSigned development build with the fix, launched via `devicectl`:\n- `-rctest -rctarget SpringBoard`:\n  - `[rctest] RemoteCall init OK lastInitError=none`\n  - `[rctest] remote getpid ret=0x25 (37) target_pid=37 match=1`\n  - remote `mmap` + `remote_write64`/`remoteRead64` round-trip match=1\n  - synthetic worker parked, original SpringBoard thread restored\n  - `[rctest] result=0`; `SOCKET_CARRIER DEINIT PASS reads=13686 writes=70\n    queue_restored=1`; exit 0; no panic/hang.\n- `-lifetest -lifetestnsbar`:\n  - sealed template catalog verified; `SOCKET_CARRIER ACTIVE`; Terminus\n    runtime retained; full `[selftest] ... PASS` / `[selftest] done`;\n    `libkrw selftest rc=0`.\n  - `[lifetest] rcinit=1`, `[lifetest] remote getpid=37` (SpringBoard pid 37).\n  - `nsbar apply=1 update=1 stop=1`; `SOCKET_CARRIER DEINIT PASS reads=38926\n    writes=1037 queue_restored=1`; exit 0; no panic/hang.\n\n## Verification\n\n- Release `iphoneos` build (unsigned, `lara.xcodeproj`/scheme `lara`):\n  **BUILD SUCCEEDED**, version 2.1.1 (54).\n- Built binary markers: removed legacy tweak marker = 0, literal `\\n` = 0, no\n  kernelcache download/fetch/fetchkcache strings, 18 sealed Terminus template\n  families, credits/licenses/notices intact including jinsb.\n- `git diff --check` clean.\n\n## Caveats\n\n- 42-bit/MTE hardware (A19/A20/iPhone18,x/19,x) is still unavailable locally;\n  the 42-bit/MTE KRW + RemoteCall path remains compile/static verified only.\n  The device test above covers the owner's 39-bit non-MTE iPhone 16e 24A435.\n\n## SHA-256\n\n`f17924978090ddc7fd6103ad1bcb25c3b1e6e5d30f17ba1e85ece6661f68a061  lara-f2.ipa`",
+          "beta": false
+        },
+        {
           "version": "2.1.0",
           "buildVersion": "1",
           "date": "2027-01-02T06:54:16Z",
@@ -5407,16 +5417,6 @@
           "sha256": "390d9d4e5d11b7d0853600769130b5a1c6da3b0ea2a53692b383abe45451dfa9",
           "localizedDescription": "# lara-f2 v1.0.22\n\nSlide-pin false-vote fix for issue #56 (iPhone13,4 / 24A5390f, A14/H11 subtype 4).\n\n## Changes\n- **Full low-VA address check in slide-pin voting**: `krw_vote_leak_word()` now requires\n  the leaked qword to match the full low-VA address `candidate_va + slide` (39-bit classic\n  / 42-bit wide, ignoring PAC/MTE top bits), not just the low 36 bits. Previously every\n  qword in leaked pages was voted on low 36 bits only, so arbitrary user/data qwords could\n  align all profile candidates at a false slide after tens of seconds (issue #56:\n  24A5390f accepted 0xf7640000 mask=0xf with 28 hits while the real candidate lr3 was\n  dominating 0xf0618000 with >1000 hits at mask=0x8).\n- **Partial-mask dominant fallback with calibration**: the existing timeout-only strong\n  fallback (best >= 8*min_hits, >=8*min_ratio*second, second*16 <= best) can accept a\n  dominant single-candidate slide; `krw_init` still verifies the kernel Mach-O magic at\n  static/fileset bases and fails closed on mismatch. This lets a build whose profile has\n  extra/unreachable candidate LRs (24A5390f kext 10.16.2) pin via its real LR and calibrate.\n- Profile `slide_pin` now parses and stores each candidate's full `va` alongside `low36`;\n  no hardcoded offsets or compat gates. Retains v1.0.21 RemoteCall/lifecycle changes.\n\n## Profile/CI findings (issue #56)\n- Served `iPhone13,4/24A5390f` profile (`kernel f62b2609…`) is for AppleH11ANEInterface\n  **10.16.2** (older than 24A446 10.19.6); `ane_template` probe correctly shifted\n  `store.offset` 0x1f20→0x1f10, `read.delta28` 0xffffe180→0xffffe190, `final_offset`\n  0x1f28→0x1f18, and `read_post_object_link_offset` 0x2710→0x2700.\n- The leak log shows only candidate `ane_sel0_lr3` (0xfffffff0089eabe8) producing the\n  dominant true slide (0xf0618000, >1000 hits); lr0/lr1/lr2 never dominate, consistent with\n  those pattern matches not being on the sel0 call path in 10.16.2. CI should re-validate\n  24A5390f slide_pin candidates / relax `min_distinct`/`require_all` for that beta kext.\n  lara v1.0.22 handles the partial candidate set safely via the calibrated timeout fallback.\n\n## Verification\n- Build `** BUILD SUCCEEDED **`, version 1.0.22 (23); markers: `slide provisional\n  (calibration verifies)`=1, `h13 native templates selected`=1, `clone compile arch=`=1,\n  `forceclone`=0, literal `\\n`=0.\n- 24A435 cold `-lifetest` on v1.0.22: `slide pinned 0x4203c000 loops=9 hits=90 mask=0xf\n  second=0`, `cal out80=0x100000cfef18ecf C=0x39400`, selftest kread/kwrite PASS,\n  `rcinit=1`, `remote getpid=37`, `SOCKET_CARRIER DEINIT PASS reads=9784 writes=58\n  queue_restored=1`, teardown done. No 24A435 regression.\n- **iPhone13,4/24A5390f not retested on hardware here**; expected retest result is a\n  timeout/strong fallback to slide 0xf0618000 followed by calibration PASS. Profile\n  candidate validation remains with CI.\n\n## Assets\n- `lara-f2.ipa` — development-signed IPA (`com.example.calk1.lara`, 1.0.22 (23)).\n- `lara-f2.ipa.sha256` — SHA-256 `390d9d4e5d11b7d0853600769130b5a1c6da3b0ea2a53692b383abe45451dfa9`.\n\nRe-sign with your own team/bundle id for other devices. Use only on hardware you own or are\nexplicitly authorized to test. Data-only kernel R/W; no RO/SPTM writes, no kcall, no persistence.",
           "beta": false
-        },
-        {
-          "version": "1.0.21",
-          "buildVersion": "1",
-          "date": "2026-12-27T09:20:32Z",
-          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.21/lara-f2.ipa",
-          "size": 6718017,
-          "sha256": "32d3f97507faa67f3b6f7a55f4dcb4e39059e68c1af20e9f244363a287c63722",
-          "localizedDescription": "# lara-f2 v1.0.21\n\nRemoteCall target selection / profile thread-offset fix (issue #51) and a lifecycle\nteardown mitigation for respring/background black-screen reports (#45, #43, #55).\n\n## Changes\n- **RemoteCall thread offsets (issue #51)**: `RemoteCall.m` no longer hardcodes the\n  thread `CpuDatap` pointer offset (`0x1b8`); it uses signed-profile\n  `extra_db_offsets.thread_machine_CpuDatap` (0x1b8 on 24A435, 0x1b0 on\n  A14/24A446). Target-thread selection now prefers the active-on-CPU thread with a\n  valid kstack even if the hardcoded state slot is wrong, then runnable threads,\n  then any thread with a valid kstack. This fixes `no usable target thread` on\n  iPhone13,2/24A446 (issue #51).\n- **Lifecycle mitigation (issues #45, #43, #55)**: transient scene `.inactive`\n  (app switcher, Control Center, respring transition) no longer tears down kernel\n  state or forces a foreground re-init. Real `.background` teardown now requests an\n  iOS background-task assertion and waits up to 8 s so cleanupQueue can finish\n  RemoteCall destroy + socket carrier restore before suspension. This is a\n  mitigation only; the app black-screen/frozen-after-respring/reopen issue is\n  **not fully fixed or verified** — see Known issues in README/report 142.\n- Retains v1.0.20 h13/h12 clone compile/load fix, v1.0.19 slide-pin fix, and\n  v1.0.18 native h13 templates. No hardcoded offsets/compat gates; no SPTM/AMFI.\n\n## Verification\n- Build `** BUILD SUCCEEDED **`, version 1.0.21 (22); markers: `scene inactive\n  (state preserved)`=1, `h13 native templates selected`=1, `clone compile arch=`=1,\n  `forceclone`=0, literal `\\n`=0.\n- 24A435 `-lifetest`: exploit success, selftest PASS, RemoteCall init on\n  SpringBoard, `remote getpid=578`, teardown done, `SOCKET_CARRIER DEINIT PASS\n  reads=9892 writes=58 queue_restored=1`.\n- **Known open issue, not verified fixed**: the app black screen/freeze after respring or\n  reopen (#45/#43/#55) remains open. On the 24A435 test device a later launch attempt was\n  confounded by a dev-signing trust error (`FBSOpenApplicationErrorDomain error 3 /\n  RequestDenied`); no new panic file was produced. Workaround: reboot and re-sign/trust the\n  provisioning profile. The v1.0.21 lifecycle change is a mitigation only.\n- Unverified: #51 retest on iPhone13,2/24A446, #47/#56 h13 retest, #52/#54 iPad\n  panic fix (not implemented), #34/#57 wide-VA tag panics.\n\n## Assets\n- `lara-f2.ipa` — development-signed IPA (com.example.calk1.lara, 1.0.21 (22)).\n- `lara-f2.ipa.sha256` — SHA-256 `32d3f97507faa67f3b6f7a55f4dcb4e39059e68c1af20e9f244363a287c63722`.\n\nRe-sign with your own team/bundle id for other devices. Use only on hardware you own or are\nexplicitly authorized to test. Data-only kernel R/W; no RO/SPTM writes, no kcall, no persistence.",
-          "beta": false
         }
       ],
       "appPermissions": {
@@ -5424,11 +5424,11 @@
         "privacy": {}
       },
       "sourceURL": "https://github.com/ping-2o/lara-f2",
-      "version": "2.1.0",
-      "versionDate": "2027-01-02T06:54:16Z",
-      "versionDescription": "# lara-f2 v2.1.0\n\nFull release on `main` (not a pre-release). Version 2.1.0, build 53.\n\nThis is the first full release that merges the Terminus-only branch and the\nCyanide-terminus beta-12/beta-13 42-bit/MTE port into `main`.\n\n## What changed\n\n### Terminus-only merged into main\n- Merged `terminus-only` (`f17cb1a`: v2.0.1–v2.0.4-terminus + PR #294\n  Glass Control) into `main` (`389e7ee`, v1.1.3). All 39-bit classic F2/23-op\n  templates, profile-driven socket carrier, H12/H13 clone transport and\n  lifecycle/UI/glass/tweaks are now on `main`.\n- 39-bit classic and non-MTE behavior preserved (profile `va_layout.preserve_tag`\n  off keeps canonical pointers).\n\n### PRs merged into main\n- PR #310 — `feat: port jinsb 2.1.1 runtime to Tweaks tab`\n- PR #281 — `fix(3app): remove free-profile marker through containermanagerd`\n  (base retargeted from `terminus-only` to `main` before merge)\n- PR #305 — `Fix zh-Hans and zh-Hant Localizable.strings parsing`\n\n### Cyanide-terminus beta-12/beta-13 42-bit/MTE KRW + RemoteCall port\nSource: `kolbicz/Cyanide-terminus` `beta-13-changes` (`8ad6a5a`) and\n`beta-12` (`8106509`), adapted to lara-f2's signed `terminus_port` profile\n(no machine/build tables, no kernelcache download/fetch, missing fields fail\nclosed):\n- `83bec90` — MTE-tagged physical aperture VAs + skip empty PTOV slots\n  (32-bit PTOV page/live counts; malformed slots non-match).\n- `25efc42` + `710d458` — settle, unconditionally repair and verify the bulk\n  primary pointer after freeze; restore global bulk cache pointers on\n  pre-prime and teardown failure (`restorePending`).\n- `23fb7d4` — recognize unkeyed ANE `0x10004` post-store rejects without\n  re-storing.\n- `e9b243d` + `e9bed98` — bound shared-cache slide scan to the MTE task\n  allocation (`task+0x6d8`); never adopt unprobeable static slide hints on MTE.\n- `7c9842c` — batch live-resolver reads (thread/thread_ro snapshot, block\n  slide window).\n- `51da4c5` — detect PAC on arm64e.x1 (subtype 12) and mask\n  `CPU_SUBTYPE_MASK`.\n- RemoteCall uses profile-driven `TRRCDecodeSMRPointer`/pointer helpers and\n  signed `terminus_port` IPC/exception offsets; MTE tag preservation is gated\n  by signed `va_layout.preserve_tag` + `tag_mask`.\n- Provenance/license notices preserved: `PROVENANCE_Cyanide_beta13.md`,\n  `NOTICE_Terminus.txt`, AGPL-3.0 + Terminus GPL-3.0 licenses and credits.\n- Removed dead kernelcache cache-path helpers and stale UI/localization text\n  that referred to fetching kernelcache offsets.\n\n## Verification\n\n- Release `iphoneos` build (unsigned, `lara.xcodeproj`/scheme `lara`):\n  **BUILD SUCCEEDED**, version 2.1.0 (53).\n- Built binary markers: `removed-tweak-name` = 0, literal `\\n` = 0, no kernelcache\n  download/fetch/fetchkcache strings, 18 sealed Terminus template families,\n  credits/licenses/notices intact.\n- `git diff --check` clean.\n\n## Caveats\n\n- 42-bit/MTE hardware (A19/A20/iPhone18,x/19,x) was not available locally:\n  the ported 42-bit/MTE KRW + RemoteCall paths are compile/static verified\n  only. 24A435 (iPhone17,5, 39-bit non-MTE) was not re-tested for this\n  release; existing 39-bit classic path is preserved in code.\n- The repository project is `lara.xcodeproj` (scheme `lara`), not\n  `DirtySlide.xcodeproj`.\n\n## SHA-256\n\n`c4b9f770546eb513f3506702594137cd9f9c7af026b0f9d0c65d701ff3877c95  lara-f2.ipa`",
-      "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v2.1.0/lara-f2.ipa",
-      "size": 16170466
+      "version": "2.1.1",
+      "versionDate": "2027-01-02T07:21:45Z",
+      "versionDescription": "# lara-f2 v2.1.1\n\nFull release on `main` (not a pre-release). Version 2.1.1, build 54.\n\n## What changed\n\n### jinsb credit\n- Added **jinsb (34306)** to app Credits (`CreditsView.swift`) with a link to\n  https://github.com/34306, credited for the **jinsb 2.1.1 runtime ported to\n  the Tweaks tab (PR #310)**.\n- Added `lara/jinsb/NOTICE_jinsb.txt`, credited 34306 in `lara/jinsb/README.md`\n  and the README Credits & licenses section, and updated the in-app license\n  notice text. All existing credits/licenses (Cyanide, Fluidity,\n  Cylinder-Reborn/Cylinder, Terminus, Lua, Ping-2o, etc.) are preserved.\n\n### RemoteCall fix on non-MTE 39-bit devices (iPhone 16e / 24A435)\n- Root cause: the v2.1.0 Cyanide beta-13 port treated two valid zero-valued\n  signed-profile offsets as \"missing\": `remote_call.ipc_entry_object = 0`\n  (`ipc_entry.ie_object` is the first field on XNU) and\n  `remote_call.thread_ro_owner = 0` (`thread_ro.owner` is offset 0). On\n  iPhone17,5/24A435 this made `rc_task_get_ipc_port_object` return 0 during\n  RemoteCall init (dummy/self thread port resolution failed), and would also\n  fail-closed the live layout resolver.\n- Fixed both profile checks to accept zero where zero is a valid field offset\n  while still requiring non-zero container/stride offsets. No hardcoded\n  offsets were added; the fix is profile-driven and keeps the 42-bit/MTE path\n  intact (`entryObjectOff == 0` is now accepted for all profiles, MTE pointer/\n  SMR tag preservation remains gated by signed `va_layout.preserve_tag` +\n  `tag_mask`).\n\n## On-device verification (iPhone17,5, iOS 27.0 RC 24A435, 39-bit non-MTE)\n\nSigned development build with the fix, launched via `devicectl`:\n- `-rctest -rctarget SpringBoard`:\n  - `[rctest] RemoteCall init OK lastInitError=none`\n  - `[rctest] remote getpid ret=0x25 (37) target_pid=37 match=1`\n  - remote `mmap` + `remote_write64`/`remoteRead64` round-trip match=1\n  - synthetic worker parked, original SpringBoard thread restored\n  - `[rctest] result=0`; `SOCKET_CARRIER DEINIT PASS reads=13686 writes=70\n    queue_restored=1`; exit 0; no panic/hang.\n- `-lifetest -lifetestnsbar`:\n  - sealed template catalog verified; `SOCKET_CARRIER ACTIVE`; Terminus\n    runtime retained; full `[selftest] ... PASS` / `[selftest] done`;\n    `libkrw selftest rc=0`.\n  - `[lifetest] rcinit=1`, `[lifetest] remote getpid=37` (SpringBoard pid 37).\n  - `nsbar apply=1 update=1 stop=1`; `SOCKET_CARRIER DEINIT PASS reads=38926\n    writes=1037 queue_restored=1`; exit 0; no panic/hang.\n\n## Verification\n\n- Release `iphoneos` build (unsigned, `lara.xcodeproj`/scheme `lara`):\n  **BUILD SUCCEEDED**, version 2.1.1 (54).\n- Built binary markers: removed legacy tweak marker = 0, literal `\\n` = 0, no\n  kernelcache download/fetch/fetchkcache strings, 18 sealed Terminus template\n  families, credits/licenses/notices intact including jinsb.\n- `git diff --check` clean.\n\n## Caveats\n\n- 42-bit/MTE hardware (A19/A20/iPhone18,x/19,x) is still unavailable locally;\n  the 42-bit/MTE KRW + RemoteCall path remains compile/static verified only.\n  The device test above covers the owner's 39-bit non-MTE iPhone 16e 24A435.\n\n## SHA-256\n\n`f17924978090ddc7fd6103ad1bcb25c3b1e6e5d30f17ba1e85ece6661f68a061  lara-f2.ipa`",
+      "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v2.1.1/lara-f2.ipa",
+      "size": 16170693
     },
     {
       "name": "orca-ios",
