@@ -8,7 +8,8 @@
 // 用法：node scripts/build-source.mjs [--config 路径] [--source 路径] [--out 路径]
 // 环境变量：GITHUB_TOKEN 可选（Actions 中传 secrets.GITHUB_TOKEN 提高限额）。
 
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir, readdir, unlink } from "node:fs/promises";
+import { inflateRawSync } from "node:zlib";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -301,6 +302,8 @@ function legacyFields(versions) {
 // grey 强扣分、备选集扣分、dark/tinted 扣分、light 加分。
 // appiconset 内以 Contents.json 声明为准（appearances/idiom/size）。
 // 只有 .icon 分层（HotCards）时合成 PNG 到仓库 icons/ 托管。
+// 仓库无图标时从 Release IPA 提取 AppIcon 托管到 icons/（Range 请求只取
+// zip 中央目录与图标条目，不整包下载）；提取失败用源图标占位，不再用作者头像。
 
 const BAD_ICON_DIRS = new Set([
   "pods", "dependencies", "base64", "altserver", "altbackup", "altdaemon",
@@ -550,6 +553,113 @@ async function resolveRepoIcon(repoFull, branch, repoName) {
   return null;
 }
 
+
+// ---------- IPA 图标提取（Range 读 zip，不整包下载）----------
+
+async function fetchRange(url, start, end) {
+  const res = await fetch(url, {
+    headers: { "User-Agent": "Alxa-source-builder", Range: `bytes=${start}-${end}` },
+    signal: AbortSignal.timeout(60_000),
+  });
+  if (res.status !== 206) throw new Error(`Range 请求失败 HTTP ${res.status}`);
+  return { buf: Buffer.from(await res.arrayBuffer()), contentRange: res.headers.get("content-range") };
+}
+
+// 解析 zip 中央目录，返回条目列表（name/method/compressedSize/localOffset）。
+async function zipEntries(url) {
+  const { contentRange } = await fetchRange(url, 0, 0);
+  const total = Number(contentRange?.split("/")[1]);
+  if (!total) throw new Error("无法确定 IPA 大小");
+  const tailLen = Math.min(total, 70_000);
+  const { buf: tail } = await fetchRange(url, total - tailLen, total - 1);
+  const eocd = tail.lastIndexOf(Buffer.from([0x50, 0x4b, 0x05, 0x06]));
+  if (eocd < 0) throw new Error("IPA 不是有效 zip（无 EOCD）");
+  let cdSize = tail.readUInt32LE(eocd + 12);
+  let cdOffset = tail.readUInt32LE(eocd + 16);
+  if (cdSize === 0xffffffff || cdOffset === 0xffffffff) {
+    // ZIP64：EOCD 前 20 字节是 locator，指向 zip64 EOCD
+    const loc = tail.lastIndexOf(Buffer.from([0x50, 0x4b, 0x06, 0x07]));
+    if (loc < 0) throw new Error("ZIP64 locator 缺失");
+    const z64Offset = Number(tail.readBigUInt64LE(loc + 8));
+    const { buf: z64 } = await fetchRange(url, z64Offset, z64Offset + 55);
+    cdSize = Number(z64.readBigUInt64LE(40));
+    cdOffset = Number(z64.readBigUInt64LE(48));
+  }
+  const { buf: cd } = await fetchRange(url, cdOffset, cdOffset + cdSize - 1);
+  const entries = [];
+  let pos = 0;
+  while (pos + 46 <= cd.length && cd.readUInt32LE(pos) === 0x02014b50) {
+    const nameLen = cd.readUInt16LE(pos + 28);
+    const extraLen = cd.readUInt16LE(pos + 30);
+    const commentLen = cd.readUInt16LE(pos + 32);
+    entries.push({
+      name: cd.toString("utf8", pos + 46, pos + 46 + nameLen),
+      method: cd.readUInt16LE(pos + 10),
+      compressedSize: cd.readUInt32LE(pos + 20),
+      localOffset: cd.readUInt32LE(pos + 42),
+    });
+    pos += 46 + nameLen + extraLen + commentLen;
+  }
+  return entries;
+}
+
+async function zipEntryData(url, entry) {
+  const { buf: head } = await fetchRange(url, entry.localOffset, entry.localOffset + 29);
+  if (head.readUInt32LE(0) !== 0x04034b50) throw new Error("zip 本地头损坏");
+  const dataStart = entry.localOffset + 30 + head.readUInt16LE(26) + head.readUInt16LE(28);
+  const { buf } = await fetchRange(url, dataStart, dataStart + entry.compressedSize - 1);
+  if (entry.method === 0) return buf;
+  if (entry.method === 8) return inflateRawSync(buf);
+  throw new Error(`不支持的 zip 压缩方式 ${entry.method}`);
+}
+
+// .app 根目录 AppIcon 评分：iphone 尺寸优先，其次像素大；排除备用/深色/着色。
+function ipaIconScore(name) {
+  const base = name.split("/").pop().toLowerCase();
+  if (!/^(appicon|icon)/.test(base)) return -9999;
+  if (/alternate|dark|tinted|launch|splash|spotlight|settings|notification/.test(base)) return -9999;
+  let score = iconPixelSize(base);
+  if (base.includes("60x60")) score += 200;
+  if (base.includes("@3x")) score += 30;
+  if (base.includes("ipad")) score -= 40;
+  if (base.startsWith("appicon")) score += 50;
+  return score;
+}
+
+// 从 IPA 提取 AppIcon 写 icons/<owner>-<repo>-<version>.png 并托管引用。
+// 同版本文件已存在直接复用（缓存，不下载）；新版本提取成功后删旧版本文件。
+export async function extractIpaIcon(repoFull, version, downloadURL) {
+  const slug = repoFull.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  const safeVersion = String(version).replace(/[^a-z0-9.]+/gi, "-");
+  const iconsDir = path.join(rootDir, "icons");
+  for (const ext of ["png", "jpg"]) {
+    const cached = path.join(iconsDir, `${slug}-${safeVersion}.${ext}`);
+    if (existsSync(cached)) {
+      return `https://raw.githubusercontent.com/iLuxb/Alxa/main/icons/${slug}-${safeVersion}.${ext}`;
+    }
+  }
+  const entries = await zipEntries(downloadURL);
+  const candidates = entries
+    .filter((e) => /^Payload\/[^/]+\.app\/[^/]+\.(png|jpe?g)$/i.test(e.name))
+    .map((e) => ({ ...e, score: ipaIconScore(e.name) }))
+    .filter((e) => e.score > 0 && e.compressedSize < 5 * 1024 * 1024)
+    .sort((a, b) => b.score - a.score);
+  if (!candidates.length) return null;
+  const data = await zipEntryData(downloadURL, candidates[0]);
+  const isPng = data.length > 24 && data.readUInt32BE(0) === 0x89504e47;
+  const isJpg = data.length > 3 && data[0] === 0xff && data[1] === 0xd8;
+  if (!isPng && !isJpg) return null;
+  if (isPng && data.readUInt32BE(16) < 60) return null; // 太小不是 AppIcon
+  const ext = isPng ? "png" : "jpg";
+  await mkdir(iconsDir, { recursive: true });
+  const fileName = `${slug}-${safeVersion}.${ext}`;
+  await writeFile(path.join(iconsDir, fileName), data);
+  for (const f of await readdir(iconsDir)) {
+    if (new RegExp(`^${slug}-[0-9]`).test(f) && f !== fileName) await unlink(path.join(iconsDir, f)).catch(() => {});
+  }
+  return `https://raw.githubusercontent.com/iLuxb/Alxa/main/icons/${fileName}`;
+}
+
 // ---------- 应用条目 ----------
 
 async function buildRepoApp(repoFull, oldApp, config) {
@@ -563,14 +673,27 @@ async function buildRepoApp(repoFull, oldApp, config) {
   }
   if (!versions.length) throw new Error("没有带 .ipa 的正式版 Release");
 
-  // 图标每轮重新解析（旧 iconURL 可能是头像/灰版/图层误选），失败才保留旧值
+  // 图标每轮重新解析（旧 iconURL 可能是头像/灰版/图层误选），失败才保留旧值。
+  // 仓库无图标时从最新 Release IPA 提取 AppIcon 托管（同版本缓存复用）。
   let resolvedIcon = null;
   try {
     resolvedIcon = await resolveRepoIcon(
       repoFull, repo.default_branch || "main", repoName);
   } catch (err) {
-    console.warn(`警告：${repoFull} 图标解析失败（${err.message}），保留旧图标`);
+    console.warn(`警告：${repoFull} 图标解析失败（${err.message}）`);
   }
+  if (!resolvedIcon && versions[0]?.downloadURL) {
+    try {
+      resolvedIcon = await extractIpaIcon(repoFull, versions[0].version, versions[0].downloadURL);
+      if (resolvedIcon) console.log(`图标 ${repoFull}：IPA 提取托管`);
+    } catch (err) {
+      console.warn(`警告：${repoFull} IPA 图标提取失败（${err.message}）`);
+    }
+  }
+  // 旧图标若是作者头像不再保留，落到源图标占位
+  const oldIcon = fixRenamed(oldApp?.iconURL, repoFull);
+  const usableOldIcon =
+    oldIcon && !/^https:\/\/github\.com\/[^/]+\.png(\?|$)/.test(oldIcon) ? oldIcon : null;
   const description = String(repo.description ?? "").trim();
   const name = fixRenamed(oldApp?.name, repoFull) || repo.name || repoName;
   const developerName =
@@ -595,9 +718,7 @@ async function buildRepoApp(repoFull, oldApp, config) {
     developerName,
     subtitle,
     localizedDescription,
-    iconURL:
-      resolvedIcon ||
-      fixRenamed(oldApp?.iconURL, repoFull) || repo.owner?.avatar_url || config.iconURL,
+    iconURL: resolvedIcon || usableOldIcon || config.iconURL,
     tintColor: normalizeTint(oldApp?.tintColor, normalizeTint(config.tintColor)),
     category: normalizeCategory(oldApp?.category, "developer"),
     ...normalizedScreenshots(oldApp),
@@ -824,7 +945,9 @@ async function main() {
   console.log(`wrote ${outPath}：${summary}`);
 }
 
-main().catch((err) => {
-  console.error(`错误：${err.message}`);
-  process.exit(1);
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((err) => {
+    console.error(`错误：${err.message}`);
+    process.exit(1);
+  });
+}
