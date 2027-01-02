@@ -10,9 +10,9 @@
   "featuredApps": [
     "local.iluxb/alxa",
     "local.pcgger/alink-apps-plus",
+    "local.zongruichd-rd/iosmony",
     "local.mikasa-san/samae",
-    "local.34306/jinsb",
-    "local.ping-2o/lara-f2"
+    "local.34306/jinsb"
   ],
   "apps": [
     {
@@ -4264,6 +4264,16 @@
       "versions": [
         {
           "version": "1.4.9",
+          "buildVersion": "373",
+          "date": "2027-01-02T13:59:41Z",
+          "downloadURL": "https://github.com/pcgger/alink-apps-plus/releases/download/v1.4.9-build373/ALink-Apps-Plus-1.4.9-build373.ipa",
+          "size": 579637371,
+          "sha256": "86bcba3384762737fa1e4a53e54aca26cc2b8bd27d97b124be165dc5a2ba7fed",
+          "localizedDescription": "## ALink Apps+ 1.4.9 (Build 373)\n\n- **P0 Boot Deadlock Cure**: Unified Netlink (`NETLINK_SOCK_DIAG` / `NETLINK_ROUTE`) dispatch across `write(64)`, `writev(66)`, `pwritev(70)` / `pwritev2(287)`, `sendto(206)`, `sendmsg(211)`, and `sendmmsg(269)` before host I/O, and restored `setsockopt(SO_RCVTIMEO / SO_SNDTIMEO)` propagation on Netlink sockets. Resolves the Android 16 `NetworkPolicy` boot deadlock affecting Builds 369–372.\n- **Retained from Build 372**: Removed `android.hardware.bluetooth_le` from guest `alink_hardware.xml` to avoid Android 16 `RangingService` boot loop, and restored consent-gated live telemetry (`https://log.alinkgram.com/v1/log`).\n- **Retained from Wave 1–3**: Full dual-engine `ALDC0008` / `vmem` / `ubfx14` 100% parity with Build 366, Wave 1/2/3 compatibility fixes, and `AlinkHome.apk` `comp=0 mod4=0`.",
+          "beta": false
+        },
+        {
+          "version": "1.4.9",
           "buildVersion": "372",
           "date": "2027-01-02T13:07:35Z",
           "downloadURL": "https://github.com/pcgger/alink-apps-plus/releases/download/v1.4.9-build372/ALink-Apps-Plus-1.4.9-build372.ipa",
@@ -4551,16 +4561,6 @@
           "sha256": "53a78a0a1d8ee98f4bc35ebf809286672748f8f0796f47a54b78aef0b2ca1aba",
           "localizedDescription": "ALink Apps+ 1.2.3, build 251. See https://alinkgram.com/apps/plus/",
           "beta": false
-        },
-        {
-          "version": "1.2.3",
-          "buildVersion": "250",
-          "date": "2026-12-13T03:37:15Z",
-          "downloadURL": "https://github.com/pcgger/alink-apps-plus/releases/download/v1.2.3-build250/ALink-Apps-Plus-1.2.3-build250.ipa",
-          "size": 578893342,
-          "sha256": "fd3e5e4732169db6a65922c2695b5c32fc4b95950111ec327a88ceb9bc38527c",
-          "localizedDescription": "ALink Apps+ 1.2.3, build 250. See https://alinkgram.com/apps/plus/",
-          "beta": false
         }
       ],
       "appPermissions": {
@@ -4569,10 +4569,10 @@
       },
       "sourceURL": "https://github.com/pcgger/alink-apps-plus",
       "version": "1.4.9",
-      "versionDate": "2027-01-02T13:07:35Z",
-      "versionDescription": "ALink Apps+ 1.4.9, build 372. Fixes Android 16 boot halt (RangingService) and restores consent-gated live diagnostics telemetry while keeping all Wave 1-3 compatibility fixes. See https://alinkgram.com/apps/plus/",
-      "downloadURL": "https://github.com/pcgger/alink-apps-plus/releases/download/v1.4.9-build372/ALink-Apps-Plus-1.4.9-build372.ipa",
-      "size": 579637635
+      "versionDate": "2027-01-02T13:59:41Z",
+      "versionDescription": "## ALink Apps+ 1.4.9 (Build 373)\n\n- **P0 Boot Deadlock Cure**: Unified Netlink (`NETLINK_SOCK_DIAG` / `NETLINK_ROUTE`) dispatch across `write(64)`, `writev(66)`, `pwritev(70)` / `pwritev2(287)`, `sendto(206)`, `sendmsg(211)`, and `sendmmsg(269)` before host I/O, and restored `setsockopt(SO_RCVTIMEO / SO_SNDTIMEO)` propagation on Netlink sockets. Resolves the Android 16 `NetworkPolicy` boot deadlock affecting Builds 369–372.\n- **Retained from Build 372**: Removed `android.hardware.bluetooth_le` from guest `alink_hardware.xml` to avoid Android 16 `RangingService` boot loop, and restored consent-gated live telemetry (`https://log.alinkgram.com/v1/log`).\n- **Retained from Wave 1–3**: Full dual-engine `ALDC0008` / `vmem` / `ubfx14` 100% parity with Build 366, Wave 1/2/3 compatibility fixes, and `AlinkHome.apk` `comp=0 mod4=0`.",
+      "downloadURL": "https://github.com/pcgger/alink-apps-plus/releases/download/v1.4.9-build373/ALink-Apps-Plus-1.4.9-build373.ipa",
+      "size": 579637371
     },
     {
       "name": "Husk",
@@ -6271,6 +6271,16 @@
       "category": "other",
       "versions": [
         {
+          "version": "0.3.0",
+          "buildVersion": "1",
+          "date": "2027-01-02T13:39:38Z",
+          "downloadURL": "https://github.com/ZONGRUICHD-Rd/iOSmony/releases/download/v0.3.0/iOSmony-0.3.0-unsigned.ipa",
+          "size": 87150500,
+          "sha256": "8eccc5ec03c7febc0ed335d3d0d0173e2308739f179163dd16ea3b935a35dd81",
+          "localizedDescription": "**iOSmony can now run HarmonyOS for computers as well, with the firmware of the MateBook Pro. Making a second HarmonyOS no longer ends the app.**\n\n**What has been tried.** HarmonyOS for phones: in a virtual iPhone (iOS 27.3.1) on a Mac with an M4, where it starts as before. HarmonyOS for computers is new and **for trying out**: on a real iPhone, [test 3](https://github.com/ZONGRUICHD-Rd/iOSmony/releases/tag/v0.3.0-test3) started it and got as far as its first setup, where it stood still at the activation. That is repaired here, but that it gets to the desktop has not been confirmed yet. How well it runs has not been measured.\n\n**HarmonyOS for computers (MateBook Pro, 7.0.0.105 SP10)**\n- Brought over from the original Droidmony for Android: the desktop of a computer with apps in windows, lying on its side\n- To get it: first screen › Several HarmonyOS › Another one for computers, then download. Without any firmware yet, choose “Computer” on the first screen\n- 12 GB come from HUAWEI's server. It needs 17.5 GB of free space and should take about 13 GB afterwards, as HUAWEI's language models of almost 5 GB are taken out. It can be there beside the HarmonyOS for phones, each with its own firmware, apps and data\n- **The menu:** put three fingers down near the upper edge and move them down\n- **Keyboard**, in the menu: a computer's keyboard with Esc, Ctrl, Alt, Win, Fn and the arrows. HarmonyOS for computers does not bring one up by itself\n- **Touchpad**, in the menu: one finger moves the pointer, a tap clicks, two fingers tap for the right button and scroll, a tap and then holding drags. On an iPad a mouse should work as well. Neither has been tried yet\n- Settings › Size of the desktop makes everything larger or smaller\n\n**Corrected**\n- **Making another HarmonyOS, or removing one, ended the app,** in every version since 0.1.2\n- The first letters typed on a keyboard should no longer get lost: HarmonyOS now has the keyboard before the first key. Not confirmed yet\n- HarmonyOS no longer loads drivers for copy protection that can not work here. In the original they made the browser stand still for two seconds on some pages\n\n**For those who had a test version of 0.3.0:** install this one over it. Nothing has to be downloaded or made again. It is the same as [test 4](https://github.com/ZONGRUICHD-Rd/iOSmony/releases/tag/v0.3.0-test4).\n\n**Known faults**\n- Some pages and apps of HarmonyOS can hang\n- Opening apps and changing pages can stutter, above all in the first minutes\n- The phone still gets warm, and a hot phone slows down; no app can change that\n- Downloads from AppGallery do not work\n- HarmonyOS' camera [does not work on an iPhone 15 Pro Max](https://github.com/ZONGRUICHD-Rd/iOSmony/issues/2)\n\n**Updating:** install it over the old version; do not delete the app first, or HarmonyOS' data goes with it. If this version does not start, install [0.2.3](https://github.com/ZONGRUICHD-Rd/iOSmony/releases/tag/v0.2.3) over it. The IPA is **not signed**. JIT is needed. AGPL-3.0; the projects it is based on are in the [README](https://github.com/ZONGRUICHD-Rd/iOSmony#readme).\n\n---\n\n**iOSmony 现在也能运行 HarmonyOS 电脑版了，用的是 MateBook Pro 的固件。新建第二个 HarmonyOS 时也不再闪退。**\n\n**验证情况：** 手机版在 M4 Mac 上的虚拟 iPhone（iOS 27.3.1）里检查过，和之前一样能正常启动。电脑版是新功能，**目前属于试用**：在真 iPhone 上，[测试版 3](https://github.com/ZONGRUICHD-Rd/iOSmony/releases/tag/v0.3.0-test3) 已经能启动并进入开机向导，但卡在了激活那一页。这一版修好了这个问题，不过能不能进到桌面还没有得到确认，流畅度也还没有测过。\n\n**HarmonyOS 电脑版（MateBook Pro，7.0.0.105 SP10）**\n- 从 Android 上的原版 Droidmony 移植而来：电脑桌面，应用在窗口里运行，横屏显示\n- 获取方法：首页 › 多个HarmonyOS › 新建电脑版，然后下载。还没下载过任何固件时，直接在首页选“电脑版”\n- 从华为服务器下载 12 GB，需要 17.5 GB 可用空间；之后会去掉华为将近 5 GB 的语言模型，预计占用约 13 GB。它可以和手机版同时存在，固件、应用和数据各自独立\n- **打开菜单：** 三根手指放在屏幕上边缘附近，往下滑\n- **键盘**（在菜单里）：带 Esc、Ctrl、Alt、Win、Fn 和方向键的电脑键盘。电脑版系统不会自己弹出键盘，需要手动打开\n- **触控板**（在菜单里）：单指移动指针，轻点是左键，双指轻点是右键，双指滑动是滚动，轻点后再按住可以拖动。iPad 上应该也能直接用鼠标。这两项都还没有试过\n- 在“设置 › 桌面大小”里可以放大或缩小桌面上的内容\n\n**修正**\n- **新建或删除 HarmonyOS 时应用会闪退**，从 0.1.2 起的所有版本都有这个问题\n- 用键盘打字时，开头几个字母应该不会再丢：现在 HarmonyOS 会在按键之前就接上键盘。这一项还没有得到…",
+          "beta": false
+        },
+        {
           "version": "0.2.3",
           "buildVersion": "1",
           "date": "2027-01-01T17:33:34Z",
@@ -6326,11 +6336,11 @@
         "privacy": {}
       },
       "sourceURL": "https://github.com/zongruichd-rd/iosmony",
-      "version": "0.2.3",
-      "versionDate": "2027-01-01T17:33:34Z",
-      "versionDescription": "**iDroidmony is now called iOSmony. At rest it needs about half of the processor time, HarmonyOS' browser works, and the desktop no longer freezes for good.**\n\n**What has been tried:** all of it in a virtual iPhone (iOS 27.3.1) on a Mac with an M4, with its graphics chip, JIT and the real HarmonyOS 7. **Nothing of it has been confirmed on a real iPhone yet.**\n\n**The new name**\n- Android's name had no place in an app for the iPhone: iOS and Harmony make iOSmony. The name is new on the home screen, in the app's pages and in the Files app\n- To iOS it is the same app. Installed over iDroidmony it keeps the firmware, HarmonyOS' data and the settings\n- The project is now at [github.com/ZONGRUICHD-Rd/iOSmony](https://github.com/ZONGRUICHD-Rd/iOSmony). Older releases keep their files, which still install as iDroidmony\n\n**Less work while nothing happens**\n- A mistake of ours in every version so far made each running app of HarmonyOS check itself about 33 times a second instead of once in seconds. The more apps are running, the more this gives back\n- Processors, the graphics thread, the sound output and the Wi-Fi driver rest when there is nothing to do; films no longer ask about a thousand times a second for the next picture\n- Processor time of the app in percent of one core, measured with [test 1](https://github.com/ZONGRUICHD-Rd/iOSmony/releases/tag/v0.2.3-test1); 0.2.2 was run twice, test 1 three times:\n\n| | 0.2.2 | 0.2.3 test 1 |\n| --- | --- | --- |\n| Desktop, nothing moves | 74 to 82 | **33 to 40** |\n| Settings, nothing moves | 74 to 77 | **35 to 43** |\n| Turning the pages of the desktop | 97 | **82 to 83** |\n| Scrolling in the settings | 111 to 113 | **93 to 100** |\n\n- Less processor time means less heat, but heat itself can not be measured there, and a real iPhone will show other numbers. The frame rate never changes because of the temperature, as before\n\n**Corrected**\n- **HarmonyOS sometimes did not get to its desktop.** Once in some thirty starts the engine no longer passed on what the processors were waiting for, and everything crawled for a minute or more. In a test of 2,000 such moments the old engine missed 1,998 and this one none. It can also have made things late in ordinary use\n- **The browser** ended right after it was opened: a step that the graphics driver puts in by itself could not be translated for Metal. It is not needed and is left out\n- **The desktop froze for good**, for instance after the screen had gone off, when one program handed more than ten files to another at once\n- Every app on HarmonyOS' desktop was opened one after another. Most first show a privacy notice; what lies behind it was not tried\n\n**Known faults**\n- Some pages and apps of HarmonyOS can hang\n- Opening apps and changing pages can stutter, above all in the first minutes\n- The phone still gets warm, and a hot phone slows down; no app can change that\n- Downloads from AppGallery do not work\n\n**Updating:** install it over the old version; do not delete the app first, or HarmonyOS' data goes with it. If this version does not start, install [0.2.2](https://github.com/ZONGRUICHD-Rd/iOSmony/releases/tag/v0.2.2) over it. The IPA is **not signed**. JIT is needed. AGPL-3.0; the projects it is based on are in the [README](https://github.com/ZONGRUICHD-Rd/iOSmony#readme).\n\n---\n\n**iDroidmony 改名为 iOSmony。静止时的处理器占用大约减半，HarmonyOS 的浏览器能用了，桌面不再永久卡死。**\n\n**验证情况：** 以下内容都是在 M4 Mac 上的虚拟 iPhone（iOS 27.3.1）里检查的，有显卡、有 JIT，用的是真正的 HarmonyOS 7。**还没有在真 iPhone 上得到确认。**\n\n**新名字**\n- 这是 iPhone 上的应用，名字里不该再带着安卓：iOS 加 Harmony，就是 iOSmony。主屏幕、应用界面和“文件”App 里都换成了新名字\n- 对 iOS 来说它还是同一个应用。直接覆盖安装在 iDroidmony 上，固件、HarmonyOS 的数据和设置都会保留\n- 项目的新地址是 [github.com/ZONGRUICHD-Rd/iOSmony](https://github.com/ZONGRUICHD-Rd/iOSmony)。旧版本的安装包没有改动，装上后仍显示 iDroidmony\n\n**闲着时更省力**\n- 修正了我们自己的一个错误，之前所有版本都有：HarmonyOS 里每个运行中的应用每秒自检约 33 次，而正常是几秒一次。运行的应用越多，这次省得越多\n- 没事可做时，处理器、图形线程、声音输出和 Wi-Fi 驱动都会休息；播放影片时也不再每秒约一千次询问下一帧\n- 下面是应用的处理器占用，以一个核心为 100%，用[测试版 1](https://github.com/ZONGRUICHD-Rd/iOSmony/releases/tag/v0.2.3-tes…",
-      "downloadURL": "https://github.com/ZONGRUICHD-Rd/iOSmony/releases/download/v0.2.3/iOSmony-0.2.3-unsigned.ipa",
-      "size": 87084389
+      "version": "0.3.0",
+      "versionDate": "2027-01-02T13:39:38Z",
+      "versionDescription": "**iOSmony can now run HarmonyOS for computers as well, with the firmware of the MateBook Pro. Making a second HarmonyOS no longer ends the app.**\n\n**What has been tried.** HarmonyOS for phones: in a virtual iPhone (iOS 27.3.1) on a Mac with an M4, where it starts as before. HarmonyOS for computers is new and **for trying out**: on a real iPhone, [test 3](https://github.com/ZONGRUICHD-Rd/iOSmony/releases/tag/v0.3.0-test3) started it and got as far as its first setup, where it stood still at the activation. That is repaired here, but that it gets to the desktop has not been confirmed yet. How well it runs has not been measured.\n\n**HarmonyOS for computers (MateBook Pro, 7.0.0.105 SP10)**\n- Brought over from the original Droidmony for Android: the desktop of a computer with apps in windows, lying on its side\n- To get it: first screen › Several HarmonyOS › Another one for computers, then download. Without any firmware yet, choose “Computer” on the first screen\n- 12 GB come from HUAWEI's server. It needs 17.5 GB of free space and should take about 13 GB afterwards, as HUAWEI's language models of almost 5 GB are taken out. It can be there beside the HarmonyOS for phones, each with its own firmware, apps and data\n- **The menu:** put three fingers down near the upper edge and move them down\n- **Keyboard**, in the menu: a computer's keyboard with Esc, Ctrl, Alt, Win, Fn and the arrows. HarmonyOS for computers does not bring one up by itself\n- **Touchpad**, in the menu: one finger moves the pointer, a tap clicks, two fingers tap for the right button and scroll, a tap and then holding drags. On an iPad a mouse should work as well. Neither has been tried yet\n- Settings › Size of the desktop makes everything larger or smaller\n\n**Corrected**\n- **Making another HarmonyOS, or removing one, ended the app,** in every version since 0.1.2\n- The first letters typed on a keyboard should no longer get lost: HarmonyOS now has the keyboard before the first key. Not confirmed yet\n- HarmonyOS no longer loads drivers for copy protection that can not work here. In the original they made the browser stand still for two seconds on some pages\n\n**For those who had a test version of 0.3.0:** install this one over it. Nothing has to be downloaded or made again. It is the same as [test 4](https://github.com/ZONGRUICHD-Rd/iOSmony/releases/tag/v0.3.0-test4).\n\n**Known faults**\n- Some pages and apps of HarmonyOS can hang\n- Opening apps and changing pages can stutter, above all in the first minutes\n- The phone still gets warm, and a hot phone slows down; no app can change that\n- Downloads from AppGallery do not work\n- HarmonyOS' camera [does not work on an iPhone 15 Pro Max](https://github.com/ZONGRUICHD-Rd/iOSmony/issues/2)\n\n**Updating:** install it over the old version; do not delete the app first, or HarmonyOS' data goes with it. If this version does not start, install [0.2.3](https://github.com/ZONGRUICHD-Rd/iOSmony/releases/tag/v0.2.3) over it. The IPA is **not signed**. JIT is needed. AGPL-3.0; the projects it is based on are in the [README](https://github.com/ZONGRUICHD-Rd/iOSmony#readme).\n\n---\n\n**iOSmony 现在也能运行 HarmonyOS 电脑版了，用的是 MateBook Pro 的固件。新建第二个 HarmonyOS 时也不再闪退。**\n\n**验证情况：** 手机版在 M4 Mac 上的虚拟 iPhone（iOS 27.3.1）里检查过，和之前一样能正常启动。电脑版是新功能，**目前属于试用**：在真 iPhone 上，[测试版 3](https://github.com/ZONGRUICHD-Rd/iOSmony/releases/tag/v0.3.0-test3) 已经能启动并进入开机向导，但卡在了激活那一页。这一版修好了这个问题，不过能不能进到桌面还没有得到确认，流畅度也还没有测过。\n\n**HarmonyOS 电脑版（MateBook Pro，7.0.0.105 SP10）**\n- 从 Android 上的原版 Droidmony 移植而来：电脑桌面，应用在窗口里运行，横屏显示\n- 获取方法：首页 › 多个HarmonyOS › 新建电脑版，然后下载。还没下载过任何固件时，直接在首页选“电脑版”\n- 从华为服务器下载 12 GB，需要 17.5 GB 可用空间；之后会去掉华为将近 5 GB 的语言模型，预计占用约 13 GB。它可以和手机版同时存在，固件、应用和数据各自独立\n- **打开菜单：** 三根手指放在屏幕上边缘附近，往下滑\n- **键盘**（在菜单里）：带 Esc、Ctrl、Alt、Win、Fn 和方向键的电脑键盘。电脑版系统不会自己弹出键盘，需要手动打开\n- **触控板**（在菜单里）：单指移动指针，轻点是左键，双指轻点是右键，双指滑动是滚动，轻点后再按住可以拖动。iPad 上应该也能直接用鼠标。这两项都还没有试过\n- 在“设置 › 桌面大小”里可以放大或缩小桌面上的内容\n\n**修正**\n- **新建或删除 HarmonyOS 时应用会闪退**，从 0.1.2 起的所有版本都有这个问题\n- 用键盘打字时，开头几个字母应该不会再丢：现在 HarmonyOS 会在按键之前就接上键盘。这一项还没有得到…",
+      "downloadURL": "https://github.com/ZONGRUICHD-Rd/iOSmony/releases/download/v0.3.0/iOSmony-0.3.0-unsigned.ipa",
+      "size": 87150500
     },
     {
       "name": "freeside",
