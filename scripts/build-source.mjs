@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // 根据 source-config.json 重建官方源 source.json（Node >= 18，无依赖）。
 // - repos：逐仓库拉 GitHub repo + releases，选带 .ipa 的正式版构建条目；
-//   旧 source.json 中同仓库条目的真值字段（bundleIdentifier/图标/截图等）优先保留。
+//   旧 source.json 中同仓库条目的真值字段（bundleIdentifier/截图等）优先保留；
+//   应用名以 IPA Info.plist 的 CFBundleDisplayName/CFBundleName 为准（仓库名
+//   与真实应用名常不一致），按版本缓存于 icons/app-names.json 不重复下载。
 // - curated：拉外部源 feed，按 bundleIdentifier 整条纳入精选引用。
 // - 安全：单仓库/单精选失败时保留旧条目；应用数缩水过多或 Alxa 缺失时
 //   整轮放弃（exit 1，不写文件）；内容无变化时不写文件。
@@ -554,7 +556,7 @@ async function resolveRepoIcon(repoFull, branch, repoName) {
 }
 
 
-// ---------- IPA 图标提取（Range 读 zip，不整包下载）----------
+// ---------- IPA 图标/应用名提取（Range 读 zip，不整包下载）----------
 
 async function fetchRange(url, start, end) {
   const res = await fetch(url, {
@@ -626,43 +628,260 @@ function ipaIconScore(name) {
   return score;
 }
 
-// 从 IPA 提取 AppIcon 写 icons/<owner>-<repo>-<version>.png 并托管引用。
-// 同版本文件已存在直接复用（缓存，不下载）；新版本提取成功后删旧版本文件。
-export async function extractIpaIcon(repoFull, version, downloadURL) {
+// ---- Info.plist 解析（无依赖：二进制 bplist00 + XML 两种格式）----
+
+// 二进制 plist 通用解析：trailer 定位 offset 表，递归解析对象图（带 memo
+// 防共享引用重复展开，深度/数量设限防畸形文件）。
+function parseBinaryPlist(buf) {
+  if (buf.length < 40 || buf.toString("ascii", 0, 8) !== "bplist00") {
+    throw new Error("不是二进制 plist");
+  }
+  const trailer = buf.length - 32;
+  const offsetIntSize = buf[trailer + 6];
+  const objectRefSize = buf[trailer + 7];
+  const numObjects = Number(buf.readBigUInt64BE(trailer + 8));
+  const topObject = Number(buf.readBigUInt64BE(trailer + 16));
+  const offsetTableOffset = Number(buf.readBigUInt64BE(trailer + 24));
+  if (!offsetIntSize || !objectRefSize || numObjects > 1_000_000 ||
+      offsetTableOffset + numObjects * offsetIntSize > trailer) {
+    throw new Error("二进制 plist trailer 不合法");
+  }
+  const readBE = (start, size) => {
+    let v = 0;
+    for (let i = 0; i < size; i++) v = v * 256 + buf[start + i];
+    return v;
+  };
+  const offsets = [];
+  for (let i = 0; i < numObjects; i++) {
+    offsets.push(readBE(offsetTableOffset + i * offsetIntSize, offsetIntSize));
+  }
+  const memo = new Map();
+  const parseObject = (index, depth) => {
+    if (depth > 64) throw new Error("二进制 plist 嵌套过深");
+    if (memo.has(index)) return memo.get(index);
+    const offset = offsets[index];
+    if (offset === undefined || offset >= offsetTableOffset) {
+      throw new Error("二进制 plist 对象偏移不合法");
+    }
+    const marker = buf[offset];
+    const type = marker >> 4;
+    const info = marker & 0x0f;
+    let length = info;
+    let pos = offset + 1;
+    if (info === 0x0f && type !== 0x0) {
+      // 长度另存为紧随其后的 int 对象
+      const intMarker = buf[pos];
+      if ((intMarker >> 4) !== 0x1) throw new Error("二进制 plist 长度对象不合法");
+      const intSize = 1 << (intMarker & 0x0f);
+      length = readBE(pos + 1, intSize);
+      pos += 1 + intSize;
+    }
+    let value;
+    switch (type) {
+      case 0x0: // null / false / true / fill
+        value = info === 0x9 ? true : info === 0x8 ? false : null;
+        break;
+      case 0x1: // int（1/2/4/8/16 字节）
+        value = readBE(pos, 1 << info);
+        break;
+      case 0x2: // real
+        value = (1 << info) === 4 ? buf.readFloatBE(pos) : buf.readDoubleBE(pos);
+        break;
+      case 0x3: // date
+        value = buf.readDoubleBE(pos);
+        break;
+      case 0x4: // data
+        value = buf.subarray(pos, pos + length);
+        break;
+      case 0x5: // ASCII string
+        value = buf.toString("utf8", pos, pos + length);
+        break;
+      case 0x6: { // UTF-16BE string（length 为字符数）
+        const bytes = Buffer.from(buf.subarray(pos, pos + length * 2));
+        bytes.swap16();
+        value = bytes.toString("utf16le");
+        break;
+      }
+      case 0x8: // uid
+        value = readBE(pos, info + 1);
+        break;
+      case 0xa: { // array
+        value = [];
+        memo.set(index, value);
+        for (let i = 0; i < length; i++) {
+          value.push(parseObject(readBE(pos + i * objectRefSize, objectRefSize), depth + 1));
+        }
+        break;
+      }
+      case 0xd: { // dict：先 length 个 key 引用，再 length 个 value 引用
+        value = {};
+        memo.set(index, value);
+        for (let i = 0; i < length; i++) {
+          const key = parseObject(readBE(pos + i * objectRefSize, objectRefSize), depth + 1);
+          const val = parseObject(
+            readBE(pos + (length + i) * objectRefSize, objectRefSize), depth + 1);
+          if (typeof key === "string") value[key] = val;
+        }
+        break;
+      }
+      default:
+        throw new Error(`二进制 plist 不支持的对象类型 0x${type.toString(16)}`);
+    }
+    memo.set(index, value);
+    return value;
+  };
+  return parseObject(topObject, 0);
+}
+
+function decodeXmlEntities(text) {
+  return text
+    .replace(/&#x([0-9a-fA-F]+);/g, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
+    .replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"').replace(/&apos;/g, "'")
+    .replace(/&amp;/g, "&");
+}
+
+// 真实应用名清洗：空名、构建变量（$(PRODUCT_NAME) 等未展开）、控制字符、
+// 过长一律视为无可用名，调用方回退旧名/仓库名。
+function cleanAppName(value) {
+  if (typeof value !== "string") return null;
+  const s = value.trim().replace(/\s+/g, " ");
+  if (!s || [...s].length > 80 || /\$\(|\$\{/.test(s) || /[\u0000-\u001f\u007f]/.test(s)) {
+    return null;
+  }
+  return s;
+}
+
+// 从 Info.plist 字节取应用名：CFBundleDisplayName 优先，其次 CFBundleName。
+// 解析不出返回 null（不抛错，属确定性无名，可缓存）。
+export function appNameFromInfoPlist(buf) {
+  try {
+    if (buf.toString("ascii", 0, 8) === "bplist00") {
+      const root = parseBinaryPlist(buf);
+      if (!root || typeof root !== "object") return null;
+      return cleanAppName(root.CFBundleDisplayName) ?? cleanAppName(root.CFBundleName);
+    }
+    const text = buf.toString("utf8");
+    if (!text.includes("<plist")) return null;
+    const xmlValue = (key) => {
+      const m = text.match(
+        new RegExp(`<key>${key}</key>\\s*<string>([\\s\\S]*?)</string>`));
+      return m ? cleanAppName(decodeXmlEntities(m[1])) : null;
+    };
+    return xmlValue("CFBundleDisplayName") ?? xmlValue("CFBundleName");
+  } catch {
+    return null;
+  }
+}
+
+// 应用名缓存：icons/app-names.json（随 workflow 的 `git add source.json
+// icons/` 一并提交，跨轮次复用）。键 "<owner>/<repo>@<version>"，值
+// { name: string|null, noIcon?: true }；name 为 null 表示该版本 IPA 已确认
+// 无可用名（不再重试），noIcon 表示已确认 IPA 内无可用图标。网络/zip 失败
+// 不写缓存，下一轮重试。旧版本条目在每轮重建时自然淘汰。
+const NAME_CACHE_FILE = "app-names.json";
+
+async function loadNameCache() {
+  const file = path.join(rootDir, "icons", NAME_CACHE_FILE);
+  if (!existsSync(file)) return {};
+  try {
+    const data = JSON.parse(await readFile(file, "utf8"));
+    return data && typeof data === "object" && data.names && typeof data.names === "object"
+      ? data.names
+      : {};
+  } catch {
+    console.warn("警告：应用名缓存读取失败，本轮重新提取");
+    return {};
+  }
+}
+
+async function saveNameCache(names) {
+  const iconsDir = path.join(rootDir, "icons");
+  const file = path.join(iconsDir, NAME_CACHE_FILE);
+  const sorted = Object.fromEntries(
+    Object.entries(names).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
+  const text = JSON.stringify({ version: 1, names: sorted }, null, 2) + "\n";
+  if (existsSync(file) && (await readFile(file, "utf8")) === text) return;
+  await mkdir(iconsDir, { recursive: true });
+  await writeFile(file, text);
+}
+
+// 一次 Range 读 zip 中央目录，按需同时取 AppIcon 与 Info.plist 应用名，
+// 避免为图标和名称各下载一遍目录。图标写 icons/<owner>-<repo>-<version>.*
+// 托管（同版本文件已存在直接复用）；名称由调用方写缓存。
+// 返回 { iconURL, appName, nameChecked, iconChecked }：*Checked 为 true 表示
+// 已确定性查过（结果可能为 null，可缓存）；网络失败时抛错，调用方不缓存。
+export async function extractIpaInfo(repoFull, version, downloadURL, { needIcon, needName }) {
   const slug = repoFull.toLowerCase().replace(/[^a-z0-9]+/g, "-");
   const safeVersion = String(version).replace(/[^a-z0-9.]+/gi, "-");
   const iconsDir = path.join(rootDir, "icons");
-  for (const ext of ["png", "jpg"]) {
-    const cached = path.join(iconsDir, `${slug}-${safeVersion}.${ext}`);
-    if (existsSync(cached)) {
-      return `https://raw.githubusercontent.com/iLuxb/Alxa/main/icons/${slug}-${safeVersion}.${ext}`;
+  let iconURL = null;
+  if (needIcon) {
+    for (const ext of ["png", "jpg"]) {
+      if (existsSync(path.join(iconsDir, `${slug}-${safeVersion}.${ext}`))) {
+        iconURL = `https://raw.githubusercontent.com/iLuxb/Alxa/main/icons/${slug}-${safeVersion}.${ext}`;
+        break;
+      }
     }
   }
+  const result = { iconURL, appName: null, nameChecked: false, iconChecked: Boolean(iconURL) };
+  if ((!needIcon || iconURL) && !needName) return result;
+
   const entries = await zipEntries(downloadURL);
-  const candidates = entries
-    .filter((e) => /^Payload\/[^/]+\.app\/[^/]+\.(png|jpe?g)$/i.test(e.name))
-    .map((e) => ({ ...e, score: ipaIconScore(e.name) }))
-    .filter((e) => e.score > 0 && e.compressedSize < 5 * 1024 * 1024)
-    .sort((a, b) => b.score - a.score);
-  if (!candidates.length) return null;
-  const data = await zipEntryData(downloadURL, candidates[0]);
-  const isPng = data.length > 24 && data.readUInt32BE(0) === 0x89504e47;
-  const isJpg = data.length > 3 && data[0] === 0xff && data[1] === 0xd8;
-  if (!isPng && !isJpg) return null;
-  if (isPng && data.readUInt32BE(16) < 60) return null; // 太小不是 AppIcon
-  const ext = isPng ? "png" : "jpg";
-  await mkdir(iconsDir, { recursive: true });
-  const fileName = `${slug}-${safeVersion}.${ext}`;
-  await writeFile(path.join(iconsDir, fileName), data);
-  for (const f of await readdir(iconsDir)) {
-    if (new RegExp(`^${slug}-[0-9]`).test(f) && f !== fileName) await unlink(path.join(iconsDir, f)).catch(() => {});
+
+  if (needName) {
+    // 主 App 的 Info.plist：Payload/<App>.app/Info.plist（排除 PlugIns/Watch 等嵌套包）
+    const plistEntry = entries
+      .filter((e) => /^Payload\/[^/]+\.app\/Info\.plist$/i.test(e.name))
+      .sort((a, b) => a.name.length - b.name.length)[0];
+    if (!plistEntry || plistEntry.compressedSize >= 5 * 1024 * 1024) {
+      result.nameChecked = true; // 无 Info.plist，确定性无名
+    } else {
+      const data = await zipEntryData(downloadURL, plistEntry);
+      result.appName = appNameFromInfoPlist(data);
+      result.nameChecked = true;
+    }
   }
-  return `https://raw.githubusercontent.com/iLuxb/Alxa/main/icons/${fileName}`;
+
+  if (needIcon && !iconURL) {
+    const candidates = entries
+      .filter((e) => /^Payload\/[^/]+\.app\/[^/]+\.(png|jpe?g)$/i.test(e.name))
+      .map((e) => ({ ...e, score: ipaIconScore(e.name) }))
+      .filter((e) => e.score > 0 && e.compressedSize < 5 * 1024 * 1024)
+      .sort((a, b) => b.score - a.score);
+    result.iconChecked = true;
+    if (candidates.length) {
+      const data = await zipEntryData(downloadURL, candidates[0]);
+      const isPng = data.length > 24 && data.readUInt32BE(0) === 0x89504e47;
+      const isJpg = data.length > 3 && data[0] === 0xff && data[1] === 0xd8;
+      if ((isPng || isJpg) && !(isPng && data.readUInt32BE(16) < 60)) {
+        const ext = isPng ? "png" : "jpg";
+        await mkdir(iconsDir, { recursive: true });
+        const fileName = `${slug}-${safeVersion}.${ext}`;
+        await writeFile(path.join(iconsDir, fileName), data);
+        for (const f of await readdir(iconsDir)) {
+          if (new RegExp(`^${slug}-[0-9]`).test(f) && f !== fileName) {
+            await unlink(path.join(iconsDir, f)).catch(() => {});
+          }
+        }
+        result.iconURL = `https://raw.githubusercontent.com/iLuxb/Alxa/main/icons/${fileName}`;
+      }
+    }
+  }
+  return result;
+}
+
+// 兼容旧调用：只提取图标。
+export async function extractIpaIcon(repoFull, version, downloadURL) {
+  const { iconURL } = await extractIpaInfo(repoFull, version, downloadURL,
+    { needIcon: true, needName: false });
+  return iconURL;
 }
 
 // ---------- 应用条目 ----------
 
-async function buildRepoApp(repoFull, oldApp, config) {
+async function buildRepoApp(repoFull, oldApp, config, nameCache, nextNameCache) {
   const [owner, repoName] = repoFull.split("/");
   const api = `https://api.github.com/repos/${owner}/${repoName}`;
   const repo = await fetchJSON(api, { github: true });
@@ -682,20 +901,46 @@ async function buildRepoApp(repoFull, oldApp, config) {
   } catch (err) {
     console.warn(`警告：${repoFull} 图标解析失败（${err.message}）`);
   }
-  if (!resolvedIcon && versions[0]?.downloadURL) {
+  // 应用名以 IPA Info.plist 真实名为准（仓库名常与真实名不一致，如
+  // FilzaJailed27/HG-ios）；同版本查过一次即缓存，不重复下载。
+  // 与图标提取共用一次 Range 读 zip。提取失败回退旧名/仓库名且不写缓存。
+  const latest = versions[0];
+  const cacheKey = `${repoFull.toLowerCase()}@${latest.version}`;
+  const cached = nameCache[cacheKey];
+  let ipaName = cached?.name ?? null;
+  const needName = cached === undefined;
+  const needIcon = !resolvedIcon && !cached?.noIcon;
+  if ((needName || needIcon) && latest.downloadURL) {
     try {
-      resolvedIcon = await extractIpaIcon(repoFull, versions[0].version, versions[0].downloadURL);
-      if (resolvedIcon) console.log(`图标 ${repoFull}：IPA 提取托管`);
+      const info = await extractIpaInfo(repoFull, latest.version, latest.downloadURL,
+        { needIcon, needName });
+      if (info.iconURL) {
+        resolvedIcon = info.iconURL;
+        console.log(`图标 ${repoFull}：IPA 提取托管`);
+      }
+      if (needName && info.nameChecked) ipaName = info.appName;
+      const entry = { ...(cached ?? {}), name: ipaName };
+      if (needIcon && info.iconChecked && !info.iconURL) entry.noIcon = true;
+      if (info.iconURL) delete entry.noIcon;
+      nextNameCache[cacheKey] = entry;
+      if (ipaName) console.log(`应用名 ${repoFull}：IPA 真实名「${ipaName}」`);
     } catch (err) {
-      console.warn(`警告：${repoFull} IPA 图标提取失败（${err.message}）`);
+      console.warn(`警告：${repoFull} IPA 图标/应用名提取失败（${err.message}）`);
+      if (cached !== undefined) nextNameCache[cacheKey] = cached;
     }
+  } else if (cached !== undefined) {
+    nextNameCache[cacheKey] = cached;
   }
   // 旧图标若是作者头像不再保留，落到源图标占位
   const oldIcon = fixRenamed(oldApp?.iconURL, repoFull);
   const usableOldIcon =
     oldIcon && !/^https:\/\/github\.com\/[^/]+\.png(\?|$)/.test(oldIcon) ? oldIcon : null;
   const description = String(repo.description ?? "").trim();
-  const name = fixRenamed(oldApp?.name, repoFull) || repo.name || repoName;
+  const name =
+    fixRenamed(ipaName, repoFull) ||
+    fixRenamed(oldApp?.name, repoFull) ||
+    repo.name ||
+    repoName;
   const developerName =
     repoFull.toLowerCase() === ALTBRIDGE_REPO && oldApp?.developerName === "isSuperman"
       ? "iLuxb"
@@ -843,17 +1088,25 @@ async function main() {
     (c) => c?.sourceURL && c?.bundleIdentifier,
   );
 
+  const nameCache = await loadNameCache();
+  const nextNameCache = {};
   const apps = [];
   let retained = 0;
   for (const repoFull of repos) {
     const oldApp = oldByRepo.get(repoFull.toLowerCase());
     try {
-      apps.push(await buildRepoApp(repoFull, oldApp, config));
+      apps.push(await buildRepoApp(repoFull, oldApp, config, nameCache, nextNameCache));
       console.log(`ok ${repoFull}`);
     } catch (err) {
       if (oldApp) {
         retained++;
         console.warn(`警告：${repoFull} 拉取失败（${err.message}），保留旧条目`);
+        // 保留旧条目时其版本的应用名缓存一并保留，避免恢复后重复提取
+        const oldVersion = oldApp.versions?.[0]?.version;
+        const oldKey = oldVersion ? `${repoFull.toLowerCase()}@${oldVersion}` : null;
+        if (oldKey && nameCache[oldKey] !== undefined) {
+          nextNameCache[oldKey] = nameCache[oldKey];
+        }
         apps.push(retainedRepoApp(oldApp, repoFull));
       } else {
         console.warn(`警告：${repoFull} 拉取失败（${err.message}），且无旧条目可保留`);
@@ -936,6 +1189,9 @@ async function main() {
       .replaceAll("iLuxb/AltBridge", "iLuxb/Alxa")
       .replaceAll("raw.githubusercontent.com/isSuperman/", "raw.githubusercontent.com/iLuxb/");
   const summary = `应用 ${apps.length} 个（仓库 ${repos.length} + 精选 ${curated.length}，保留旧条目 ${retained}）`;
+  // 应用名缓存随本轮结果落盘（即使 source.json 无变化也要写，
+  // workflow 靠 icons/ 的 diff 一并提交，下轮才不重复提取）
+  await saveNameCache(nextNameCache);
   if (text === existingText && outPath === sourcePath) {
     console.log(`unchanged：${summary}`);
     return;
